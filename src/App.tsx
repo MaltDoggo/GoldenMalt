@@ -58,6 +58,7 @@ function Page() {
         <SobreMi />
         <Investigacion />
         <Trayectoria />
+        <Galeria />
         <Publicaciones />
         <Comunidad />
         <Contacto />
@@ -118,7 +119,8 @@ function LangSwitch() {
 function Header() {
   const [open, setOpen] = useState(false);
   const { dark, toggle } = useTheme();
-  const { t } = useT();
+  const { t, lang } = useT();
+  const nav = availableGallery.length ? [...t.nav.slice(0,-1), {id:'galeria',label:lang==='es'?'Galería':'Gallery'}, ...t.nav.slice(-1)] : t.nav;
 
   useEffect(() => {
     if (!open) return;
@@ -136,7 +138,7 @@ function Header() {
         </a>
         <nav aria-label={t.ui.navMain} className="hidden xl:block">
           <ul className="flex items-center gap-5 text-sm">
-            {t.nav.map((n) => (
+            {nav.map((n) => (
               <li key={n.id}>
                 <a href={`#${n.id}`} className="text-muted-foreground transition-colors hover:text-foreground">
                   {n.label}
@@ -172,7 +174,7 @@ function Header() {
       {open && (
         <nav id="menu-movil" aria-label={t.ui.navMobile} className="border-t border-border bg-background xl:hidden">
           <ul className="mx-auto max-w-6xl px-5 py-3">
-            {t.nav.map((n) => (
+            {nav.map((n) => (
               <li key={n.id}>
                 <a href={`#${n.id}`} onClick={() => setOpen(false)} className="block border-b border-border py-3 font-serif text-lg last:border-0">
                   {n.label}
@@ -370,6 +372,53 @@ function Trayectoria() {
               ))}
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+// Gallery assets are discovered at build time; no broken links while uploads are pending.
+const galleryFiles = import.meta.glob("./media/*.{jpg,jpeg,png,webp,mp4}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const galleryItems = [
+  { file: "fep-grupo.jpg", es: "XXXI Congreso Nacional de la FEP", en: "31st FEP National Congress", group: "fep", video: false },
+  { file: "fep-congreso.mp4", es: "Registro del Congreso Nacional", en: "National Congress footage", group: "fep", video: true },
+  { file: "encuentro-grupal.mp4", es: "Encuentro grupal", en: "Group gathering", group: "fep", video: true },
+  { file: "presentacion-musical.mp4", es: "Presentación musical", en: "Musical performance", group: "fep", video: true },
+  { file: "unt-fachada.jpg", es: "Fachada de la Universidad Nacional de Trujillo", en: "National University of Trujillo entrance", group: "unt", video: false },
+  { file: "unt-campus.jpg", es: "Campus de la UNT · 23 de abril de 2026", en: "UNT campus · April 23, 2026", group: "unt", video: false },
+  { file: "trujillo-mapa.jpg", es: "Ubicación referencial: Trujillo, Perú", en: "Reference location: Trujillo, Peru", group: "unt", video: false },
+];
+const availableGallery = galleryItems.filter(item => galleryFiles["./media/" + item.file]);
+
+function Galeria() {
+  const { lang } = useT();
+  const [filter, setFilter] = useState("all");
+  if (!availableGallery.length) return null;
+  const es = lang === "es";
+  const visible = availableGallery.filter(item => filter === "all" || item.group === filter);
+  return (
+    <section id="galeria" className="border-y border-border bg-muted/50">
+      <div className="mx-auto max-w-6xl px-5 py-20">
+        <SectionHead num="03B" kicker={es ? "Registro visual" : "Visual archive"} title={es ? "Experiencias y participación estudiantil" : "Experiences and student engagement"} />
+        <p className="mb-6 max-w-2xl text-muted-foreground">{es ? "Memorias visuales de encuentros estudiantiles y recorridos universitarios." : "Visual memories of student gatherings and university visits."}</p>
+        <div role="group" aria-label={es ? "Filtrar galería" : "Filter gallery"} className="mb-8 flex flex-wrap gap-2">
+          {[["all", es ? "Todo" : "All"], ["fep", es ? "Encuentros estudiantiles" : "Student gatherings"], ["unt", es ? "Trujillo y UNT" : "Trujillo and UNT"]].map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-card aria-pressed:bg-primary aria-pressed:text-primary-foreground">{label}</button>
+          ))}
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map(item => {
+            const url = galleryFiles["./media/" + item.file];
+            const title = item[lang];
+            return <figure key={item.file} className="overflow-hidden rounded-lg border border-border bg-card">
+              <div className="flex aspect-[4/3] items-center justify-center bg-muted">
+                {item.video ? <video src={url} controls playsInline preload="none" aria-label={title} className="h-full w-full bg-black object-contain" /> : <a href={url} target="_blank" rel="noopener noreferrer" className="block h-full w-full" aria-label={title}><img src={url} alt={title} loading="lazy" decoding="async" className="h-full w-full object-contain" /></a>}
+              </div>
+              <figcaption className="p-4"><span className="font-mono text-xs uppercase tracking-wider text-coffee">{item.video ? "Video" : es ? "Fotografía" : "Photograph"}</span><h3 className="mt-1 text-lg font-semibold">{title}</h3></figcaption>
+            </figure>
+          })}
         </div>
       </div>
     </section>
