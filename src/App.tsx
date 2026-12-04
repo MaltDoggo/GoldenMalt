@@ -1,0 +1,568 @@
+
+import { createContext, useContext, useEffect, useState } from "react";
+import { Malt } from "./components/Malt";
+import { alias, content, enlaces, nombre, type Content, type EstadoId, type Lang } from "./content/site";
+
+
+
+const LangCtx = createContext<{ lang: Lang; t: Content; setLang: (l: Lang) => void }>({
+  lang: "es",
+  t: content.es,
+  setLang: () => {},
+});
+const useT = () => useContext(LangCtx);
+
+function useLangState() {
+  const [lang, setLangState] = useState<Lang>("es");
+  useEffect(() => {
+    const saved = localStorage.getItem("gm-lang");
+    if (saved === "en" || saved === "es") setLangState(saved);
+  }, []);
+  useEffect(() => {
+    const t = content[lang];
+    document.documentElement.lang = lang;
+    document.title = t.meta.title;
+    for (const sel of ['meta[name="description"]', 'meta[property="og:description"]']) {
+      document.querySelector(sel)?.setAttribute("content", t.meta.description);
+    }
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.meta.title);
+  }, [lang]);
+  const setLang = (l: Lang) => {
+    localStorage.setItem("gm-lang", l);
+    setLangState(l);
+  };
+  return { lang, t: content[lang], setLang };
+}
+
+
+
+export default function Index() {
+  const value = useLangState();
+  return (
+    <LangCtx.Provider value={value}>
+      <Page />
+    </LangCtx.Provider>
+  );
+}
+
+function Page() {
+  const { t } = useT();
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
+        {t.ui.skip}
+      </a>
+      <Header />
+      <main id="contenido">
+        <Hero />
+        <SobreMi />
+        <Investigacion />
+        <Trayectoria />
+        <Publicaciones />
+        <Comunidad />
+        <Contacto />
+      </main>
+      <footer className="border-t border-border py-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 text-sm text-muted-foreground sm:flex-row sm:justify-between">
+          <p>
+            © {nombre} · <span className="font-serif italic">{alias}</span>
+          </p>
+          <p>{t.ui.footerArt}</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+/* ---------- Header ---------- */
+
+function useTheme() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const saved = localStorage.getItem("gm-theme");
+    const initial = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDark(initial);
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
+  const toggle = () =>
+    setDark((d) => {
+      localStorage.setItem("gm-theme", d ? "light" : "dark");
+      return !d;
+    });
+  return { dark, toggle };
+}
+
+function LangSwitch() {
+  const { lang, setLang, t } = useT();
+  return (
+    <div role="group" aria-label={t.ui.langLabel} className="flex rounded-md border border-border p-0.5 text-xs font-medium">
+      {(["es", "en"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          lang={l}
+          aria-pressed={lang === l}
+          aria-label={l === "es" ? "Español" : "English"}
+          onClick={() => setLang(l)}
+          className="rounded-sm px-2 py-1.5 uppercase text-muted-foreground hover:text-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const { dark, toggle } = useTheme();
+  const { t } = useT();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
+        <a href="#inicio" className="min-w-0" onClick={() => setOpen(false)}>
+          <span className="block truncate font-serif text-base font-semibold sm:text-lg">{nombre}</span>
+          <span className="hidden text-xs text-muted-foreground sm:block">{t.ui.tagline}</span>
+        </a>
+        <nav aria-label={t.ui.navMain} className="hidden xl:block">
+          <ul className="flex items-center gap-5 text-sm">
+            {t.nav.map((n) => (
+              <li key={n.id}>
+                <a href={`#${n.id}`} className="text-muted-foreground transition-colors hover:text-foreground">
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex shrink-0 items-center gap-1">
+          <LangSwitch />
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={dark ? t.ui.toLight : t.ui.toDark}
+            className="flex size-10 items-center justify-center rounded-md text-foreground hover:bg-muted"
+          >
+            {dark ? <SunIcon /> : <MoonIcon />}
+          </button>
+          <button
+            type="button"
+            className="flex size-10 items-center justify-center rounded-md hover:bg-muted xl:hidden"
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            aria-label={open ? t.ui.closeMenu : t.ui.openMenu}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav id="menu-movil" aria-label={t.ui.navMobile} className="border-t border-border bg-background xl:hidden">
+          <ul className="mx-auto max-w-6xl px-5 py-3">
+            {t.nav.map((n) => (
+              <li key={n.id}>
+                <a href={`#${n.id}`} onClick={() => setOpen(false)} className="block border-b border-border py-3 font-serif text-lg last:border-0">
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+/* ---------- Secciones ---------- */
+
+function SectionHead({ num, kicker, title }: { num: string; kicker: string; title: string }) {
+  return (
+    <div className="mb-10 grid gap-3 border-t border-foreground/80 pt-5 md:grid-cols-[10rem_1fr]">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-coffee">
+        {num} · {kicker}
+      </p>
+      <h2 className="text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
+    </div>
+  );
+}
+
+function Hero() {
+  const { t } = useT();
+  return (
+    <section id="inicio" className="relative overflow-hidden border-b border-border">
+      <div className="grid-paper pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-6xl items-end gap-10 px-5 py-16 md:grid-cols-[1fr_auto] md:py-24">
+        <div className="animate-rise max-w-3xl">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-coffee">{t.persona.contexto}</p>
+          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">{nombre}</h1>
+          <p className="mt-4 text-lg font-medium md:text-xl">{t.persona.rol}</p>
+          <p className="mt-2 text-muted-foreground">{t.persona.subtitulo}</p>
+          <blockquote className="mt-8 border-l-2 border-accent pl-5 font-serif text-lg italic md:text-xl">«{t.persona.lema}»</blockquote>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href="#investigacion" className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
+              {t.ui.ctaResearch}
+            </a>
+            <a href="#sobre-mi" className="rounded-md border border-foreground/30 px-5 py-3 text-sm font-medium hover:bg-muted">
+              {t.ui.ctaAbout}
+            </a>
+          </div>
+        </div>
+        <figure className="animate-rise flex items-center gap-4 rounded-lg border border-border bg-card p-3 pr-5 [animation-delay:150ms] md:mb-2">
+          <div className="size-20 shrink-0 overflow-hidden rounded-full bg-paper">
+            <Malt className="h-auto w-full translate-y-1" title={t.ui.mascotAlt} />
+          </div>
+          <figcaption className="text-sm">
+            <span className="block text-xs text-muted-foreground">{t.ui.signature}</span>
+            <span className="block font-serif text-lg italic">{alias}</span>
+            <a href="#comunidad" className="text-coffee underline-offset-4 hover:underline">{t.ui.mascotLink}</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function SobreMi() {
+  const { t } = useT();
+  const sobreMi = t.sobreMi;
+  const icons = [MicrobeIcon, FlaskIcon, ReactorIcon, LeafIcon];
+  return (
+    <section id="sobre-mi" className="mx-auto max-w-6xl px-5 py-20">
+      <SectionHead num="01" {...t.secciones.sobreMi} />
+      <div className="grid gap-12 md:grid-cols-[10rem_1fr]">
+        <div />
+        <div className="space-y-10">
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed">
+            {sobreMi.parrafos.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <div>
+            <h3 className="mb-4 text-xl font-semibold">{t.ui.interestsTitle}</h3>
+            <ul className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
+              {sobreMi.intereses.map((i, idx) => {
+                const Icon = icons[idx % icons.length] ?? LeafIcon;
+                return (
+                  <li key={i.titulo} className="flex gap-4 bg-card p-5">
+                    <Icon className="size-8 shrink-0 text-honey" />
+                    <div className="min-w-0">
+                      <p className="font-semibold">{i.titulo}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{i.texto}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const filtros = ["todos", "propuesta", "desarrollo", "interes"] as const;
+type Filtro = "todos" | EstadoId;
+
+function Investigacion() {
+  const { t } = useT();
+  const proyectos = t.proyectos;
+  const [filtro, setFiltro] = useState<Filtro>("todos");
+  const lista = filtro === "todos" ? proyectos : proyectos.filter((p) => p.estado === filtro);
+  return (
+    <section id="investigacion" className="border-y border-border bg-muted/50">
+      <div className="mx-auto max-w-6xl px-5 py-20">
+        <SectionHead num="02" {...t.secciones.investigacion} />
+        <p className="mb-6 max-w-2xl text-muted-foreground">
+          {t.ui.researchNote}
+        </p>
+        <div role="group" aria-label={t.ui.filterLabel} className="mb-8 flex flex-wrap gap-2">
+          {filtros.map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={filtro === f}
+              onClick={() => setFiltro(f)}
+              className="rounded-full border border-foreground/25 px-4 py-2 text-sm transition-colors hover:bg-card aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              {f === "todos" ? t.ui.filterAll : t.estados[f]}
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {t.ui.shown(lista.length)}
+        </p>
+        <ul className="grid gap-6 md:grid-cols-3">
+          {lista.map((p) => (
+            <ProyectoCard key={p.id} p={p} />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function ProyectoCard({ p }: { p: Content["proyectos"][number] }) {
+  const { t } = useT();
+  return (
+    <li className="animate-rise flex flex-col rounded-lg border border-border bg-card p-6 shadow-xs transition-shadow hover:shadow-md">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <span className="rounded-sm border border-coffee/40 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-coffee">
+          {t.estados[p.estado]}
+        </span>
+        <span className="text-xs text-muted-foreground">{p.area}</span>
+      </div>
+      <h3 className="text-xl font-semibold leading-snug">{p.titulo}</h3>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{p.resumen}</p>
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {p.etiquetas.map((t) => (
+          <li key={t} className="rounded-sm bg-secondary px-2 py-1 text-xs text-secondary-foreground">
+            {t}
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+function Trayectoria() {
+  const { t } = useT();
+  const { trayectoria, participacion } = t;
+  return (
+    <section id="trayectoria" className="mx-auto max-w-6xl px-5 py-20">
+      <SectionHead num="03" {...t.secciones.trayectoria} />
+      <div className="grid gap-12 md:grid-cols-[10rem_1fr]">
+        <div />
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+          <ol className="relative border-l border-border">
+            {trayectoria.map((t) => (
+              <li key={t.titulo} className="mb-8 ml-6 last:mb-0">
+                <span className="absolute -left-[5px] mt-2 size-2.5 rounded-full bg-accent ring-4 ring-background" aria-hidden="true" />
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-mono text-sm text-coffee">{t.periodo}</span>
+                  <span className="rounded-sm bg-secondary px-2 py-0.5 text-xs">{t.estado}</span>
+                </div>
+                <h3 className="mt-1 text-lg font-semibold">{t.titulo}</h3>
+                <p className="text-muted-foreground">{t.texto}</p>
+              </li>
+            ))}
+          </ol>
+          <div>
+            <h3 className="mb-4 text-xl font-semibold">{t.ui.participationTitle}</h3>
+            <ul className="space-y-4">
+              {participacion.map((p) => (
+                <li key={p.titulo} className="rounded-md border border-border bg-card p-5">
+                  <p className="font-semibold">{p.titulo}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{p.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Publicaciones() {
+  const { t } = useT();
+  const publicaciones = t.publicaciones;
+  return (
+    <section id="publicaciones" className="border-y border-border bg-muted/50">
+      <div className="mx-auto max-w-6xl px-5 py-20">
+        <SectionHead num="04" {...t.secciones.publicaciones} />
+        <div className="grid gap-12 md:grid-cols-[10rem_1fr]">
+          <div />
+          <div className="max-w-2xl rounded-lg border border-dashed border-foreground/30 bg-card p-8">
+            <p className="font-serif text-2xl font-semibold">{publicaciones.estado}</p>
+            <ul className="mt-5 space-y-2 text-muted-foreground">
+              {publicaciones.notas.map((n) => (
+                <li key={n} className="flex gap-3">
+                  <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-honey" aria-hidden="true" />
+                  {n}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Comunidad() {
+  const { t } = useT();
+  const comunidad = t.comunidad;
+  return (
+    <section id="comunidad" className="mx-auto max-w-6xl px-5 py-20">
+      <SectionHead num="05" {...t.secciones.comunidad} />
+      <div className="grid items-center gap-12 md:grid-cols-[10rem_1fr]">
+        <div />
+        <div className="grid items-center gap-10 sm:grid-cols-[14rem_1fr]">
+          <div className="mx-auto w-48 rounded-full border border-border bg-paper p-4 sm:w-full">
+            <Malt className="h-auto w-full" title={t.ui.mascotAlt} />
+          </div>
+          <div>
+            <div className="space-y-4 text-lg leading-relaxed">
+              {comunidad.parrafos.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {comunidad.valores.map((v) => (
+                <li key={v} className="rounded-full border border-accent px-4 py-1.5 font-serif italic">
+                  {v}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contacto() {
+  const { t } = useT();
+  const c = t.contacto;
+  const items = [
+    { label: c.email, value: enlaces.email, href: `mailto:${enlaces.email}`, external: false, Icon: MailIcon },
+    { label: c.linkedin, value: "juan-de-dios-ticona-coaguila", href: enlaces.linkedin, external: true, Icon: LinkedInIcon },
+    { label: c.cti, value: c.ctiAction, href: enlaces.ctiVitae, external: true, Icon: DocIcon },
+    { label: c.orcid, value: enlaces.orcidId, href: enlaces.orcid, external: true, Icon: OrcidIcon },
+  ];
+  return (
+    <section id="contacto" className="bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-6xl px-5 py-20">
+        <div className="mb-10 grid gap-3 border-t border-primary-foreground/60 pt-5 md:grid-cols-[10rem_1fr]">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-80">06 · {t.secciones.contacto.kicker}</p>
+          <h2 className="text-3xl font-semibold md:text-4xl">{t.secciones.contacto.title}</h2>
+        </div>
+        <div className="grid gap-12 md:grid-cols-[10rem_1fr]">
+          <div />
+          <div>
+            <p className="mb-6 max-w-xl opacity-90">{t.ui.contactIntro}</p>
+            <ul className="grid gap-px overflow-hidden rounded-md border border-primary-foreground/20 bg-primary-foreground/20 sm:grid-cols-2">
+              {items.map(({ label, value, href, external, Icon }) => (
+                <li key={label} className="bg-primary">
+                  <a
+                    href={href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-4 p-5 transition-colors hover:bg-primary-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+                  >
+                    <Icon className="size-6 shrink-0 text-accent" />
+                    <span className="min-w-0">
+                      <span className="block text-xs uppercase tracking-wider opacity-80">{label}</span>
+                      <span className="block break-all font-medium underline-offset-4 group-hover:underline">{value}</span>
+                      {external && <span className="sr-only"> {t.ui.newTab}</span>}
+                    </span>
+                    {external && <span aria-hidden="true" className="ml-auto shrink-0 opacity-70">↗</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Iconos ---------- */
+
+type IconProps = { className?: string };
+const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+
+function MoleculeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} {...base}>
+      <circle cx="24" cy="12" r="5" /><circle cx="10" cy="34" r="5" /><circle cx="38" cy="34" r="5" />
+      <path d="M21.5 16.5 12.5 29.5M26.5 16.5l9 13M15 34h18" />
+    </svg>
+  );
+}
+function MicrobeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} {...base}>
+      <ellipse cx="16" cy="16" rx="10" ry="7" transform="rotate(-30 16 16)" />
+      <circle cx="13" cy="15" r="1.5" /><circle cx="18" cy="18" r="1" />
+      <path d="M25 8l3-3M7 24l-3 3M24 22l3 2M8 10 5 8" />
+    </svg>
+  );
+}
+function FlaskIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} {...base}>
+      <path d="M12 4h8M13 4v8L6 26a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3l-7-14V4" />
+      <path d="M9 21h14" /><circle cx="14" cy="24" r="1" /><circle cx="19" cy="25" r="1.2" />
+    </svg>
+  );
+}
+function ReactorIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} {...base}>
+      <rect x="8" y="7" width="16" height="21" rx="3" /><path d="M16 3v14M12 17h8M8 13h16" /><path d="M24 20h4M4 22h4" />
+    </svg>
+  );
+}
+function LeafIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} {...base}>
+      <path d="M6 26C6 12 14 6 27 5c0 13-6 21-19 21" /><path d="M6 26 18 14" />
+    </svg>
+  );
+}
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" {...base}>
+      <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  );
+}
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" {...base}>
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </svg>
+  );
+}
+function MailIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
+function LinkedInIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+    </svg>
+  );
+}
+function DocIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" />
+    </svg>
+  );
+}
+function OrcidIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <circle cx="12" cy="12" r="9" /><path d="M9 10v7M9 7v.01M12.5 17v-7h2a3.5 3.5 0 0 1 0 7z" />
+    </svg>
+  );
+}
