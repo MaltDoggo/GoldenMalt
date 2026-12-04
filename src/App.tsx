@@ -380,7 +380,7 @@ function Trayectoria() {
 
 
 // Gallery assets are discovered at build time; no broken links while uploads are pending.
-const galleryFiles = import.meta.glob("./media/*.{jpg,jpeg,png,webp,mp4}", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const galleryFiles = import.meta.glob(["./media/*.{jpg,jpeg,png,webp,mp4}", "../*.{jpg,jpeg,png,webp,mp4}"], { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const galleryItems = [
   { file: "fep-grupo.jpg", es: "XXXI Congreso Nacional de la FEP", en: "31st FEP National Congress", group: "fep", video: false },
   { file: "fep-congreso.mp4", es: "Registro del Congreso Nacional", en: "National Congress footage", group: "fep", video: true },
@@ -390,7 +390,8 @@ const galleryItems = [
   { file: "unt-campus.jpg", es: "Campus de la UNT · 23 de abril de 2026", en: "UNT campus · April 23, 2026", group: "unt", video: false },
   { file: "trujillo-mapa.jpg", es: "Ubicación referencial: Trujillo, Perú", en: "Reference location: Trujillo, Peru", group: "unt", video: false },
 ];
-const availableGallery = galleryItems.filter(item => galleryFiles["./media/" + item.file]);
+const galleryUrl = (file: string) => galleryFiles["./media/" + file] ?? galleryFiles["../" + file];
+const availableGallery = galleryItems.filter(item => galleryUrl(item.file));
 
 function Galeria() {
   const { lang } = useT();
@@ -410,7 +411,7 @@ function Galeria() {
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map(item => {
-            const url = galleryFiles["./media/" + item.file];
+            const url = galleryUrl(item.file);
             const title = item[lang];
             return <figure key={item.file} className="overflow-hidden rounded-lg border border-border bg-card">
               <div className="flex aspect-[4/3] items-center justify-center bg-muted">
