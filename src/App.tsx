@@ -1,6 +1,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { Malt } from "./components/Malt";
+import { volunteerEvents } from "./content/voluntariado";
 import { alias, content, enlaces, nombre, type Content, type EstadoId, type Lang } from "./content/site";
 
 
@@ -59,6 +60,7 @@ function Page() {
         <Investigacion />
         <Trayectoria />
         <Hitos />
+        <Voluntariado />
         <Galeria />
         <Bitacora />
         <Publicaciones />
@@ -122,7 +124,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { dark, toggle } = useTheme();
   const { t, lang } = useT();
-  const nav = [...t.nav.slice(0,-1), ...(availableGallery.length ? [{id:"galeria",label:lang==="es"?"Galería":"Gallery"}] : []), {id:"hitos",label:lang==="es"?"Hitos":"Milestones"}, {id:"bitacora",label:lang==="es"?"Bitácora":"Journal"}, ...t.nav.slice(-1)];
+  const nav = [...t.nav.slice(0,-1), ...(availableGallery.length ? [{id:"galeria",label:lang==="es"?"Galería":"Gallery"}] : []), {id:"hitos",label:lang==="es"?"Hitos":"Milestones"}, {id:"voluntariado",label:lang==="es"?"Voluntariado":"Volunteering"}, {id:"bitacora",label:lang==="es"?"Bitácora":"Journal"}, ...t.nav.slice(-1)];
 
   useEffect(() => {
     if (!open) return;
@@ -347,7 +349,7 @@ function ProyectoCard({ p }: { p: Content["proyectos"][number] }) {
 }
 
 function Trayectoria() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const { trayectoria, participacion } = t;
   return (
     <section id="trayectoria" className="mx-auto max-w-6xl px-5 py-20">
@@ -372,9 +374,8 @@ function Trayectoria() {
             <h3 className="mb-4 text-xl font-semibold">{t.ui.participationTitle}</h3>
             <ul className="space-y-4">
               {participacion.map((p) => (
-                <li key={p.titulo} className="rounded-md border border-border bg-card p-5">
-                  <p className="font-semibold">{p.titulo}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{p.texto}</p>
+                <li key={p.titulo} className="rounded-md border border-border bg-card">
+                  {p.titulo === "Voluntariado" || p.titulo === "Volunteering" ? <a href="#voluntariado" className="gm-volunteer-link block rounded-md p-5"><p className="font-semibold">{p.titulo} <span aria-hidden="true">↗</span></p><p className="mt-1 text-sm text-muted-foreground">{p.texto}</p><span className="gm-volunteer-cta">{lang==="es"?"Ver experiencias, fotografías y certificados":"View experiences, photos and certificates"} →</span></a> : <div className="p-5"><p className="font-semibold">{p.titulo}</p><p className="mt-1 text-sm text-muted-foreground">{p.texto}</p></div>}
                 </li>
               ))}
             </ul>
@@ -478,6 +479,47 @@ function Hitos() {
       </article>
     </div>
   </div></section>
+}
+
+// Public assets only; PDFs and photos are bundled by Vite when present.
+const volunteerAssets = import.meta.glob("./voluntariado/*/*.{jpg,jpeg,png,webp,pdf}", { eager: true, query: "?url", import: "default" }) as Record<string,string>;
+
+function Voluntariado() {
+  const {lang} = useT();
+  const es = lang === "es";
+  return <section id="voluntariado" className="gm-volunteer"><div className="mx-auto max-w-6xl px-5 py-20">
+    <SectionHead num="03D" kicker={es?"COMPROMISO SOCIAL":"SOCIAL ENGAGEMENT"} title={es?"Voluntariado y experiencias":"Volunteering and experiences"}/>
+    <p className="gm-volunteer-intro">{es?"Un registro de mi participación en iniciativas comunitarias, educativas y de salud. Aquí reuniré mis experiencias, fotografías y documentos de cada actividad.":"A record of my involvement in community, educational and health initiatives. This is where I will collect my experiences, photographs and documents from each activity."}</p>
+    <div className="gm-volunteer-grid">
+      {volunteerEvents.map(event => {
+        const info=event[lang];
+        const files=Object.entries(volunteerAssets).filter(([path])=>path.startsWith("./voluntariado/"+event.id+"/")).sort(([x],[y])=>x.localeCompare(y));
+        const photos=files.filter(([path])=>!path.toLowerCase().endsWith(".pdf")&&!path.split("/").pop()?.startsWith("certificado"));
+        const certificates=files.filter(([path])=>path.toLowerCase().endsWith(".pdf")||path.split("/").pop()?.startsWith("certificado"));
+        return <article className="gm-volunteer-card" key={event.id} id={"vol-"+event.id}>
+          {photos[0] && <img className="gm-volunteer-cover" src={photos[0][1]} alt={info.title} loading="lazy" decoding="async"/>}
+          <div className="gm-volunteer-content">
+            <p className="gm-mini-label">{info.category}</p>
+            <h3>{info.title}</h3><p className="gm-volunteer-org">{info.organization}</p>
+            <p>{info.summary}</p>
+            <div className="gm-volunteer-meta"><span>{photos.length} {es?"fotos":"photos"}</span><span>{certificates.length} {es?"certificados":"certificates"}</span></div>
+            <details className="gm-volunteer-details">
+              <summary>{es?"Ver experiencia y evidencias":"View experience and records"} <span aria-hidden="true">＋</span></summary>
+              <div className="gm-volunteer-detail-body">
+                <h4>{es?"Mi experiencia":"My experience"}</h4>
+                {info.story ? <p className="gm-volunteer-story">{info.story}</p> : <p className="gm-volunteer-pending">{es?"Relato personal pendiente de incorporar.":"Personal account to be added."}</p>}
+                <h4>{es?"Galería fotográfica":"Photo gallery"}</h4>
+                {photos.length ? <div className="gm-volunteer-photos">{photos.map(([path,url],i)=><a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={info.title+" · "+(i+1)} loading="lazy" decoding="async"/></a>)}</div> : <p className="gm-volunteer-pending">{es?"Aún no hay fotografías publicadas.":"No photos published yet."}</p>}
+                <h4>{es?"Certificados y constancias":"Certificates and records"}</h4>
+                {certificates.length ? <div className="gm-volunteer-certificates">{certificates.map(([path,url],i)=><a className="gm-button gm-button-secondary" key={path} href={url} download={path.split("/").pop()}>{es?"Descargar documento":"Download document"} {i+1} ↓</a>)}</div> : <p className="gm-volunteer-pending">{es?"No hay certificados publicados por el momento.":"No certificates published at this time."}</p>}
+              </div>
+            </details>
+          </div>
+        </article>;
+      })}
+    </div>
+    <a href="#trayectoria" className="gm-volunteer-back">← {es?"Volver a mi trayectoria":"Back to my journey"}</a>
+  </div></section>;
 }
 
 function Publicaciones() {

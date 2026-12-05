@@ -271,3 +271,33 @@
 .gm-mobility-docs img{aspect-ratio:1;object-fit:contain}
 @media(min-width:640px){.gm-roots{grid-template-columns:1.15fr 1fr}.gm-affiliation-grid{grid-template-columns:1fr 1fr}.gm-milestone-grid{grid-template-columns:1fr 1.2fr}}
 @media(max-width:480px){.gm-institution-logo{width:56px;height:56px}.gm-mobility-docs{grid-template-columns:1fr}}
+
+
+/* Volunteer experience archive */
+.gm-volunteer-link{transition:background .2s}
+.gm-volunteer-link:hover{background:var(--gm-soft)}
+.gm-volunteer-link .gm-volunteer-cta{display:block;margin-top:.9rem;font-size:.8rem;font-weight:650;color:var(--gm-green)}
+.gm-volunteer{background:var(--gm-hero);border-block:1px solid var(--gm-line)}
+.gm-volunteer-intro{max-width:45rem;color:var(--muted-foreground);line-height:1.75;margin-bottom:2rem}
+.gm-volunteer-grid{display:grid;gap:1rem;align-items:start}
+.gm-volunteer-card{background:var(--card);border:1px solid var(--gm-line);border-radius:1.15rem;overflow:hidden;box-shadow:var(--gm-shadow)}
+.gm-volunteer-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.gm-volunteer-content{padding:1.35rem}
+.gm-volunteer-card h3{font-family:var(--font-sans);font-size:1.35rem;line-height:1.25;letter-spacing:-.035em;font-weight:650;margin:.65rem 0 .35rem}
+.gm-volunteer-org{font-size:.82rem;font-weight:600;color:var(--gm-green);margin-bottom:.9rem}
+.gm-volunteer-content>p:not(.gm-mini-label):not(.gm-volunteer-org){font-size:.94rem;line-height:1.65;color:var(--muted-foreground)}
+.gm-volunteer-meta{display:flex;gap:1rem;margin:1.1rem 0;font-size:.78rem;color:var(--muted-foreground)}
+.gm-volunteer-details{border-top:1px solid var(--gm-line)}
+.gm-volunteer-details summary{display:flex;justify-content:space-between;align-items:center;gap:.5rem;list-style:none;cursor:pointer;min-height:48px;font-size:.86rem;font-weight:650;color:var(--gm-green)}
+.gm-volunteer-details summary::-webkit-details-marker{display:none}
+.gm-volunteer-details[open] summary span{transform:rotate(45deg)}
+.gm-volunteer-detail-body{display:grid;gap:.8rem;padding-bottom:.3rem}
+.gm-volunteer-detail-body h4{font-size:.92rem;font-weight:650;margin-top:.5rem}
+.gm-volunteer-story{white-space:pre-line;font-size:.9rem;line-height:1.7}
+.gm-volunteer-pending{font-size:.82rem;line-height:1.5;color:var(--muted-foreground)}
+.gm-volunteer-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.gm-volunteer-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem}
+.gm-volunteer-certificates{display:grid;gap:.5rem}
+.gm-volunteer-back{display:inline-block;margin-top:1.8rem;font-size:.9rem;font-weight:600;color:var(--gm-green)}
+@media(min-width:640px){.gm-volunteer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.gm-volunteer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
