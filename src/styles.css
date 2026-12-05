@@ -632,3 +632,18 @@
 .gm-ags-extra{margin:.5rem 0 1rem;max-width:280px}
 .gm-ags-extra img{width:100%;border-radius:.65rem}
 @media(min-width:900px){.gm-ags-spread.has-collage{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.gm-ags-mosaic{grid-auto-rows:125px}.gm-ags-mosaic[data-count="4"] .main{grid-column:1;grid-row:span 2}.gm-ags-mosaic[data-count="4"] .samples{grid-column:1/-1}.gm-ags-formulations{grid-template-columns:repeat(4,minmax(0,1fr))}.gm-ags-results{grid-template-columns:1fr 1fr}}
+
+
+/* Andean Golden Seeds: photographic record of dough formulations */
+.gm-ags-dough{margin:1.3rem 0;padding:1rem;border:1px solid var(--gm-line);border-radius:.85rem}
+.gm-ags-dough-intro h5{font-size:1.12rem;font-weight:650;margin:.4rem 0 .55rem}
+.gm-ags-dough-intro>p:last-child{font-size:.84rem;line-height:1.65;color:var(--muted-foreground);margin-bottom:.9rem}
+.gm-ags-dough-figure{margin:0}
+.gm-ags-dough-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.gm-ags-dough-photo{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--gm-line);border-radius:.55rem;background:var(--gm-soft);text-decoration:none}
+.gm-ags-dough-photo.overview{grid-column:1/-1}
+.gm-ags-dough-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#191919}
+.gm-ags-dough-photo.overview img{aspect-ratio:16/7;object-fit:contain}
+.gm-ags-dough-photo span{padding:.45rem .5rem;font-size:.72rem;line-height:1.4}
+.gm-ags-dough-figure figcaption{font-size:.72rem;line-height:1.5;color:var(--muted-foreground);margin-top:.55rem}
+@media(min-width:850px){.gm-ags-dough-mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}.gm-ags-dough-photo.overview{grid-column:1/-1}.gm-ags-dough-photo.overview img{max-height:245px}}
