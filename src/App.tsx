@@ -735,7 +735,9 @@ function SinTabuesJourney() {
     ["03-formacion-lideres.webp","Resumen de la formación","Training overview"],
     ["04-feria-impacto.webp","De lo aprendido a la acción","From learning to action"],
     ["05-colegio.webp","Institución Educativa Fernando Belaúnde Terry","Fernando Belaúnde Terry school"],
-    ["06-patio.webp","Espacio de la actividad educativa","Educational activity venue"]
+    ["06-patio.webp","Espacio de la actividad educativa","Educational activity venue"],
+    ["07-equipo-feria.webp","Registro del equipo de Sin Tabúes","Sin Tabúes team documentation"],
+    ["08-stand-dilo-sin-paltas.webp","Materiales del stand Dilo sin paltas","Dilo sin paltas stand materials"]
   ].map(([file,spanish,english])=>({file,url:asset(file),label:es?spanish:english})).filter(p=>p.url);
   const certificate=asset("certificado-constancia.pdf");
   const logo=asset("logo.webp");
@@ -752,7 +754,7 @@ function SinTabuesJourney() {
     </div>
     <div className="gm-tabues-story">
       <p>{es?"Mi participación en Moquegua Sin Tabúes fue una experiencia que trascendió la formación académica. Durante este programa tuve la oportunidad de conocer a grandes personas, entre ellas Sara, Treyci y Aracely, con quienes compartí momentos de aprendizaje y nuevas experiencias.":"My participation in Moquegua Sin Tabúes was an experience that went beyond academic training. Through the program, I had the opportunity to meet wonderful people, including Sara, Treyci and Aracely, with whom I shared learning moments and new experiences."}</p>
-      <p>{es?"Aprendí sobre derechos humanos, prevención de la violencia de género, comunicación y liderazgo juvenil. Lo aprendido adquirió un nuevo significado cuando tuvimos la oportunidad de compartir nuestros conocimientos con estudiantes de la Institución Educativa Fernando Belaúnde Terry.":"I learned about human rights, gender-based violence prevention, communication and youth leadership. What we learned took on new meaning when we had the opportunity to share our knowledge with students at Fernando Belaúnde Terry school."}</p>
+      <p>{es?"Aprendí sobre derechos humanos, prevención de la violencia de género, comunicación y liderazgo juvenil. Lo aprendido adquirió un nuevo significado cuando tuvimos la oportunidad de compartir nuestros conocimientos con estudiantes de la Institución Educativa Fernando Belaúnde Terry. Durante la feria participé en el stand «Dilo sin paltas», donde compartimos materiales y recursos informativos con la comunidad estudiantil.":"I learned about human rights, gender-based violence prevention, communication and youth leadership. What we learned took on new meaning when we had the opportunity to share our knowledge with students at Fernando Belaúnde Terry school. During the fair, I participated in the Dilo sin paltas stand, where we shared informational materials and resources with the student community."}</p>
       <p>{es?"Al finalizar el programa, obtuve una constancia que acredita mi formación y participación. Sin embargo, más allá del documento, me llevo las amistades, los recuerdos y la satisfacción de haber contribuido a una iniciativa de impacto social.":"At the end of the program, I received a certificate documenting my training and participation. Beyond that document, I take with me friendships, memories and the satisfaction of contributing to an initiative with social impact."}</p>
     </div>
     <p className="gm-tabues-context">{es?"Formación: 27 de junio al 8 de agosto. Fase de ferias: 12–13 de agosto de 2026. Los materiales del programa informan un alcance colectivo de más de 300 escolares; no es un resultado individual.":"Training: June 27 to August 8. Fair phase: August 12–13, 2026. Program materials report a collective reach of more than 300 school students; this is not an individual outcome."}</p>

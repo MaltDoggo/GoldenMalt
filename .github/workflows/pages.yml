@@ -44,6 +44,12 @@ jobs:
             mkdir -p src/voluntariado/moquegua-sin-tabues
             unzip -o -j GoldenMalt_Sin_Tabues.zip '*.webp' 'certificado-constancia.pdf' -d src/voluntariado/moquegua-sin-tabues
           fi
+      - name: Extract additional Sin Tabues photographs
+        run: |
+          if [ -f GoldenMalt_Sin_Tabues_extra.zip ]; then
+            mkdir -p src/voluntariado/moquegua-sin-tabues
+            unzip -o -j GoldenMalt_Sin_Tabues_extra.zip '07-equipo-feria.webp' '08-stand-dilo-sin-paltas.webp' -d src/voluntariado/moquegua-sin-tabues
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
