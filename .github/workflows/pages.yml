@@ -50,6 +50,12 @@ jobs:
             mkdir -p src/voluntariado/moquegua-sin-tabues
             unzip -o -j GoldenMalt_Sin_Tabues_extra.zip '07-equipo-feria.webp' '08-stand-dilo-sin-paltas.webp' -d src/voluntariado/moquegua-sin-tabues
           fi
+      - name: Extract FILMOQ cultural memories
+        run: |
+          if [ -f GoldenMalt_FILMOQ.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_FILMOQ.zip 'filmoq-*.webp' 'filmoq-video.mp4' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

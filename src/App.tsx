@@ -769,6 +769,43 @@ function SinTabuesJourney() {
   </article>;
 }
 
+function FilmoqJourney() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const photos=[
+    ["filmoq-reencuentro.webp","Reencuentro con Aracely","Reunion with Aracely","reunion"],
+    ["filmoq-unam.webp","Stand de la UNAM","UNAM stand","unam"],
+    ["filmoq-constancia.webp","Entrega de constancia","Certificate presentation","certificate"],
+    ["filmoq-escenario.webp","Encuentro cultural de FILMOQ","FILMOQ cultural gathering","stage"],
+    ["filmoq-taller.webp","Espacio de aprendizaje","Learning session","workshop"],
+    ["filmoq-quipu.webp","Actividad cultural del quipu","Quipu cultural activity","quipu"],
+    ["filmoq-retrato.webp","Una jornada en la feria","A day at the fair","portrait"],
+    ["filmoq-feria.webp","Espacios de la feria","Fair spaces","fair"]
+  ].map(([file,spanish,english,kind])=>({file,url:galleryUrl(file),label:es?spanish:english,kind})).filter(p=>p.url);
+  const featured=photos.slice(0,6);
+  const extra=photos.slice(6);
+  const clip=galleryUrl("filmoq-video.mp4");
+  return <article id="filmoq" className="gm-solid gm-filmoq">
+    <header className="gm-solid-header">
+      <InstitutionLogo file="filmoq-logo.webp" label="FILMOQ 2026"/>
+      <div><p className="gm-mini-label">{es?"CULTURA · LITERATURA · COMUNIDAD":"CULTURE · LITERATURE · COMMUNITY"}</p><h3>FILMOQ 2026</h3><p>{es?"4.ª Feria Internacional del Libro de Moquegua · Octubre de 2026":"4th Moquegua International Book Fair · October 2026"}</p></div>
+    </header>
+    <div className={"gm-filmoq-spread"+(featured.length?" has-collage":"")}>
+      <div className="gm-filmoq-story">
+        <h4>{es?"Entre libros y reencuentros":"Among books and reunions"}</h4>
+        <p>{es?"Mi participación en la cuarta Feria Internacional del Libro de Moquegua fue una oportunidad para acercarme a la literatura, la cultura y la identidad de nuestra región, descubriendo nuevas formas de aprendizaje más allá de las aulas universitarias.":"My participation in the fourth Moquegua International Book Fair was an opportunity to explore literature, culture and the identity of our region, discovering new ways of learning beyond the university classroom."}</p>
+        <p>{es?"Entre libros, actividades culturales y conversaciones, tuve también la alegría de reencontrarme con Aracely, una de las amistades que me dejó mi participación en Moquegua Sin Tabúes.":"Among books, cultural activities and conversations, I also had the joy of meeting Aracely again, one of the friendships I made through Moquegua Sin Tabúes."}</p>
+        <p className="gm-filmoq-reflection">{es?"Hay experiencias que no solo nos dejan conocimientos y reconocimientos, sino también personas con quienes volvemos a coincidir en el camino. FILMOQ fue una de ellas.":"Some experiences leave us not only with knowledge and recognition, but also with people whose paths cross ours again. FILMOQ was one of those experiences."}</p>
+      </div>
+      {featured.length>0 && <figure className="gm-filmoq-collage">
+        <div className="gm-filmoq-mosaic" data-count={featured.length}>{featured.map(p=><a key={p.file} className={"gm-filmoq-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.label}><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div>
+        <figcaption>{es?"Fragmentos de una experiencia cultural · archivo personal y fotografías de la Municipalidad Provincial Mariscal Nieto.":"Fragments of a cultural experience · personal archive and photographs by the Provincial Municipality of Mariscal Nieto."}</figcaption>
+      </figure>}
+    </div>
+    {(extra.length>0||clip) && <details className="gm-tabues-more"><summary>{es?"Más recuerdos de FILMOQ":"More FILMOQ memories"} <span aria-hidden="true">＋</span></summary><div className="gm-filmoq-extras">{extra.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}</figcaption></figure>)}{clip&&<figure><video src={clip} controls playsInline preload="metadata" aria-label={es?"Video de FILMOQ":"FILMOQ video"}/><figcaption>{es?"Recuerdo en video":"Video memory"}</figcaption></figure>}</div></details>}
+  </article>;
+}
+
 function Voluntariado() {
   const {lang} = useT();
   const es = lang === "es";
@@ -777,6 +814,7 @@ function Voluntariado() {
     <p className="gm-volunteer-intro">{es?"Un registro de mi participación en iniciativas comunitarias, educativas y de salud. Aquí reuniré mis experiencias, fotografías y documentos de cada actividad.":"A record of my involvement in community, educational and health initiatives. This is where I will collect my experiences, photographs and documents from each activity."}</p>
     <SolidJourney />
     <SinTabuesJourney />
+    <FilmoqJourney />
     <div className="gm-volunteer-grid">
       {volunteerEvents.filter(event=>event.id!=="moquegua-sin-tabues").map(event => {
         const info=event[lang];
