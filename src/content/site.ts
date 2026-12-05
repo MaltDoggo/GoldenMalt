@@ -75,7 +75,7 @@ const es = {
   sobreMi: {
     parrafos: [
       "Soy estudiante de Ingeniería Agroindustrial en la Universidad Nacional de Moquegua y curso el cuarto semestre (2026-II). Me estoy formando como investigador con una pregunta de fondo: cómo transformar materias primas y residuos en productos de valor mediante procesos biológicos.",
-      "Integro el semillero de investigación Andean Golden Seeds, en la línea de poscosecha y conservación, donde aprendo a plantear problemas, revisar literatura y diseñar propuestas con rigor.",
+      "Integro el semillero de investigación Andean Golden Seeds, en la línea de ciencia sensorial y del consumidor para el desarrollo de nuevos alimentos, donde aprendo a plantear problemas, revisar literatura y diseñar propuestas con rigor.",
     ],
     intereses: [
       { titulo: "Biotecnología microbiana", texto: "Microorganismos como herramientas para producir, conservar y transformar." },
@@ -112,7 +112,7 @@ const es = {
   ],
   trayectoria: [
     { periodo: "2026-II", titulo: "Cuarto semestre de Ingeniería Agroindustrial", texto: "Universidad Nacional de Moquegua.", estado: "En curso" },
-    { periodo: "Actual", titulo: "Semillero Andean Golden Seeds", texto: "Integrante en la línea de poscosecha y conservación.", estado: "En curso" },
+    { periodo: "Actual", titulo: "Semillero Andean Golden Seeds", texto: "Ciencia sensorial y del consumidor para el desarrollo de nuevos alimentos.", estado: "En curso" },
     { periodo: "2027", titulo: "Movilidad estudiantil CRISCOS", texto: "Estancia adjudicada en la Universidad Técnica de Oruro (Bolivia). Prevista, aún no realizada.", estado: "Prevista" },
     { periodo: "Meta", titulo: "Primera publicación científica", texto: "Objetivo de formación: preparar y someter un primer manuscrito.", estado: "Objetivo" },
   ],
@@ -205,7 +205,7 @@ const en: Content = {
   sobreMi: {
     parrafos: [
       "I am an Agroindustrial Engineering student at Universidad Nacional de Moquegua, currently in my fourth semester (2026-II). I am training as a researcher around one core question: how to turn raw materials and waste into valuable products through biological processes.",
-      "I am a member of the Andean Golden Seeds research group, in its postharvest and preservation line, where I am learning to frame problems, review the literature and design rigorous proposals.",
+      "I am a member of the Andean Golden Seeds research group, in its sensory and consumer science research line for the development of new foods, where I am learning to frame problems, review the literature and design rigorous proposals.",
     ],
     intereses: [
       { titulo: "Microbial biotechnology", texto: "Microorganisms as tools to produce, preserve and transform." },
@@ -242,7 +242,7 @@ const en: Content = {
   ],
   trayectoria: [
     { periodo: "2026-II", titulo: "Fourth semester, Agroindustrial Engineering", texto: "Universidad Nacional de Moquegua.", estado: "Ongoing" },
-    { periodo: "Current", titulo: "Andean Golden Seeds research group", texto: "Member of the postharvest and preservation line.", estado: "Ongoing" },
+    { periodo: "Current", titulo: "Andean Golden Seeds research group", texto: "Sensory and consumer science for the development of new foods.", estado: "Ongoing" },
     { periodo: "2027", titulo: "CRISCOS student exchange", texto: "Awarded exchange at Universidad Técnica de Oruro (Bolivia). Planned, not yet completed.", estado: "Planned" },
     { periodo: "Goal", titulo: "First scientific publication", texto: "Training goal: prepare and submit a first manuscript.", estado: "Goal" },
   ],
