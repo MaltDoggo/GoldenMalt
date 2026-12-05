@@ -98,6 +98,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_CONEIA_Ayacucho_actualizado.zip -d src/media
           fi
+      - name: Extract International Day of Play photographs
+        run: |
+          if [ -f GoldenMalt_Dia_del_Juego.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_Dia_del_Juego.zip 'juego-*.webp' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
