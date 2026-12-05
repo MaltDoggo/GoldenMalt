@@ -454,3 +454,25 @@
 .gm-tabues-certificate h4{font-weight:650;font-size:.95rem}
 .gm-tabues-certificate p{font-size:.75rem;color:var(--muted-foreground)}
 @media(min-width:760px){.gm-tabues-facts{grid-template-columns:repeat(4,minmax(0,1fr))}.gm-tabues-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Sin Tabúes editorial collage: prioritize action, team and evidence */
+.gm-tabues-spread{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+.gm-tabues-spread .gm-tabues-story{gap:.9rem;max-width:none}
+.gm-tabues-spread .gm-tabues-context{grid-column:1/-1;grid-row:2;margin:0}
+.gm-tabues-collage{min-width:0}
+.gm-tabues-collage>.gm-mini-label{margin-bottom:.65rem}
+.gm-tabues-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start}
+.gm-tabues-mosaic figure{margin:0;min-width:0}
+.gm-tabues-mosaic a{display:block;overflow:hidden;border:1px solid var(--gm-line);border-radius:.7rem;background:var(--muted)}
+.gm-tabues-mosaic img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;transition:transform .25s}
+.gm-tabues-mosaic a:hover img{transform:scale(1.025)}
+.gm-tabues-mosaic figcaption{font-size:.72rem;line-height:1.35;color:var(--muted-foreground);padding:.35rem .1rem}
+.gm-tabues-mosaic .gm-tabues-feature a{outline:1px solid var(--gm-green);outline-offset:1px}
+.gm-tabues-more{margin-top:1.35rem;border-top:1px solid var(--gm-line);border-bottom:1px solid var(--gm-line)}
+.gm-tabues-more summary{cursor:pointer;display:flex;justify-content:space-between;gap:.5rem;align-items:center;min-height:48px;font-size:.87rem;font-weight:650;color:var(--gm-green);list-style:none}
+.gm-tabues-more summary::-webkit-details-marker{display:none}
+.gm-tabues-more[open] summary span{transform:rotate(45deg)}
+@media(min-width:900px){.gm-tabues-spread.has-collage{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:1.5rem}.gm-tabues-spread .gm-tabues-collage{grid-column:2;grid-row:1}.gm-tabues-spread .gm-tabues-story{grid-column:1;grid-row:1;align-self:center}}
+@media(max-width:899px){.gm-tabues-spread .gm-tabues-context{grid-row:auto}}
+@media(prefers-reduced-motion:reduce){.gm-tabues-mosaic img{transition:none;transform:none!important}}

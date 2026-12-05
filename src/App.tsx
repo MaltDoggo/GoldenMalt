@@ -739,6 +739,9 @@ function SinTabuesJourney() {
     ["07-equipo-feria.webp","Registro del equipo de Sin Tabúes","Sin Tabúes team documentation"],
     ["08-stand-dilo-sin-paltas.webp","Materiales del stand Dilo sin paltas","Dilo sin paltas stand materials"]
   ].map(([file,spanish,english])=>({file,url:asset(file),label:es?spanish:english})).filter(p=>p.url);
+  const featuredOrder=["04-feria-impacto.webp","02-formacion-grupo.webp","08-stand-dilo-sin-paltas.webp","01-seleccion.webp"];
+  const featured=featuredOrder.flatMap(file=>photos.filter(p=>p.file===file));
+  const additional=photos.filter(p=>!featuredOrder.includes(p.file));
   const certificate=asset("certificado-constancia.pdf");
   const logo=asset("logo.webp");
   return <article id="vol-moquegua-sin-tabues" className="gm-solid gm-sintabues">
@@ -752,13 +755,16 @@ function SinTabuesJourney() {
       <div><strong>5</strong><p>{es?"Módulos formativos":"Training modules"}</p></div>
       <div><strong>14</strong><p>{es?"Líderes formados (programa)":"Leaders trained (program)"}</p></div>
     </div>
+    <div className={"gm-tabues-spread"+(featured.length?" has-collage":"")}>
     <div className="gm-tabues-story">
       <p>{es?"Mi participación en Moquegua Sin Tabúes fue una experiencia que trascendió la formación académica. Durante este programa tuve la oportunidad de conocer a grandes personas, entre ellas Sara, Treyci y Aracely, con quienes compartí momentos de aprendizaje y nuevas experiencias.":"My participation in Moquegua Sin Tabúes was an experience that went beyond academic training. Through the program, I had the opportunity to meet wonderful people, including Sara, Treyci and Aracely, with whom I shared learning moments and new experiences."}</p>
       <p>{es?"Aprendí sobre derechos humanos, prevención de la violencia de género, comunicación y liderazgo juvenil. Lo aprendido adquirió un nuevo significado cuando tuvimos la oportunidad de compartir nuestros conocimientos con estudiantes de la Institución Educativa Fernando Belaúnde Terry. Durante la feria participé en el stand «Dilo sin paltas», donde compartimos materiales y recursos informativos con la comunidad estudiantil.":"I learned about human rights, gender-based violence prevention, communication and youth leadership. What we learned took on new meaning when we had the opportunity to share our knowledge with students at Fernando Belaúnde Terry school. During the fair, I participated in the Dilo sin paltas stand, where we shared informational materials and resources with the student community."}</p>
       <p>{es?"Al finalizar el programa, obtuve una constancia que acredita mi formación y participación. Sin embargo, más allá del documento, me llevo las amistades, los recuerdos y la satisfacción de haber contribuido a una iniciativa de impacto social.":"At the end of the program, I received a certificate documenting my training and participation. Beyond that document, I take with me friendships, memories and the satisfaction of contributing to an initiative with social impact."}</p>
     </div>
     <p className="gm-tabues-context">{es?"Formación: 27 de junio al 8 de agosto. Fase de ferias: 12–13 de agosto de 2026. Los materiales del programa informan un alcance colectivo de más de 300 escolares; no es un resultado individual.":"Training: June 27 to August 8. Fair phase: August 12–13, 2026. Program materials report a collective reach of more than 300 school students; this is not an individual outcome."}</p>
-    {photos.length>0&&<div className="gm-tabues-gallery">{photos.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}</figcaption></figure>)}</div>}
+    {featured.length>0&&<section className="gm-tabues-collage" aria-label={es?"Momentos destacados":"Highlights"}><p className="gm-mini-label">{es?"MOMENTOS DESTACADOS":"HIGHLIGHTS"}</p><div className="gm-tabues-mosaic">{featured.map(p=><figure key={p.file} className={p.file==="04-feria-impacto.webp"?"gm-tabues-feature":""}><a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.label}><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}</figcaption></figure>)}</div></section>}
+    </div>
+    {additional.length>0&&<details className="gm-tabues-more"><summary>{es?"Ver más fotografías":"View more photographs"} ({additional.length}) <span aria-hidden="true">＋</span></summary><div className="gm-tabues-gallery">{additional.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}</figcaption></figure>)}</div></details>
     <div className="gm-tabues-certificate"><span className="gm-participation-icon"><SocialIcon name="certificate"/></span><div><h4>{es?"Constancia de participación":"Certificate of participation"}</h4><p>{es?"Hablemos Sin Tabúes · Formación y fase de ferias":"Hablemos Sin Tabúes · Training and fairs"}</p></div>{certificate?<a className="gm-button gm-button-secondary" href={certificate} download="Constancia-Moquegua-Sin-Tabues.pdf">{es?"Descargar PDF":"Download PDF"} ↓</a>:<span className="gm-volunteer-pending">{es?"Documento pendiente de carga":"Document upload pending"}</span>}</div>
   </article>;
 }
