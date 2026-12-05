@@ -351,3 +351,32 @@
 .gm-sound-panel>p:not(.gm-mini-label){color:var(--muted-foreground);margin-top:.25rem;font-size:.76rem}
 .gm-sound-volume{display:grid;gap:.5rem;margin-top:1rem;color:var(--muted-foreground)}
 .gm-sound-volume input{width:100%;accent-color:var(--gm-green)}
+
+
+/* Literary roots — personal essay and photographic memories */
+.gm-roots-literary{overflow:hidden;border:1px solid var(--gm-line);border-radius:1.35rem;background:var(--card);box-shadow:var(--gm-shadow);scroll-margin-top:5rem}
+.gm-roots-banner{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:220px;overflow:hidden;background:#173b35;color:#fff}
+.gm-roots-banner.has-photo{min-height:clamp(260px,38vw,400px)}
+.gm-roots-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gm-roots-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,26,.04),rgba(12,28,26,.32) 40%,rgba(12,28,26,.93));z-index:-1}
+.gm-roots-banner-copy{padding:clamp(1.25rem,4vw,2.6rem);max-width:42rem}
+.gm-roots-banner-copy .gm-mini-label{color:#b8ddc9}
+.gm-roots-banner h3{font-family:Georgia,serif;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.04em;font-weight:400;margin:.6rem 0 .85rem}
+.gm-roots-banner-copy>p:last-child{font-size:.82rem;color:#e0eae4;letter-spacing:.03em}
+.gm-roots-prose{max-width:68ch;margin:auto;padding:clamp(1.4rem,5vw,3.5rem);font-family:Georgia,serif;font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.9;color:var(--foreground)}
+.gm-roots-prose p{margin:0 0 1.35em}
+.gm-roots-opening:first-letter{float:left;font-size:3.75em;line-height:.85;margin:.1em .09em 0 0;color:var(--gm-green)}
+.gm-roots-reflection{font-style:italic;padding-left:1rem;border-left:2px solid var(--gm-green);color:var(--muted-foreground)}
+.gm-roots-ending{font-weight:600;font-style:italic;margin-bottom:0!important}
+.gm-roots-inset{margin:1.5rem 0 2rem}
+.gm-roots-inset img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.65rem}
+.gm-roots-inset figcaption,.gm-roots-gallery figcaption{font-family:var(--font-sans);font-size:.75rem;color:var(--muted-foreground);padding:.6rem 0}
+.gm-roots-archive{border-top:1px solid var(--gm-line);padding:clamp(1.25rem,4vw,2.4rem)}
+.gm-roots-archive h4{font-family:Georgia,serif;font-size:clamp(1.35rem,2.5vw,1.8rem);line-height:1.3;margin:.65rem 0 1.4rem}
+.gm-roots-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.gm-roots-gallery figure{margin:0;min-width:0}
+.gm-roots-gallery a{display:block;overflow:hidden;border-radius:.65rem;background:var(--muted)}
+.gm-roots-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.gm-roots-gallery a:hover img{transform:scale(1.035)}
+@media(min-width:900px){.gm-roots-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.gm-roots-gallery img{transition:none;transform:none!important}}

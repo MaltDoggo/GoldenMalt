@@ -26,6 +26,12 @@ jobs:
             unzip -n -j GoldenMalt_nuevas_imagenes.zip cepre-primer-puesto.jpg criscos-anuncio.jpg criscos-diseno.jpg criscos-retrato.jpg epia-logo.webp perfil.jpg unam-logo.webp uto-alimentos-logo.webp uto-logo-dorado.webp uto-logo.webp valle-frutos.jpg -d src/media
             ls -lh src/media
           fi
+      - name: Extract personal roots photographs
+        run: |
+          if [ -f GoldenMalt_mis_raices.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_mis_raices.zip 'raices-*.webp' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

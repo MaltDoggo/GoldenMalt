@@ -254,7 +254,7 @@ function Hero() {
           <h1 className="gm-display">{nombre}<span>.</span></h1>
           <p className="gm-role">{t.persona.rol}</p>
           <p className="gm-subtitle">{t.persona.subtitulo}</p>
-          <p className="gm-origin"><span aria-hidden="true">⌖</span> {es ? "Originario del Valle de Tambo, Arequipa, Perú." : "Originally from the Tambo Valley, Arequipa, Peru."}</p>
+          <p className="gm-origin"><span aria-hidden="true">⌖</span> {es ? "Originario del Valle de Tambo, provincia de Islay, Arequipa, Perú." : "Originally from the Tambo Valley, Islay Province, Arequipa, Peru."}</p>
           <div className="gm-hero-actions">
             <a className="gm-button gm-button-primary" href="#investigacion">{t.ui.ctaResearch}<span aria-hidden="true">↗</span></a>
             <a className="gm-button gm-button-secondary" href="#bitacora">{es ? "Mi bitácora" : "My journal"}<span aria-hidden="true">↓</span></a>
@@ -312,6 +312,102 @@ function HeroCover({ profile, cover }: { profile?: string; cover?: string }) {
   </div>;
 }
 
+const rootsStory = {
+  "es": [
+    "Originario del Valle de Tambo, provincia de Islay, Arequipa, provengo de una tierra donde los campos se extienden hasta perderse en el horizonte, donde los cerros contemplan silenciosamente el transcurso de los años y donde el viento lleva consigo aquel inconfundible aroma a ajo y tierra mojada.",
+    "Allí comenzó mi historia, entre caminos de tierra, canales de regadío y tardes que parecían no tener fin. Entre los campos que reverdecían con cada temporada y los cerros que, después de meses de aridez, se vestían de pequeños brotes y flores silvestres, aprendí a encontrar belleza en las cosas más sencillas.",
+    "Recuerdo aquellos paisajes que entonces me parecían cotidianos y que hoy poseen un significado distinto. La neblina que cubría lentamente los cultivos, el sonido del agua recorriendo las acequias, las tardes junto al mar y los últimos rayos del sol desapareciendo detrás de los cerros. Nunca imaginé que algún día sentiría tanta nostalgia por aquello que estaba acostumbrado a observar.",
+    "Quizá la infancia consista precisamente en eso: habitar momentos cuya verdadera importancia solo comprendemos cuando se convierten en recuerdos.",
+    "Mucho antes de conocer los laboratorios, las ecuaciones y los fundamentos de la ingeniería, existía en mí una curiosidad por la naturaleza. Me preguntaba por qué crecían las plantas, qué secretos guardaba una semilla y cómo una tierra aparentemente dormida podía llenarse nuevamente de vida.",
+    "Sin saberlo, estaba comenzando a construir mi vocación.",
+    "Con el paso de los años comprendí que crecer también significa partir. Alejarse de los lugares que alguna vez nos hicieron sentir seguros, aprender a vivir entre rostros desconocidos y descubrir que el hogar no siempre es el lugar donde uno duerme, sino aquel al que la memoria insiste en regresar.",
+    "Hoy, como estudiante de Ingeniería Agroindustrial, encuentro en la ciencia una forma distinta de reencontrarme con mis raíces. En cada experimento, en cada pregunta y en cada descubrimiento, permanece algo de aquel niño que contemplaba los campos del Valle de Tambo sin imaginar cuánto influirían en su futuro.",
+    "Deseo que los conocimientos que adquiera a lo largo de mi vida no permanezcan únicamente entre las páginas de un libro o las paredes de un laboratorio. Aspiro a que algún día regresen a la tierra que me vio crecer, convertidos en oportunidades, soluciones y nuevas posibilidades para quienes trabajan en ella.",
+    "Desconozco cuántos lugares llegaré a conocer, cuántas fronteras atravesaré o cuántas veces tendré que despedirme de aquello que quiero. Tal vez el tiempo me lleve hacia universidades lejanas, laboratorios desconocidos y ciudades cuyos nombres hoy apenas conozco.",
+    "Pero espero que, incluso en el lugar más distante del mundo, el aroma a ajo y tierra mojada siga siendo suficiente para devolverme, aunque sea por un instante, a casa.",
+    "Porque antes de las aspiraciones, los reconocimientos y los sueños científicos, existió un niño que creció entre campos de cultivo, cerros y tardes frente al mar.",
+    "Y aunque algún día mis pasos me lleven lejos, mis raíces permanecerán allí, en aquel pequeño rincón del sur peruano donde comenzó todo, donde fui niño y donde, de alguna manera, nunca dejaré de serlo."
+  ],
+  "en": [
+    "Originally from the Tambo Valley, in Islay Province, Arequipa, I come from a land where fields stretch into the horizon, where the hills silently witness the passing years, and where the wind carries the unmistakable scent of garlic and wet earth.",
+    "My story began there, among dirt roads, irrigation canals and afternoons that seemed endless. Amid fields that turned green with each season and hills that, after months of dryness, dressed themselves in little shoots and wildflowers, I learned to find beauty in the simplest things.",
+    "I remember landscapes that once seemed ordinary and now hold a different meaning. Mist slowly settling over the crops, water flowing through irrigation channels, afternoons by the sea, and the last rays of sunlight disappearing behind the hills. I never imagined that one day I would feel such longing for what I was used to seeing.",
+    "Perhaps that is what childhood is: living through moments whose true importance we understand only when they become memories.",
+    "Long before I knew laboratories, equations or the foundations of engineering, I was curious about nature. I wondered why plants grew, what secrets a seed held, and how seemingly sleeping soil could come alive again.",
+    "Without knowing it, I was beginning to discover my vocation.",
+    "Over the years, I came to understand that growing up also means leaving. Moving away from places that once made us feel safe, learning to live among unfamiliar faces, and discovering that home is not always where we sleep, but where memory insists on returning.",
+    "Today, as an Agroindustrial Engineering student, I find in science a different way of reconnecting with my roots. In every experiment, question and discovery, something remains of the child who gazed at the fields of the Tambo Valley without imagining how much they would shape his future.",
+    "I hope that the knowledge I acquire throughout my life will not remain solely within the pages of a book or the walls of a laboratory. I aspire to see it return one day to the land where I grew up, transformed into opportunities, solutions and new possibilities for those who work there.",
+    "I do not know how many places I will discover, how many borders I will cross, or how often I will have to say goodbye to what I love. Perhaps time will take me to distant universities, unfamiliar laboratories and cities whose names I barely know today.",
+    "But I hope that, even in the most distant corner of the world, the scent of garlic and wet earth will still be enough to bring me home, if only for an instant.",
+    "Because before the aspirations, the recognition and the scientific dreams, there was a child who grew up among cultivated fields, hills and afternoons by the sea.",
+    "And even if one day my steps take me far away, my roots will remain there, in that little corner of southern Peru where everything began, where I was a child and where, in some way, I will never stop being one."
+  ]
+};
+const rootsPhotos = [
+  [
+    "raices-atardecer.webp",
+    "La luz de las tardes",
+    "Afternoon light"
+  ],
+  [
+    "raices-campos.webp",
+    "Campos y horizontes",
+    "Fields and horizons"
+  ],
+  [
+    "raices-cerros.webp",
+    "Los cerros vestidos de verde",
+    "Hills dressed in green"
+  ],
+  [
+    "raices-entre-flores.webp",
+    "Entre flores silvestres",
+    "Among wildflowers"
+  ],
+  [
+    "raices-compania.webp",
+    "Momentos compartidos",
+    "Shared moments"
+  ],
+  [
+    "raices-mar.webp",
+    "Tardes junto al mar",
+    "Afternoons by the sea"
+  ],
+  [
+    "raices-recuerdo.webp",
+    "Pequeños recuerdos",
+    "Little keepsakes"
+  ],
+  [
+    "valle-frutos.jpg",
+    "Detalles de la naturaleza",
+    "Details of nature"
+  ]
+];
+function MisRaices() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const paragraphs=rootsStory[lang];
+  const photos=rootsPhotos.map(([file,spanish,english])=>({file,url:galleryUrl(file),label:es?spanish:english})).filter(p=>p.url);
+  const cover=photos.find(p=>p.file==="raices-atardecer.webp") ?? photos.find(p=>p.file==="raices-campos.webp") ?? photos[0];
+  const inset=photos.find(p=>p.file==="raices-cerros.webp");
+  return <article id="mis-raices" className="gm-roots-literary">
+    <header className={"gm-roots-banner"+(cover?" has-photo":"")}>
+      {cover && <img src={cover.url} alt={cover.label} loading="lazy"/>}
+      <div className="gm-roots-banner-copy"><p className="gm-mini-label">{es?"MEMORIA · IDENTIDAD · TIERRA":"MEMORY · IDENTITY · LAND"}</p><h3>{es?"Mis raíces: donde todo comenzó":"My roots: where it all began"}</h3><p>{es?"Valle de Tambo · Provincia de Islay · Arequipa, Perú":"Tambo Valley · Islay Province · Arequipa, Peru"}</p></div>
+    </header>
+    <div className="gm-roots-prose">
+      {paragraphs.map((p,i)=><div key={i}>
+        <p className={i===0?"gm-roots-opening":i===paragraphs.length-1?"gm-roots-ending":i===3||i===5||i===10?"gm-roots-reflection":""}>{p}</p>
+        {i===2 && inset && <figure className="gm-roots-inset"><img src={inset.url} alt={inset.label} loading="lazy"/><figcaption>{inset.label}</figcaption></figure>}
+      </div>)}
+    </div>
+    {photos.length>0 && <section className="gm-roots-archive" aria-label={es?"Álbum de recuerdos":"Memory album"}><p className="gm-mini-label">{es?"ARCHIVO PERSONAL":"PERSONAL ARCHIVE"}</p><h4>{es?"Fragmentos de un lugar al que siempre vuelvo":"Fragments of a place I always return to"}</h4><div className="gm-roots-gallery">{photos.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}</figcaption></figure>)}</div></section>}
+  </article>;
+}
+
 function SobreMi() {
   const { t, lang } = useT();
   const es = lang === "es";
@@ -328,7 +424,7 @@ function SobreMi() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <div className="gm-roots"><div className="gm-roots-text"><p className="gm-mini-label">{es ? "MIS RAÍCES" : "MY ROOTS"}</p><h3>{es ? "Del Valle de Tambo a la ciencia" : "From the Tambo Valley to science"}</h3><p>{es ? "Originario del Valle de Tambo, Arequipa, mi interés por el campo y la naturaleza conecta mi formación en ingeniería con el deseo de comprender y transformar nuestros recursos mediante la investigación aplicada." : "Originally from the Tambo Valley, Arequipa, my interest in agriculture and nature connects my engineering education with a desire to understand and transform our resources through applied research."}</p></div>{galleryUrl("valle-frutos.jpg") && <figure><img src={galleryUrl("valle-frutos.jpg")} alt={es ? "Frutos sobre suelo y hojas" : "Fruit on soil and leaves"} loading="lazy"/><figcaption>{es ? "Registro personal · naturaleza y agricultura" : "Personal archive · nature and agriculture"}</figcaption></figure>}</div>
+          <MisRaices />
           <div className="gm-affiliation-grid"><div className="gm-affiliation"><InstitutionLogo file="unam-logo.webp" label="Universidad Nacional de Moquegua"/><div><p className="gm-mini-label">{es?"UNIVERSIDAD DE ORIGEN":"HOME UNIVERSITY"}</p><strong>Universidad Nacional de Moquegua</strong><p>{es?"Perú · Estudiante":"Peru · Student"}</p></div></div><div className="gm-affiliation"><InstitutionLogo file="epia-logo.webp" label="EPIA – UNAM"/><div><p className="gm-mini-label">{es?"FORMACIÓN PROFESIONAL":"DEGREE PROGRAM"}</p><strong>{es?"Ingeniería Agroindustrial":"Agroindustrial Engineering"}</strong><p>EPIA · UNAM</p></div></div></div>
           <div>
             <h3 className="mb-4 text-xl font-semibold">{t.ui.interestsTitle}</h3>
