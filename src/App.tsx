@@ -728,6 +728,7 @@ function Galeria() {
     ["unt-fachada.jpg","Fachada de la Universidad Nacional de Trujillo","National University of Trujillo entrance","entrance"],
     ["fep-unt-atardecer.webp","La UNT al atardecer","UNT at dusk","dusk"],
     ["fep-mural.webp","Detalles del mural","Mural details","mural"],
+    ["fep-panel-congreso.webp","Panel del congreso · recreación digital en formato 1:1","Congress backdrop · square digital recreation","panel"],
     ["fep-centro-historico.webp","Recorrido por el centro histórico","Historic center visit","city"]
   ].map(([file,sp,en,kind])=>({file,url:galleryUrl(file),title:es?sp:en,kind})).filter(p=>p.url);
   const main=photos.filter(p=>["congress","portrait","friends","campus"].includes(p.kind));
