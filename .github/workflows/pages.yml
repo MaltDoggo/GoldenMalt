@@ -56,6 +56,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_FILMOQ.zip 'filmoq-*.webp' 'filmoq-video.mp4' -d src/media
           fi
+      - name: Extract CRISCOS Paraguay photographs
+        run: |
+          if [ -f GoldenMalt_CRISCOS_Paraguay.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_CRISCOS_Paraguay.zip 'criscos-paraguay-*.webp' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
