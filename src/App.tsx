@@ -718,36 +718,36 @@ const galleryUrl = (file: string) => galleryFiles["./media/" + file] ?? galleryF
 const availableGallery = galleryItems.filter(item => galleryUrl(item.file));
 
 function Galeria() {
-  const { lang } = useT();
-  const [filter, setFilter] = useState("all");
-  if (!availableGallery.length) return null;
-  const es = lang === "es";
-  const visible = availableGallery.filter(item => filter === "all" || item.group === filter);
-  return (
-    <section id="galeria" className="border-y border-border bg-muted/50">
-      <div className="mx-auto max-w-6xl px-5 py-20">
-        <SectionHead num="03B" kicker={es ? "Registro visual" : "Visual archive"} title={es ? "Experiencias y participación estudiantil" : "Experiences and student engagement"} />
-        <p className="mb-6 max-w-2xl text-muted-foreground">{es ? "Memorias visuales de encuentros estudiantiles y recorridos universitarios." : "Visual memories of student gatherings and university visits."}</p>
-        <div role="group" aria-label={es ? "Filtrar galería" : "Filter gallery"} className="mb-8 flex flex-wrap gap-2">
-          {[["all", es ? "Todo" : "All"], ["fep", es ? "Encuentros estudiantiles" : "Student gatherings"], ["unt", es ? "Trujillo y UNT" : "Trujillo and UNT"]].map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-card aria-pressed:bg-primary aria-pressed:text-primary-foreground">{label}</button>
-          ))}
+  const {lang}=useT();
+  const es=lang==="es";
+  const photos=[
+    ["fep-grupo.jpg","XXXI Congreso Nacional de la FEP","31st FEP National Congress","congress"],
+    ["fep-plaza-noche.webp","Un recuerdo de la Plaza de Armas","A memory of the main square","portrait"],
+    ["fep-convivencia.webp","Momentos compartidos","Moments together","friends"],
+    ["unt-campus.jpg","Campus de la UNT · 23 de abril","UNT campus · April 23","campus"],
+    ["unt-fachada.jpg","Fachada de la Universidad Nacional de Trujillo","National University of Trujillo entrance","entrance"],
+    ["fep-unt-atardecer.webp","La UNT al atardecer","UNT at dusk","dusk"],
+    ["fep-mural.webp","Detalles del mural","Mural details","mural"],
+    ["fep-centro-historico.webp","Recorrido por el centro histórico","Historic center visit","city"]
+  ].map(([file,sp,en,kind])=>({file,url:galleryUrl(file),title:es?sp:en,kind})).filter(p=>p.url);
+  const main=photos.filter(p=>["congress","portrait","friends","campus"].includes(p.kind));
+  const extra=photos.filter(p=>!main.includes(p));
+  const videos=availableGallery.filter(p=>p.video);
+  if(!photos.length&&!videos.length)return null;
+  return <section id="galeria" className="border-y border-border bg-muted/50">
+    <div className="mx-auto max-w-6xl px-5 py-20">
+      <SectionHead num="03B" kicker={es?"PARTICIPACIÓN ESTUDIANTIL":"STUDENT ENGAGEMENT"} title={es?"Presencia en el Congreso de la FEP – Trujillo":"Attending the FEP Congress – Trujillo"}/>
+      <article className="gm-solid gm-fep">
+        <header><p className="gm-mini-label">{es?"XXXI CONGRESO NACIONAL · ABRIL DE 2026":"31ST NATIONAL CONGRESS · APRIL 2026"}</p><h3>{es?"Una experiencia en Trujillo":"An experience in Trujillo"}</h3><p className="gm-fep-subtitle">{es?"Federación de Estudiantes del Perú · Universidad Nacional de Trujillo":"Federation of Students of Peru · National University of Trujillo"}</p></header>
+        <div className={"gm-fep-spread"+(main.length?" has-collage":"")}>
+          <div className="gm-fep-story"><h4>{es?"Entre estudiantes y nuevos horizontes":"Among students and new horizons"}</h4><p>{es?"En abril de 2026 viajé a Trujillo para asistir al XXXI Congreso Nacional de la Federación de Estudiantes del Perú (FEP). Fue una oportunidad para acercarme a espacios de participación estudiantil y conocer otras experiencias universitarias más allá de Moquegua.":"In April 2026, I traveled to Trujillo to attend the 31st National Congress of the Federation of Students of Peru (FEP). It was an opportunity to explore student engagement and learn about university experiences beyond Moquegua."}</p><p>{es?"Entre las jornadas del congreso, los recorridos por la Universidad Nacional de Trujillo y los momentos compartidos con otros estudiantes, este viaje también dejó recuerdos de una ciudad que pude descubrir durante mi formación universitaria.":"Alongside the congress sessions, visits to the National University of Trujillo and moments shared with other students, the trip also left memories of a city I discovered during my university years."}</p></div>
+          {main.length>0&&<figure className="gm-lab-collage"><div className="gm-fep-mosaic" data-count={main.length}>{main.map(p=><a key={p.file} className={"gm-lab-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.title}><img src={p.url} alt={p.title} loading="lazy" decoding="async"/><span>{p.title}</span></a>)}</div><figcaption>{es?"Recuerdos del congreso y del viaje a Trujillo.":"Memories of the congress and the trip to Trujillo."}</figcaption></figure>}
         </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map(item => {
-            const url = galleryUrl(item.file);
-            const title = item[lang];
-            return <figure key={item.file} className="gm-gallery-card overflow-hidden rounded-lg border border-border bg-card">
-              <div className="flex aspect-[4/3] items-center justify-center bg-muted">
-                {item.video ? <video src={url} controls playsInline preload="metadata" aria-label={title} className="h-full w-full bg-black object-contain" /> : <a href={url} target="_blank" rel="noopener noreferrer" className="block h-full w-full" aria-label={title}><img src={url} alt={title} loading="lazy" decoding="async" className="h-full w-full object-contain" /></a>}
-              </div>
-              <figcaption className="p-4"><span className="font-mono text-xs uppercase tracking-wider text-coffee">{item.video ? "Video" : es ? "Fotografía" : "Photograph"}</span><h3 className="mt-1 text-lg font-semibold">{title}</h3></figcaption>
-            </figure>
-          })}
-        </div>
-      </div>
-    </section>
-  );
+        {videos.length>0&&<div className="gm-fep-videos"><p className="gm-mini-label">{es?"REGISTRO AUDIOVISUAL":"VIDEO RECORD"}</p><h4>{es?"Momentos del congreso":"Congress moments"}</h4><div className="gm-fep-video-grid">{videos.map(p=><figure key={p.file}><video src={galleryUrl(p.file)} controls playsInline preload="metadata" aria-label={p[lang]}/><figcaption>{p[lang]}</figcaption></figure>)}</div></div>}
+        {extra.length>0&&<details className="gm-tabues-more"><summary>{es?"Más recuerdos de Trujillo y la UNT":"More memories of Trujillo and UNT"} <span aria-hidden="true">＋</span></summary><div className="gm-fep-extra">{extra.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.title} loading="lazy" decoding="async"/></a><figcaption>{p.title}</figcaption></figure>)}</div></details>}
+      </article>
+    </div>
+  </section>;
 }
 
 function Bitacora() {

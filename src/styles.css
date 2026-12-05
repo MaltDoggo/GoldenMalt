@@ -647,3 +647,27 @@
 .gm-ags-dough-photo span{padding:.45rem .5rem;font-size:.72rem;line-height:1.4}
 .gm-ags-dough-figure figcaption{font-size:.72rem;line-height:1.5;color:var(--muted-foreground);margin-top:.55rem}
 @media(min-width:850px){.gm-ags-dough-mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}.gm-ags-dough-photo.overview{grid-column:1/-1}.gm-ags-dough-photo.overview img{max-height:245px}}
+
+
+/* FEP Trujillo: editorial photo essay */
+.gm-fep{margin-top:1.5rem}
+.gm-fep header h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.2;margin:.4rem 0}
+.gm-fep-subtitle{font-size:.82rem;color:var(--muted-foreground)}
+.gm-fep-spread{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;align-items:center;margin:1.5rem 0}
+.gm-fep-story h4,.gm-fep-videos h4{font-size:1.2rem;font-weight:650;margin:.4rem 0 .8rem}
+.gm-fep-story p{font-size:.94rem;line-height:1.75;margin:0 0 1rem}
+.gm-fep-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(100px,16vw,170px);gap:.45rem}
+.gm-fep-mosaic .congress{grid-column:span 2;grid-row:span 2}
+.gm-fep-mosaic .portrait{grid-row:span 2}
+.gm-fep-mosaic .portrait img{object-position:center 60%}
+.gm-fep-mosaic .friends{grid-column:span 2}
+.gm-fep-mosaic .friends img{object-fit:contain;background:#171717}
+.gm-fep-mosaic[data-count="2"]{grid-template-columns:1fr 1fr}
+.gm-fep-mosaic[data-count="2"] .congress,.gm-fep-mosaic[data-count="2"] .campus{grid-column:auto;grid-row:span 2}
+.gm-fep-videos{border-top:1px solid var(--gm-line);padding-top:1.2rem;margin-top:1.5rem}
+.gm-fep-video-grid,.gm-fep-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.75rem;margin:.8rem 0 1.2rem}
+.gm-fep-video-grid figure,.gm-fep-extra figure{margin:0;min-width:0}
+.gm-fep-video-grid video,.gm-fep-extra img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--muted);border-radius:.65rem}
+.gm-fep-video-grid video{background:#000}
+.gm-fep-video-grid figcaption,.gm-fep-extra figcaption{font-size:.78rem;line-height:1.5;color:var(--muted-foreground);margin-top:.45rem}
+@media(min-width:900px){.gm-fep-spread.has-collage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.gm-fep-mosaic{grid-auto-rows:110px}}

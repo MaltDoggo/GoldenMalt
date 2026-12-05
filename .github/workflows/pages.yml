@@ -80,6 +80,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_Andean_Golden_Seeds.zip 'ags-*.webp' -d src/media
           fi
+      - name: Extract FEP Trujillo memories
+        run: |
+          if [ -f GoldenMalt_FEP_Trujillo.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_FEP_Trujillo.zip 'fep-*.webp' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
