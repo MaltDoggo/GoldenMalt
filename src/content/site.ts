@@ -113,7 +113,7 @@ const es = {
   trayectoria: [
     { periodo: "2026-II", titulo: "Cuarto semestre de Ingeniería Agroindustrial", texto: "Universidad Nacional de Moquegua.", estado: "En curso" },
     { periodo: "Actual", titulo: "Semillero Andean Golden Seeds", texto: "Integrante en la línea de poscosecha y conservación.", estado: "En curso" },
-    { periodo: "2027-I", titulo: "Movilidad estudiantil CRISCOS", texto: "Estancia adjudicada en la Universidad Técnica de Oruro (Bolivia). Prevista, aún no realizada.", estado: "Prevista" },
+    { periodo: "2027", titulo: "Movilidad estudiantil CRISCOS", texto: "Estancia adjudicada en la Universidad Técnica de Oruro (Bolivia). Prevista, aún no realizada.", estado: "Prevista" },
     { periodo: "Meta", titulo: "Primera publicación científica", texto: "Objetivo de formación: preparar y someter un primer manuscrito.", estado: "Objetivo" },
   ],
   participacion: [
@@ -243,7 +243,7 @@ const en: Content = {
   trayectoria: [
     { periodo: "2026-II", titulo: "Fourth semester, Agroindustrial Engineering", texto: "Universidad Nacional de Moquegua.", estado: "Ongoing" },
     { periodo: "Current", titulo: "Andean Golden Seeds research group", texto: "Member of the postharvest and preservation line.", estado: "Ongoing" },
-    { periodo: "2027-I", titulo: "CRISCOS student exchange", texto: "Awarded exchange at Universidad Técnica de Oruro (Bolivia). Planned, not yet completed.", estado: "Planned" },
+    { periodo: "2027", titulo: "CRISCOS student exchange", texto: "Awarded exchange at Universidad Técnica de Oruro (Bolivia). Planned, not yet completed.", estado: "Planned" },
     { periodo: "Goal", titulo: "First scientific publication", texto: "Training goal: prepare and submit a first manuscript.", estado: "Goal" },
   ],
   participacion: [

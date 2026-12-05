@@ -228,3 +228,46 @@
 @media(min-width:850px){.gm-hero-inner{grid-template-columns:1.1fr 1fr;gap:3rem}.gm-episode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.gm-malt-avatar{width:2.5rem}.gm-mini-card{padding:.8rem}.gm-mini-card strong{font-size:1.05rem}.gm-hero-bottom{font-size:.62rem}.gm-cover{min-height:230px}}
 @media(prefers-reduced-motion:reduce){.gm-button,.gm-cover img,.gm-mini-card,.gm-research-card,.gm-gallery-card{transition:none;transform:none!important}}
+
+
+/* Personal identity, education and milestones */
+.gm-origin{display:flex;gap:.5rem;align-items:baseline;margin-top:1rem;font-size:.95rem;font-weight:600;color:var(--gm-green)}
+.gm-profile-cover{aspect-ratio:1.2}
+.gm-profile-cover img{object-position:center 32%}
+.gm-inline-institution{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.gm-institution-logo{display:inline-flex;flex:none;align-items:center;justify-content:center;width:70px;height:70px;padding:6px;background:#f8faf8;border:1px solid #e2e8e5;border-radius:12px}
+.gm-institution-logo img{width:100%;height:100%;object-fit:contain}
+.gm-inline-institution .gm-institution-logo{width:48px;height:48px;padding:4px}
+.gm-roots{display:grid;gap:1rem;overflow:hidden;border:1px solid var(--gm-line);border-radius:1.2rem;background:var(--card);box-shadow:var(--gm-shadow)}
+.gm-roots-text{padding:1.5rem;align-self:center}
+.gm-roots-text h3,.gm-milestone h3{font-family:var(--font-sans);font-size:clamp(1.35rem,2.8vw,1.8rem);font-weight:650;line-height:1.2;letter-spacing:-.04em;margin:.6rem 0}
+.gm-roots-text>p:last-child,.gm-milestone-copy>p:not(.gm-mini-label){font-size:.95rem;line-height:1.7;color:var(--muted-foreground)}
+.gm-roots figure{position:relative;margin:0;min-height:180px}
+.gm-roots figure img{width:100%;height:100%;max-height:300px;object-fit:cover}
+.gm-roots figcaption{position:absolute;bottom:0;left:0;right:0;padding:.7rem;color:white;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.72rem}
+.gm-affiliation-grid{display:grid;gap:.8rem}
+.gm-affiliation{display:flex;gap:.9rem;align-items:center;padding:1rem;border:1px solid var(--gm-line);border-radius:1rem;background:var(--card)}
+.gm-affiliation strong{display:block;font-size:1rem;line-height:1.3;margin:.3rem 0}
+.gm-affiliation p:not(.gm-mini-label){font-size:.82rem;color:var(--muted-foreground)}
+.gm-milestones{background:var(--gm-hero);border-block:1px solid var(--gm-line)}
+.gm-milestone-grid{display:grid;align-items:start;gap:1rem}
+.gm-milestone{background:var(--card);border:1px solid var(--gm-line);border-radius:1.2rem;overflow:hidden;box-shadow:var(--gm-shadow)}
+.gm-milestone-copy{padding:1.4rem}
+.gm-milestone-heading{display:flex;align-items:center;gap:1rem;margin:.6rem 0 1rem}
+.gm-milestone-number{font-size:3rem;font-weight:700;letter-spacing:-.08em;color:var(--gm-green)}
+.gm-milestone-heading h3{margin:0}
+.gm-milestone-heading p{font-size:.9rem;color:var(--muted-foreground);margin-top:.3rem}
+.gm-evidence-image{display:block;margin:0 1rem 1rem;border:1px solid var(--gm-line);border-radius:.85rem;overflow:hidden;background:var(--muted);text-decoration:none}
+.gm-evidence-image img{display:block;width:100%;height:auto;max-height:450px;object-fit:contain}
+.gm-evidence-image span{display:block;padding:.7rem .85rem;font-size:.78rem;font-weight:600;background:var(--card)}
+.gm-university-route{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;font-weight:700;font-size:.85rem;margin:1rem 0;color:var(--gm-green)}
+.gm-university-route .gm-institution-logo{width:56px;height:56px}
+.gm-destination{flex-wrap:wrap}
+.gm-destination>div{flex:1;min-width:140px}
+.gm-emblem-note{font-size:.72rem!important;color:var(--muted-foreground);line-height:1.5}
+.gm-date-note{padding:0 1.4rem 1.3rem}
+.gm-mobility-docs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:0 1rem 1rem}
+.gm-mobility-docs .gm-evidence-image{margin:0}
+.gm-mobility-docs img{aspect-ratio:1;object-fit:contain}
+@media(min-width:640px){.gm-roots{grid-template-columns:1.15fr 1fr}.gm-affiliation-grid{grid-template-columns:1fr 1fr}.gm-milestone-grid{grid-template-columns:1fr 1.2fr}}
+@media(max-width:480px){.gm-institution-logo{width:56px;height:56px}.gm-mobility-docs{grid-template-columns:1fr}}

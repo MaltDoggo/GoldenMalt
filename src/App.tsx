@@ -58,6 +58,7 @@ function Page() {
         <SobreMi />
         <Investigacion />
         <Trayectoria />
+        <Hitos />
         <Galeria />
         <Bitacora />
         <Publicaciones />
@@ -121,7 +122,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { dark, toggle } = useTheme();
   const { t, lang } = useT();
-  const nav = [...t.nav.slice(0,-1), ...(availableGallery.length ? [{id:"galeria",label:lang==="es"?"Galería":"Gallery"}] : []), {id:"bitacora",label:lang==="es"?"Bitácora":"Journal"}, ...t.nav.slice(-1)];
+  const nav = [...t.nav.slice(0,-1), ...(availableGallery.length ? [{id:"galeria",label:lang==="es"?"Galería":"Gallery"}] : []), {id:"hitos",label:lang==="es"?"Hitos":"Milestones"}, {id:"bitacora",label:lang==="es"?"Bitácora":"Journal"}, ...t.nav.slice(-1)];
 
   useEffect(() => {
     if (!open) return;
@@ -205,7 +206,8 @@ function SectionHead({ num, kicker, title }: { num: string; kicker: string; titl
 function Hero() {
   const { t, lang } = useT();
   const es = lang === "es";
-  const cover = galleryUrl("fep-grupo.jpg");
+  const profile = galleryUrl("perfil.jpg");
+  const cover = profile ?? galleryUrl("fep-grupo.jpg");
   return (
     <section id="inicio" className="gm-hero relative overflow-hidden">
       <div className="gm-hero-grid" aria-hidden="true" />
@@ -215,6 +217,7 @@ function Hero() {
           <h1 className="gm-display">{nombre}<span>.</span></h1>
           <p className="gm-role">{t.persona.rol}</p>
           <p className="gm-subtitle">{t.persona.subtitulo}</p>
+          <p className="gm-origin"><span aria-hidden="true">⌖</span> {es ? "Originario del Valle de Tambo, Arequipa, Perú." : "Originally from the Tambo Valley, Arequipa, Peru."}</p>
           <div className="gm-hero-actions">
             <a className="gm-button gm-button-primary" href="#investigacion">{t.ui.ctaResearch}<span aria-hidden="true">↗</span></a>
             <a className="gm-button gm-button-secondary" href="#bitacora">{es ? "Mi bitácora" : "My journal"}<span aria-hidden="true">↓</span></a>
@@ -222,13 +225,13 @@ function Hero() {
           <blockquote className="gm-motto">«{t.persona.lema}»</blockquote>
         </div>
         <div className="gm-hero-bento animate-rise">
-          <a href={cover ? "#galeria" : "#trayectoria"} className="gm-cover">
-            {cover && <img src={cover} alt={es ? "Fotografía grupal del Congreso Nacional de la FEP" : "Group photograph at the FEP National Congress"} fetchPriority="high" />}
+          <a href={profile ? "#sobre-mi" : cover ? "#galeria" : "#trayectoria"} className={profile ? "gm-cover gm-profile-cover" : "gm-cover"}>
+            {cover && <img src={cover} alt={profile ? (es ? "Retrato personal" : "Personal portrait") : (es ? "Fotografía grupal del Congreso Nacional de la FEP" : "Group photograph at the FEP National Congress")} fetchPriority="high" />}
             <div className="gm-cover-gradient" />
             <div className="gm-cover-copy"><span>{es ? "EN EL CAMINO" : "ON THE JOURNEY"}</span><strong>{es ? "Ciencia, comunidad y experiencias." : "Science, community and experiences."}</strong><span className="gm-cover-link">{es ? "Explorar trayectoria" : "Explore my journey"} ↗</span></div>
           </a>
           <div className="gm-bento-bottom">
-            <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><strong>UNAM</strong><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
+            <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><div className="gm-inline-institution"><strong>UNAM</strong><InstitutionLogo file="unam-logo.webp" label="UNAM" /></div><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
             <a className="gm-mini-card gm-malt-card" href="#comunidad"><div><span className="gm-mini-label">{es ? "IDENTIDAD" : "IDENTITY"}</span><strong>GoldenMalt</strong><span>{es ? "Conoce a Malt" : "Meet Malt"} ↗</span></div><div className="gm-malt-avatar"><Malt className="h-auto w-full" title={t.ui.mascotAlt}/></div></a>
           </div>
         </div>
@@ -239,7 +242,8 @@ function Hero() {
 }
 
 function SobreMi() {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const es = lang === "es";
   const sobreMi = t.sobreMi;
   const icons = [MicrobeIcon, FlaskIcon, ReactorIcon, LeafIcon];
   return (
@@ -253,6 +257,8 @@ function SobreMi() {
               <p key={p}>{p}</p>
             ))}
           </div>
+          <div className="gm-roots"><div className="gm-roots-text"><p className="gm-mini-label">{es ? "MIS RAÍCES" : "MY ROOTS"}</p><h3>{es ? "Del Valle de Tambo a la ciencia" : "From the Tambo Valley to science"}</h3><p>{es ? "Originario del Valle de Tambo, Arequipa, mi interés por el campo y la naturaleza conecta mi formación en ingeniería con el deseo de comprender y transformar nuestros recursos mediante la investigación aplicada." : "Originally from the Tambo Valley, Arequipa, my interest in agriculture and nature connects my engineering education with a desire to understand and transform our resources through applied research."}</p></div>{galleryUrl("valle-frutos.jpg") && <figure><img src={galleryUrl("valle-frutos.jpg")} alt={es ? "Frutos sobre suelo y hojas" : "Fruit on soil and leaves"} loading="lazy"/><figcaption>{es ? "Registro personal · naturaleza y agricultura" : "Personal archive · nature and agriculture"}</figcaption></figure>}</div>
+          <div className="gm-affiliation-grid"><div className="gm-affiliation"><InstitutionLogo file="unam-logo.webp" label="Universidad Nacional de Moquegua"/><div><p className="gm-mini-label">{es?"UNIVERSIDAD DE ORIGEN":"HOME UNIVERSITY"}</p><strong>Universidad Nacional de Moquegua</strong><p>{es?"Perú · Estudiante":"Peru · Student"}</p></div></div><div className="gm-affiliation"><InstitutionLogo file="epia-logo.webp" label="EPIA – UNAM"/><div><p className="gm-mini-label">{es?"FORMACIÓN PROFESIONAL":"DEGREE PROGRAM"}</p><strong>{es?"Ingeniería Agroindustrial":"Agroindustrial Engineering"}</strong><p>EPIA · UNAM</p></div></div></div>
           <div>
             <h3 className="mb-4 text-xl font-semibold">{t.ui.interestsTitle}</h3>
             <ul className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2">
@@ -441,6 +447,37 @@ function Bitacora() {
     <div className="gm-episode-grid">{ideas.map(idea=><article className="gm-episode" key={idea.n}><div className="gm-episode-art" aria-hidden="true"><span>{idea.n}</span><strong>{idea.icon}</strong></div><div className="gm-episode-copy"><p className="gm-mini-label">{idea.tag}</p><h3>{idea.title}</h3><p>{idea.desc}</p><div className="gm-episode-meta"><span>{es?"Idea de episodio":"Episode idea"}</span><span>{idea.time}</span></div></div></article>)}</div>
     <p className="gm-journal-note">{es?"Episodios propuestos, todavía no publicados.":"Proposed episodes, not yet published."}</p>
   </div></section>;
+}
+
+function InstitutionLogo({file,label}:{file:string;label:string}) {
+  const url=galleryUrl(file);
+  return url ? <span className="gm-institution-logo"><img src={url} alt={label} loading="lazy" decoding="async"/></span> : null;
+}
+function EvidenceImage({file,label}:{file:string;label:string}) {
+  const url=galleryUrl(file);
+  return url ? <a className="gm-evidence-image" href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={label} loading="lazy" decoding="async"/><span>{label} ↗</span></a> : null;
+}
+function Hitos() {
+  const {lang}=useT();
+  const es=lang==="es";
+  return <section id="hitos" className="gm-milestones"><div className="mx-auto max-w-6xl px-5 py-20">
+    <SectionHead num="03A" kicker={es?"TRAYECTORIA":"JOURNEY"} title={es?"Reconocimientos y movilidad internacional":"Recognition and international mobility"}/>
+    <div className="gm-milestone-grid">
+      <article className="gm-milestone">
+        <div className="gm-milestone-copy"><p className="gm-mini-label">{es?"PRIMEROS LOGROS":"EARLY ACHIEVEMENTS"}</p><div className="gm-milestone-heading"><span className="gm-milestone-number">01</span><div><h3>{es?"Primer puesto · CEPRE-UNAM":"First place · CEPRE-UNAM"}</h3><p>{es?"Ingeniería Agroindustrial":"Agroindustrial Engineering"}</p></div></div><p>{es?"Obtuve el primer puesto en Ingeniería Agroindustrial en el Centro de Estudios Preuniversitario de la UNAM, un hito que marcó el inicio de mi trayectoria universitaria.":"I earned first place in Agroindustrial Engineering at UNAM’s Pre-University Studies Center, a milestone that marked the start of my university journey."}</p></div>
+        <EvidenceImage file="cepre-primer-puesto.jpg" label={es?"Reconocimiento CEPRE-UNAM":"CEPRE-UNAM recognition"}/>
+      </article>
+      <article className="gm-milestone">
+        <div className="gm-milestone-copy"><p className="gm-mini-label">{es?"SELECCIONADO · MOVILIDAD PREVISTA 2027":"SELECTED · PLANNED MOBILITY 2027"}</p><h3>{es?"De Perú a Bolivia":"From Peru to Bolivia"}</h3><p>{es?"Seleccionado para el programa CRISCOS, con destino a la Universidad Técnica de Oruro (UTO), en Ingeniería de Alimentos. La movilidad aún no se ha realizado.":"Selected for the CRISCOS program at Universidad Técnica de Oruro (UTO), in Food Engineering. The exchange has not yet taken place."}</p>
+        <div className="gm-university-route"><InstitutionLogo file="unam-logo.webp" label="UNAM"/><span>UNAM</span><span aria-hidden="true">→</span><InstitutionLogo file="uto-logo.webp" label="UTO"/><span>UTO</span></div>
+        <div className="gm-affiliation gm-destination"><InstitutionLogo file="uto-logo-dorado.webp" label="UTO"/><InstitutionLogo file="uto-alimentos-logo.webp" label={es?"Emblema recreado de Ingeniería Química-Alimentos":"Recreated Chemical and Food Engineering emblem"}/><div><strong>{es?"Ingeniería de Alimentos":"Food Engineering"}</strong><p>{es?"Universidad de destino · Oruro, Bolivia":"Host university · Oruro, Bolivia"}</p><p className="gm-emblem-note">{es?"Emblema de carrera recreado a partir de una referencia; no verificado como oficial.":"Program emblem recreated from a reference; not verified as official."}</p></div></div>
+        </div>
+        <EvidenceImage file="criscos-retrato.jpg" label={es?"Internacionalización UNAM · fotografía personal":"UNAM internationalization · personal photograph"}/>
+        <div className="gm-mobility-docs"><EvidenceImage file="criscos-anuncio.jpg" label={es?"Anuncio de selección aportado":"Provided selection announcement"}/><EvidenceImage file="criscos-diseno.jpg" label={es?"Composición gráfica personal":"Personal graphic composition"}/></div>
+        <p className="gm-emblem-note gm-date-note">{es?"El anuncio aportado indica 2027-II; semestre de movilidad pendiente de confirmación. La composición gráfica es personal, no un documento oficial.":"The supplied announcement states 2027-II; exchange semester pending confirmation. The graphic composition is personal, not an official document."}</p>
+      </article>
+    </div>
+  </div></section>
 }
 
 function Publicaciones() {
