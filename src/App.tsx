@@ -1,5 +1,5 @@
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Malt } from "./components/Malt";
 import { volunteerEvents } from "./content/voluntariado";
 import { alias, content, enlaces, nombre, type Content, type EstadoId, type Lang } from "./content/site";
@@ -227,11 +227,7 @@ function Hero() {
           <blockquote className="gm-motto">«{t.persona.lema}»</blockquote>
         </div>
         <div className="gm-hero-bento animate-rise">
-          <a href={profile ? "#sobre-mi" : cover ? "#galeria" : "#trayectoria"} className={profile ? "gm-cover gm-profile-cover" : "gm-cover"}>
-            {cover && <img src={cover} alt={profile ? (es ? "Retrato personal" : "Personal portrait") : (es ? "Fotografía grupal del Congreso Nacional de la FEP" : "Group photograph at the FEP National Congress")} fetchPriority="high" />}
-            <div className="gm-cover-gradient" />
-            <div className="gm-cover-copy"><span>{es ? "EN EL CAMINO" : "ON THE JOURNEY"}</span><strong>{es ? "Ciencia, comunidad y experiencias." : "Science, community and experiences."}</strong><span className="gm-cover-link">{es ? "Explorar trayectoria" : "Explore my journey"} ↗</span></div>
-          </a>
+          <HeroCover profile={profile} cover={cover} />
           <div className="gm-bento-bottom">
             <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><div className="gm-inline-institution"><strong>UNAM</strong><InstitutionLogo file="unam-logo.webp" label="UNAM" /></div><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
             <a className="gm-mini-card gm-malt-card" href="#comunidad"><div><span className="gm-mini-label">{es ? "IDENTIDAD" : "IDENTITY"}</span><strong>GoldenMalt</strong><span>{es ? "Conoce a Malt" : "Meet Malt"} ↗</span></div><div className="gm-malt-avatar"><Malt className="h-auto w-full" title={t.ui.mascotAlt}/></div></a>
@@ -241,6 +237,44 @@ function Hero() {
       <div className="gm-hero-bottom mx-auto max-w-6xl px-5"><span>{es ? "APRENDER · INVESTIGAR · COMPARTIR" : "LEARN · RESEARCH · SHARE"}</span><a href="#sobre-mi">{es ? "Explorar portafolio" : "Explore portfolio"} ↓</a></div>
     </section>
   );
+}
+
+function HeroCover({ profile, cover }: { profile?: string; cover?: string }) {
+  const { lang } = useT();
+  const es = lang === "es";
+  const src = galleryUrl("portada-goldenmalt.mp4") ?? galleryUrl("204255.mp4");
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const changed = () => {
+      setReduced(media.matches);
+      if (media.matches) ref.current?.pause();
+    };
+    media.addEventListener("change", changed);
+    return () => media.removeEventListener("change", changed);
+  }, []);
+  const toggle = () => {
+    const video = ref.current;
+    if (!video) return;
+    if (video.paused) {
+      video.muted = true;
+      void video.play().catch(() => setPlaying(false));
+    } else video.pause();
+  };
+  const hasVideo = Boolean(src && !failed);
+  return <div className="gm-hero-media">
+    <a href="#trayectoria" className={hasVideo ? "gm-cover gm-video-cover" : profile ? "gm-cover gm-profile-cover" : "gm-cover"}>
+      {cover && <img src={cover} alt={profile ? (es ? "Retrato personal" : "Personal portrait") : (es ? "Fotografía grupal del Congreso Nacional de la FEP" : "Group photograph at the FEP National Congress")} fetchPriority="high" />}
+      {hasVideo && <video ref={ref} src={src} autoPlay={!reduced} muted loop playsInline preload={reduced ? "none" : "metadata"} className={"gm-cover-video" + (ready ? " is-ready" : "")} aria-hidden="true" tabIndex={-1} onPlaying={() => { setReady(true); setPlaying(true); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }} />}
+      <div className="gm-cover-gradient" />
+      <div className="gm-cover-copy"><span>{es ? "EN EL CAMINO" : "ON THE JOURNEY"}</span><strong>{es ? "Ciencia, comunidad y experiencias." : "Science, community and experiences."}</strong><span className="gm-cover-link">{es ? "Explorar trayectoria" : "Explore my journey"} ↗</span></div>
+    </a>
+    {hasVideo && <button type="button" className="gm-video-control" onClick={toggle} aria-label={playing ? (es ? "Pausar video de portada" : "Pause cover video") : (es ? "Reproducir video de portada" : "Play cover video")}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">{playing ? <><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></> : <path d="M8 5.5v13l11-6.5z"/>}</svg></button>}
+  </div>;
 }
 
 function SobreMi() {
