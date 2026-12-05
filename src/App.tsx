@@ -725,6 +725,42 @@ function SolidJourney() {
   </article>;
 }
 
+function SinTabuesJourney() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const asset=(file:string)=>volunteerAssets["./voluntariado/moquegua-sin-tabues/"+file];
+  const photos=[
+    ["01-seleccion.webp","Selección final","Final selection"],
+    ["02-formacion-grupo.webp","Formación de líderes","Leadership training"],
+    ["03-formacion-lideres.webp","Resumen de la formación","Training overview"],
+    ["04-feria-impacto.webp","De lo aprendido a la acción","From learning to action"],
+    ["05-colegio.webp","Institución Educativa Fernando Belaúnde Terry","Fernando Belaúnde Terry school"],
+    ["06-patio.webp","Espacio de la actividad educativa","Educational activity venue"]
+  ].map(([file,spanish,english])=>({file,url:asset(file),label:es?spanish:english})).filter(p=>p.url);
+  const certificate=asset("certificado-constancia.pdf");
+  const logo=asset("logo.webp");
+  return <article id="vol-moquegua-sin-tabues" className="gm-solid gm-sintabues">
+    <header className="gm-solid-header">
+      {logo&&<span className="gm-institution-logo"><img src={logo} alt="Sin Tabúes" loading="lazy"/></span>}
+      <div><p className="gm-mini-label">{es?"EDUCACIÓN · LIDERAZGO JUVENIL":"EDUCATION · YOUTH LEADERSHIP"}</p><h3>Moquegua Sin Tabúes</h3><p>{es?"Aprender para transformar · Primera edición, 2026":"Learning to make a difference · First edition, 2026"}</p></div>
+    </header>
+    <div className="gm-solid-facts gm-tabues-facts">
+      <div><strong>33 h</strong><p>{es?"Horas cronológicas de formación":"Clock hours of training"}</p></div>
+      <div><strong>3 h</strong><p>{es?"Horas pedagógicas de feria":"Teaching hours in fairs"}</p></div>
+      <div><strong>5</strong><p>{es?"Módulos formativos":"Training modules"}</p></div>
+      <div><strong>14</strong><p>{es?"Líderes formados (programa)":"Leaders trained (program)"}</p></div>
+    </div>
+    <div className="gm-tabues-story">
+      <p>{es?"Mi participación en Moquegua Sin Tabúes fue una experiencia que trascendió la formación académica. Durante este programa tuve la oportunidad de conocer a grandes personas, entre ellas Sara, Treyci y Aracely, con quienes compartí momentos de aprendizaje y nuevas experiencias.":"My participation in Moquegua Sin Tabúes was an experience that went beyond academic training. Through the program, I had the opportunity to meet wonderful people, including Sara, Treyci and Aracely, with whom I shared learning moments and new experiences."}</p>
+      <p>{es?"Aprendí sobre derechos humanos, prevención de la violencia de género, comunicación y liderazgo juvenil. Lo aprendido adquirió un nuevo significado cuando tuvimos la oportunidad de compartir nuestros conocimientos con estudiantes de la Institución Educativa Fernando Belaúnde Terry.":"I learned about human rights, gender-based violence prevention, communication and youth leadership. What we learned took on new meaning when we had the opportunity to share our knowledge with students at Fernando Belaúnde Terry school."}</p>
+      <p>{es?"Al finalizar el programa, obtuve una constancia que acredita mi formación y participación. Sin embargo, más allá del documento, me llevo las amistades, los recuerdos y la satisfacción de haber contribuido a una iniciativa de impacto social.":"At the end of the program, I received a certificate documenting my training and participation. Beyond that document, I take with me friendships, memories and the satisfaction of contributing to an initiative with social impact."}</p>
+    </div>
+    <p className="gm-tabues-context">{es?"Formación: 27 de junio al 8 de agosto. Fase de ferias: 12–13 de agosto de 2026. Los materiales del programa informan un alcance colectivo de más de 300 escolares; no es un resultado individual.":"Training: June 27 to August 8. Fair phase: August 12–13, 2026. Program materials report a collective reach of more than 300 school students; this is not an individual outcome."}</p>
+    {photos.length>0&&<div className="gm-tabues-gallery">{photos.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}</figcaption></figure>)}</div>}
+    <div className="gm-tabues-certificate"><span className="gm-participation-icon"><SocialIcon name="certificate"/></span><div><h4>{es?"Constancia de participación":"Certificate of participation"}</h4><p>{es?"Hablemos Sin Tabúes · Formación y fase de ferias":"Hablemos Sin Tabúes · Training and fairs"}</p></div>{certificate?<a className="gm-button gm-button-secondary" href={certificate} download="Constancia-Moquegua-Sin-Tabues.pdf">{es?"Descargar PDF":"Download PDF"} ↓</a>:<span className="gm-volunteer-pending">{es?"Documento pendiente de carga":"Document upload pending"}</span>}</div>
+  </article>;
+}
+
 function Voluntariado() {
   const {lang} = useT();
   const es = lang === "es";
@@ -732,8 +768,9 @@ function Voluntariado() {
     <SectionHead num="03D" kicker={es?"COMPROMISO SOCIAL":"SOCIAL ENGAGEMENT"} title={es?"Voluntariado y experiencias":"Volunteering and experiences"}/>
     <p className="gm-volunteer-intro">{es?"Un registro de mi participación en iniciativas comunitarias, educativas y de salud. Aquí reuniré mis experiencias, fotografías y documentos de cada actividad.":"A record of my involvement in community, educational and health initiatives. This is where I will collect my experiences, photographs and documents from each activity."}</p>
     <SolidJourney />
+    <SinTabuesJourney />
     <div className="gm-volunteer-grid">
-      {volunteerEvents.map(event => {
+      {volunteerEvents.filter(event=>event.id!=="moquegua-sin-tabues").map(event => {
         const info=event[lang];
         const files=Object.entries(volunteerAssets).filter(([path])=>path.startsWith("./voluntariado/"+event.id+"/")).sort(([x],[y])=>x.localeCompare(y));
         const photos=files.filter(([path])=>!path.toLowerCase().endsWith(".pdf")&&!path.split("/").pop()?.startsWith("certificado"));

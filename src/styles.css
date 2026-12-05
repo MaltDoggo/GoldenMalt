@@ -434,3 +434,23 @@
 .gm-solid-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gm-solid-photos.single img{aspect-ratio:16/10}
 @media(max-width:480px){.gm-solid-moment{grid-template-columns:1fr}.gm-solid-header .gm-institution-logo{width:64px;height:64px}}
+
+
+/* Sin Tabúes: program narrative and original evidence */
+.gm-sintabues .gm-solid-header .gm-institution-logo{padding:0;overflow:hidden}
+.gm-sintabues .gm-solid-header .gm-institution-logo img{object-fit:contain}
+.gm-tabues-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gm-tabues-facts strong{font-size:1.65rem;color:var(--gm-green);margin:0;font-variant-numeric:tabular-nums}
+.gm-tabues-facts p{font-size:.76rem;color:var(--muted-foreground);line-height:1.5}
+.gm-tabues-story{display:grid;gap:1rem;max-width:76ch;font-size:.97rem;line-height:1.75}
+.gm-tabues-context{font-size:.8rem;color:var(--muted-foreground);margin:1.25rem 0;line-height:1.6}
+.gm-tabues-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1.5rem 0}
+.gm-tabues-gallery figure{min-width:0;margin:0}
+.gm-tabues-gallery a{display:block;overflow:hidden;border-radius:.75rem;background:var(--muted)}
+.gm-tabues-gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain}
+.gm-tabues-gallery figcaption{font-size:.76rem;color:var(--muted-foreground);margin-top:.45rem}
+.gm-tabues-certificate{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;padding:1rem;border:1px solid var(--gm-line);border-radius:.85rem;margin-top:1.5rem}
+.gm-tabues-certificate>div{flex:1;min-width:150px}
+.gm-tabues-certificate h4{font-weight:650;font-size:.95rem}
+.gm-tabues-certificate p{font-size:.75rem;color:var(--muted-foreground)}
+@media(min-width:760px){.gm-tabues-facts{grid-template-columns:repeat(4,minmax(0,1fr))}.gm-tabues-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}

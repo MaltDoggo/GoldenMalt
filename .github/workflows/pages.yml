@@ -38,6 +38,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_SOLID.zip 'solid-*.webp' -d src/media
           fi
+      - name: Extract Moquegua Sin Tabues records
+        run: |
+          if [ -f GoldenMalt_Sin_Tabues.zip ]; then
+            mkdir -p src/voluntariado/moquegua-sin-tabues
+            unzip -o -j GoldenMalt_Sin_Tabues.zip '*.webp' 'certificado-constancia.pdf' -d src/voluntariado/moquegua-sin-tabues
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
