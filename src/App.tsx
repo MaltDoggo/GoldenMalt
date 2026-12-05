@@ -441,6 +441,58 @@ function SobreMi() {
 const filtros = ["todos", "propuesta", "desarrollo", "interes"] as const;
 type Filtro = "todos" | EstadoId;
 
+function LaboratoryJourney() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const photos=[
+    ["lab-microplaca-color.webp","Microplaca con reacción colorimétrica","Microplate with colorimetric reaction","main"],
+    ["lab-buffer.webp","Buffer para el ensayo de α-amilasa","Buffer for the α-amylase assay","buffer"],
+    ["lab-micropipeta.webp","Distribución de líquidos en microplaca","Liquid dispensing into a microplate","pipette"],
+    ["lab-mesa.webp","Materiales y equipos de trabajo","Laboratory materials and equipment","bench"],
+    ["lab-entorno.webp","Jornada de laboratorio","Laboratory session","environment"],
+    ["lab-orbitrap.webp","Sistema Vanquish y Orbitrap Exploris 120","Vanquish and Orbitrap Exploris 120 system","instrument"],
+    ["lab-entrada.webp","Instalaciones del laboratorio","Laboratory facilities","entrance"]
+  ].map(([file,spanish,english,kind])=>({file,url:galleryUrl(file),label:es?spanish:english,kind})).filter(p=>p.url);
+  const featured=photos.filter(p=>["main","buffer","pipette","bench"].includes(p.kind));
+  const extra=photos.filter(p=>!["main","buffer","pipette","bench"].includes(p.kind));
+  const clips=["204893","204895","204896"].map((id,i)=>({url:galleryUrl("lab-video-"+id+".mp4"),label:es?["Registro de instrumentación","Registro de preparación experimental","Registro de agitación de muestras"][i]:["Instrument recording","Experimental preparation recording","Sample mixing recording"][i]})).filter(p=>p.url);
+  const steps=es?[
+    ["01","Preparación","Buffer, almidón como sustrato, enzima, muestras y acarbosa como inhibidor de referencia."],
+    ["02","Evaluación enzimática","Comparación de muestras, controles y blancos para evaluar la hidrólisis del almidón."],
+    ["03","Detección colorimétrica","El ácido 3,5-dinitrosalicílico (DNS) permite detectar los azúcares reductores liberados."],
+    ["04","Lectura y análisis","Absorbancia a 540 nm en microplaca. La comparación corregida por blancos permite estimar la inhibición."]
+  ]:[
+    ["01","Preparation","Buffer, starch substrate, enzyme, samples and acarbose as a reference inhibitor."],
+    ["02","Enzyme assessment","Comparison of samples, controls and blanks to assess starch hydrolysis."],
+    ["03","Colorimetric detection","3,5-dinitrosalicylic acid (DNS) detects released reducing sugars."],
+    ["04","Reading and analysis","Microplate absorbance at 540 nm. Blank-corrected comparisons allow inhibition to be estimated."]
+  ];
+  return <article id="experiencia-laboratorio" className="gm-solid gm-lab">
+    <header className="gm-lab-header">
+      <span className="gm-lab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3h6m-5 0v7L4.5 19a1.3 1.3 0 0 0 1.1 2h12.8a1.3 1.3 0 0 0 1.1-2L14 10V3M7 15h10"/><circle cx="11" cy="17.7" r=".8"/><circle cx="14.5" cy="18.5" r=".6"/></svg></span>
+      <div><p className="gm-mini-label">{es?"FORMACIÓN EXPERIMENTAL · COLABORACIÓN VOLUNTARIA":"EXPERIMENTAL TRAINING · VOLUNTARY COLLABORATION"}</p><h3>{es?"Mis primeras experiencias en el laboratorio":"My first laboratory experiences"}</h3><p>{es?"Ensayos bioquímicos y compuestos bioactivos":"Biochemical assays and bioactive compounds"}</p></div>
+    </header>
+    <div className={"gm-lab-spread"+(featured.length?" has-collage":"")}>
+      <div className="gm-lab-story">
+        <p>{es?"Mis primeras experiencias en la investigación experimental surgieron al colaborar voluntariamente en actividades de laboratorio relacionadas con el estudio de compuestos bioactivos. Allí me acerqué al ensayo de inhibición enzimática de la α-amilasa y a los procedimientos analíticos utilizados para evaluar extractos.":"My first experiences in experimental research began through voluntary collaboration in laboratory activities related to bioactive compounds. There I became familiar with the α-amylase inhibition assay and analytical procedures used to assess extracts."}</p>
+        <p>{es?"Esta experiencia me permitió familiarizarme con la preparación de soluciones, diluciones, micropipeteo, manejo de microplacas y métodos colorimétricos. Desde entonces, continúo brindando apoyo ocasional a tesistas durante sus actividades experimentales, fortaleciendo mi formación científica.":"This experience introduced me to solution preparation, dilutions, micropipetting, microplate handling and colorimetric methods. Since then, I have continued to offer occasional support to thesis students during their experimental work, strengthening my scientific training."}</p>
+        <p className="gm-lab-role">{es?"Experiencia independiente de mi participación en el semillero Andean Golden Seeds.":"An experience independent of my membership in Andean Golden Seeds."}</p>
+      </div>
+      {featured.length>0&&<figure className="gm-lab-collage"><div className="gm-lab-mosaic" data-count={featured.length}>{featured.map(p=><a key={p.file} className={"gm-lab-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.label}><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div><figcaption>{es?"Registro fotográfico de las actividades experimentales.":"Photographic record of experimental activities."}</figcaption></figure>}
+    </div>
+    <div className="gm-lab-science">
+      <p className="gm-mini-label">{es?"FUNDAMENTO BIOQUÍMICO":"BIOCHEMICAL PRINCIPLE"}</p>
+      <h4>{es?"¿Qué se evaluaba en el ensayo?":"What did the assay assess?"}</h4>
+      <p>{es?"La α-amilasa hidroliza el almidón y libera azúcares reductores. Un extracto con actividad inhibitoria puede disminuir esta reacción. El método DNS permite estimar la actividad de la enzima a partir de la intensidad del color desarrollado, comparando las muestras con sus controles y blancos.":"α-Amylase hydrolyzes starch and releases reducing sugars. An extract with inhibitory activity can reduce this reaction. The DNS method estimates enzyme activity from the intensity of the developed color, comparing samples with their controls and blanks."}</p>
+      <div className="gm-lab-reaction" aria-label={es?"Fundamento simplificado del ensayo":"Simplified assay principle"}><span>{es?"Almidón":"Starch"}</span><b>α-amilasa<br/>→</b><span>{es?"Azúcares reductores":"Reducing sugars"}</span><b>DNS<br/>→</b><span>{es?"Absorbancia · 540 nm":"Absorbance · 540 nm"}</span></div>
+      <div className="gm-lab-steps">{steps.map(([n,title,description])=><div key={n}><span>{n}</span><h5>{title}</h5><p>{description}</p></div>)}</div>
+      <div className="gm-lab-secondary"><h5>{es?"Otro método analítico: Folin-Ciocalteu":"Another analytical method: Folin–Ciocalteu"}</h5><p>{es?"Entre los protocolos registrados también se encontraba la estimación de compuestos fenólicos totales mediante Folin-Ciocalteu, con ácido gálico como patrón de calibración. Este método responde a sustancias reductoras y no identifica individualmente los compuestos presentes.":"The recorded protocols also included an estimate of total phenolic content by the Folin–Ciocalteu method, using gallic acid as the calibration standard. This method responds to reducing substances and does not individually identify the compounds present."}</p></div>
+      <p className="gm-lab-note">{es?"Descripción formativa basada en los protocolos observados. No se presentan resultados, identidades de extractos ni autoría de investigaciones.":"Educational description based on observed protocols. No results, extract identities or research authorship are claimed."}</p>
+    </div>
+    {(extra.length>0||clips.length>0)&&<details className="gm-tabues-more"><summary>{es?"Más fotografías y videos del laboratorio":"More laboratory photos and videos"} <span aria-hidden="true">＋</span></summary><div className="gm-lab-extras">{extra.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}{p.kind==="instrument"?(es?" · Equipamiento observado; no se atribuye su uso en el ensayo DNS.":" · Equipment observed; its use in the DNS assay is not claimed."):""}</figcaption></figure>)}{clips.map(p=><figure key={p.url}><video src={p.url} controls playsInline preload="none" aria-label={p.label}/><figcaption>{p.label}</figcaption></figure>)}</div></details>}
+  </article>;
+}
+
 function Investigacion() {
   const { t } = useT();
   const proyectos = t.proyectos;
@@ -453,6 +505,7 @@ function Investigacion() {
         <p className="mb-6 max-w-2xl text-muted-foreground">
           {t.ui.researchNote}
         </p>
+        <LaboratoryJourney />
         <div role="group" aria-label={t.ui.filterLabel} className="mb-8 flex flex-wrap gap-2">
           {filtros.map((f) => (
             <button

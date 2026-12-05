@@ -62,6 +62,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_CRISCOS_Paraguay.zip 'criscos-paraguay-*.webp' -d src/media
           fi
+      - name: Extract laboratory experience assets
+        run: |
+          if [ -f GoldenMalt_Laboratorio.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_Laboratorio.zip 'lab-*.webp' 'lab-*.mp4' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
