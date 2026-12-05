@@ -90,16 +90,33 @@ function Soundtrack() {
   const [expanded,setExpanded]=useState(false);
   const [volume,setVolume]=useState(30);
   const [error,setError]=useState(false);
+  const [blocked,setBlocked]=useState(false);
   useEffect(()=>{if(audio.current)audio.current.volume=volume/100;},[volume]);
+  useEffect(()=>{
+    const el=audio.current;
+    if(!el || !src)return;
+    let active=true;
+    el.volume=0.3;
+    if(sessionStorage.getItem("gm-sound-paused")==="yes")return;
+    void el.play().then(()=>{if(active){setBlocked(false);setError(false);}}).catch((err:unknown)=>{
+      if(!active)return;
+      if(err instanceof DOMException && err.name==="NotAllowedError")setBlocked(true);
+      else if(!(err instanceof DOMException && err.name==="AbortError"))setError(true);
+    });
+    return ()=>{active=false;};
+  },[src]);
   if(!src)return null;
   const toggle=()=>{
     const el=audio.current;
     if(!el)return;
-    if(el.paused){setError(false);el.volume=volume/100;void el.play().catch(()=>{setPlaying(false);setError(true);});}
-    else el.pause();
+    if(el.paused){
+      setError(false);setBlocked(false);el.volume=volume/100;
+      sessionStorage.removeItem("gm-sound-paused");
+      void el.play().catch((err:unknown)=>{setPlaying(false);if(err instanceof DOMException && err.name==="NotAllowedError")setBlocked(true);else setError(true);});
+    } else {sessionStorage.setItem("gm-sound-paused","yes");el.pause();}
   };
   return <aside className="gm-soundtrack" aria-label={es?"Música ambiental opcional":"Optional background music"}>
-    <audio ref={audio} src={src} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}/>
+    <audio ref={audio} src={src} loop preload="auto" onPlay={()=>{setPlaying(true);setBlocked(false);}} onPause={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}/>
     {expanded && <div className="gm-sound-panel" id="gm-sound-panel">
       <p className="gm-mini-label">GOLDENMALT SOUNDTRACK</p>
       <strong>Our Love Was Beautiful</strong>
@@ -108,7 +125,7 @@ function Soundtrack() {
       {error && <p role="status">{es?"No se pudo reproducir el audio. Inténtalo de nuevo.":"Audio could not be played. Please try again."}</p>}
     </div>}
     <div className="gm-sound-bar">
-      <button type="button" className="gm-sound-info" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} aria-controls={expanded?"gm-sound-panel":undefined}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 19.7 2 18s1.6-3 3.5-3S9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 17.7 14 16s1.6-3 3.5-3S21 14.3 21 16Z"/></svg><span>{es?"Música ambiental":"Ambient music"}</span><span aria-hidden="true">{expanded?"⌄":"⌃"}</span></button>
+      <button type="button" className="gm-sound-info" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} aria-controls={expanded?"gm-sound-panel":undefined}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 19.7 2 18s1.6-3 3.5-3S9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 17.7 14 16s1.6-3 3.5-3S21 14.3 21 16Z"/></svg><span>{blocked?(es?"Activar música":"Enable music"):(es?"Música ambiental":"Ambient music")}</span><span aria-hidden="true">{expanded?"⌄":"⌃"}</span></button>
       <button type="button" className="gm-sound-play" onClick={toggle} aria-label={playing?(es?"Pausar música":"Pause music"):(es?"Reproducir música":"Play music")}><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">{playing?<><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></>:<path d="M8 5v14l12-7z"/>}</svg></button>
     </div>
   </aside>;
