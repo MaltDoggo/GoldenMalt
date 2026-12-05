@@ -19,6 +19,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm install
+      - name: Extract GoldenMalt image assets
+        run: |
+          if [ -f GoldenMalt_nuevas_imagenes.zip ]; then
+            mkdir -p src/media
+            unzip -n -j GoldenMalt_nuevas_imagenes.zip cepre-primer-puesto.jpg criscos-anuncio.jpg criscos-diseno.jpg criscos-retrato.jpg epia-logo.webp perfil.jpg unam-logo.webp uto-alimentos-logo.webp uto-logo-dorado.webp uto-logo.webp valle-frutos.jpg -d src/media
+            ls -lh src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
