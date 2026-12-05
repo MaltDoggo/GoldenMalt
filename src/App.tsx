@@ -446,6 +446,7 @@ type Filtro = "todos" | EstadoId;
 function LaboratoryJourney() {
   const {lang}=useT();
   const es=lang==="es";
+  const workflowFigure=galleryUrl("lab-inhibicion-enzimatica.webp");
   const photos=[
     ["lab-microplaca-color.webp","Microplaca con reacción colorimétrica","Microplate with colorimetric reaction","main"],
     ["lab-buffer.webp","Buffer para el ensayo de α-amilasa","Buffer for the α-amylase assay","buffer"],
@@ -488,6 +489,12 @@ function LaboratoryJourney() {
       <p>{es?"La α-amilasa hidroliza el almidón y libera azúcares reductores. Un extracto con actividad inhibitoria puede disminuir esta reacción. El método DNS permite estimar la actividad de la enzima a partir de la intensidad del color desarrollado, comparando las muestras con sus controles y blancos.":"α-Amylase hydrolyzes starch and releases reducing sugars. An extract with inhibitory activity can reduce this reaction. The DNS method estimates enzyme activity from the intensity of the developed color, comparing samples with their controls and blanks."}</p>
       <div className="gm-lab-reaction" aria-label={es?"Fundamento simplificado del ensayo":"Simplified assay principle"}><span>{es?"Almidón":"Starch"}</span><b>α-amilasa<br/>→</b><span>{es?"Azúcares reductores":"Reducing sugars"}</span><b>DNS<br/>→</b><span>{es?"Absorbancia · 540 nm":"Absorbance · 540 nm"}</span></div>
       <div className="gm-lab-steps">{steps.map(([n,title,description])=><div key={n}><span>{n}</span><h5>{title}</h5><p>{description}</p></div>)}</div>
+      {workflowFigure&&<figure className="gm-lab-workflow">
+        <p className="gm-mini-label">{es?"METODOLOGÍA EXPERIMENTAL":"EXPERIMENTAL METHODOLOGY"}</p>
+        <h5>{es?"Procedimiento experimental de inhibición enzimática":"Experimental enzyme inhibition procedure"}</h5>
+        <a href={workflowFigure} target="_blank" rel="noopener noreferrer" aria-label={es?"Ampliar diagrama experimental":"Enlarge experimental diagram"}><img src={workflowFigure} alt={es?"Diagrama de siete etapas del ensayo colorimétrico de inhibición enzimática con DNS.":"Seven-stage diagram of the DNS colorimetric enzyme inhibition assay."} loading="lazy" decoding="async"/></a>
+        <figcaption>{es?"Esquema ilustrativo generado con FigCanvas · Pulsa la imagen para ampliarla. Aclaración: una menor absorbancia corregida por blancos respecto al control indica menor actividad enzimática, compatible con inhibición. El esquema no representa resultados medidos.":"Illustrative diagram generated with FigCanvas · Click the image to enlarge. Clarification: lower blank-corrected absorbance relative to the control indicates lower enzyme activity, consistent with inhibition. The diagram does not represent measured results."}</figcaption>
+      </figure>}
       <div className="gm-lab-secondary"><h5>{es?"Otro método analítico: Folin-Ciocalteu":"Another analytical method: Folin–Ciocalteu"}</h5><p>{es?"Entre los protocolos registrados también se encontraba la estimación de compuestos fenólicos totales mediante Folin-Ciocalteu, con ácido gálico como patrón de calibración. Este método responde a sustancias reductoras y no identifica individualmente los compuestos presentes.":"The recorded protocols also included an estimate of total phenolic content by the Folin–Ciocalteu method, using gallic acid as the calibration standard. This method responds to reducing substances and does not individually identify the compounds present."}</p></div>
       <p className="gm-lab-note">{es?"Descripción formativa basada en los protocolos observados. No se presentan resultados, identidades de extractos ni autoría de investigaciones.":"Educational description based on observed protocols. No results, extract identities or research authorship are claimed."}</p>
     </div>

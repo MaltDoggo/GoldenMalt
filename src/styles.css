@@ -697,3 +697,10 @@
 .gm-lit-themes span{font-size:.75rem;border:1px solid var(--gm-line);border-radius:.45rem;padding:.35rem .6rem;color:var(--muted-foreground)}
 .gm-lit-note{font-size:.76rem;line-height:1.5;color:var(--muted-foreground);border-top:1px solid var(--gm-line);padding-top:.9rem}
 @media(min-width:760px){.gm-lit-card{grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr)}}
+
+/* Laboratory method illustration */
+.gm-lab-workflow{margin:1.5rem 0;padding:1rem;border:1px solid var(--gm-line);border-radius:1rem;background:var(--card)}
+.gm-lab-workflow h5{font-size:1.1rem;font-weight:650;margin:.4rem 0 .9rem}
+.gm-lab-workflow a{display:block;overflow:hidden;border-radius:.65rem;background:#fff}
+.gm-lab-workflow img{width:100%;height:auto;display:block;object-fit:contain}
+.gm-lab-workflow figcaption{font-size:.78rem;line-height:1.65;color:var(--muted-foreground);margin-top:.75rem}
