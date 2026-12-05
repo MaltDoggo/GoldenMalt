@@ -59,6 +59,7 @@ function Page() {
         <Investigacion />
         <Trayectoria />
         <Galeria />
+        <Bitacora />
         <Publicaciones />
         <Comunidad />
         <Contacto />
@@ -120,7 +121,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { dark, toggle } = useTheme();
   const { t, lang } = useT();
-  const nav = availableGallery.length ? [...t.nav.slice(0,-1), {id:'galeria',label:lang==='es'?'Galería':'Gallery'}, ...t.nav.slice(-1)] : t.nav;
+  const nav = [...t.nav.slice(0,-1), ...(availableGallery.length ? [{id:"galeria",label:lang==="es"?"Galería":"Gallery"}] : []), {id:"bitacora",label:lang==="es"?"Bitácora":"Journal"}, ...t.nav.slice(-1)];
 
   useEffect(() => {
     if (!open) return;
@@ -130,14 +131,14 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="gm-header sticky top-0 z-40">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
-        <a href="#inicio" className="min-w-0" onClick={() => setOpen(false)}>
-          <span className="block truncate font-serif text-base font-semibold sm:text-lg">{nombre}</span>
-          <span className="hidden text-xs text-muted-foreground sm:block">{t.ui.tagline}</span>
+        <a href="#inicio" className="gm-brand min-w-0" onClick={() => setOpen(false)}>
+          <span className="gm-brand-mark" aria-hidden="true">G<span>.</span></span><span className="min-w-0"><span className="block truncate font-semibold text-base">GoldenMalt</span>
+          <span className="hidden text-xs text-muted-foreground sm:block">{t.ui.tagline}</span></span>
         </a>
-        <nav aria-label={t.ui.navMain} className="hidden xl:block">
-          <ul className="flex items-center gap-5 text-sm">
+        <nav aria-label={t.ui.navMain} className="hidden 2xl:block">
+          <ul className="flex items-center gap-4 text-xs font-medium">
             {nav.map((n) => (
               <li key={n.id}>
                 <a href={`#${n.id}`} className="text-muted-foreground transition-colors hover:text-foreground">
@@ -159,7 +160,7 @@ function Header() {
           </button>
           <button
             type="button"
-            className="flex size-10 items-center justify-center rounded-md hover:bg-muted xl:hidden"
+            className="flex size-10 items-center justify-center rounded-md hover:bg-muted 2xl:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? t.ui.closeMenu : t.ui.openMenu}
@@ -172,7 +173,7 @@ function Header() {
         </div>
       </div>
       {open && (
-        <nav id="menu-movil" aria-label={t.ui.navMobile} className="border-t border-border bg-background xl:hidden">
+        <nav id="menu-movil" aria-label={t.ui.navMobile} className="border-t border-border bg-background 2xl:hidden">
           <ul className="mx-auto max-w-6xl px-5 py-3">
             {nav.map((n) => (
               <li key={n.id}>
@@ -192,47 +193,47 @@ function Header() {
 
 function SectionHead({ num, kicker, title }: { num: string; kicker: string; title: string }) {
   return (
-    <div className="mb-10 grid gap-3 border-t border-foreground/80 pt-5 md:grid-cols-[10rem_1fr]">
+    <div className="gm-section-head mb-10 grid gap-3 md:grid-cols-[10rem_1fr]">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-coffee">
         {num} · {kicker}
       </p>
-      <h2 className="text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
+      <h2 className="gm-section-title text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
     </div>
   );
 }
 
 function Hero() {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const es = lang === "es";
+  const cover = galleryUrl("fep-grupo.jpg");
   return (
-    <section id="inicio" className="relative overflow-hidden border-b border-border">
-      <div className="grid-paper pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-6xl items-end gap-10 px-5 py-16 md:grid-cols-[1fr_auto] md:py-24">
-        <div className="animate-rise max-w-3xl">
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-coffee">{t.persona.contexto}</p>
-          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">{nombre}</h1>
-          <p className="mt-4 text-lg font-medium md:text-xl">{t.persona.rol}</p>
-          <p className="mt-2 text-muted-foreground">{t.persona.subtitulo}</p>
-          <blockquote className="mt-8 border-l-2 border-accent pl-5 font-serif text-lg italic md:text-xl">«{t.persona.lema}»</blockquote>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#investigacion" className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
-              {t.ui.ctaResearch}
-            </a>
-            <a href="#sobre-mi" className="rounded-md border border-foreground/30 px-5 py-3 text-sm font-medium hover:bg-muted">
-              {t.ui.ctaAbout}
-            </a>
+    <section id="inicio" className="gm-hero relative overflow-hidden">
+      <div className="gm-hero-grid" aria-hidden="true" />
+      <div className="gm-hero-inner relative mx-auto max-w-6xl px-5 py-12 md:py-20">
+        <div className="gm-hero-copy animate-rise">
+          <p className="gm-eyebrow"><span className="gm-status-dot" /> {es ? "PORTAFOLIO ACADÉMICO · PERÚ" : "ACADEMIC PORTFOLIO · PERU"}</p>
+          <h1 className="gm-display">{nombre}<span>.</span></h1>
+          <p className="gm-role">{t.persona.rol}</p>
+          <p className="gm-subtitle">{t.persona.subtitulo}</p>
+          <div className="gm-hero-actions">
+            <a className="gm-button gm-button-primary" href="#investigacion">{t.ui.ctaResearch}<span aria-hidden="true">↗</span></a>
+            <a className="gm-button gm-button-secondary" href="#bitacora">{es ? "Mi bitácora" : "My journal"}<span aria-hidden="true">↓</span></a>
+          </div>
+          <blockquote className="gm-motto">«{t.persona.lema}»</blockquote>
+        </div>
+        <div className="gm-hero-bento animate-rise">
+          <a href={cover ? "#galeria" : "#trayectoria"} className="gm-cover">
+            {cover && <img src={cover} alt={es ? "Fotografía grupal del Congreso Nacional de la FEP" : "Group photograph at the FEP National Congress"} fetchPriority="high" />}
+            <div className="gm-cover-gradient" />
+            <div className="gm-cover-copy"><span>{es ? "EN EL CAMINO" : "ON THE JOURNEY"}</span><strong>{es ? "Ciencia, comunidad y experiencias." : "Science, community and experiences."}</strong><span className="gm-cover-link">{es ? "Explorar trayectoria" : "Explore my journey"} ↗</span></div>
+          </a>
+          <div className="gm-bento-bottom">
+            <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><strong>UNAM</strong><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
+            <a className="gm-mini-card gm-malt-card" href="#comunidad"><div><span className="gm-mini-label">{es ? "IDENTIDAD" : "IDENTITY"}</span><strong>GoldenMalt</strong><span>{es ? "Conoce a Malt" : "Meet Malt"} ↗</span></div><div className="gm-malt-avatar"><Malt className="h-auto w-full" title={t.ui.mascotAlt}/></div></a>
           </div>
         </div>
-        <figure className="animate-rise flex items-center gap-4 rounded-lg border border-border bg-card p-3 pr-5 [animation-delay:150ms] md:mb-2">
-          <div className="size-20 shrink-0 overflow-hidden rounded-full bg-paper">
-            <Malt className="h-auto w-full translate-y-1" title={t.ui.mascotAlt} />
-          </div>
-          <figcaption className="text-sm">
-            <span className="block text-xs text-muted-foreground">{t.ui.signature}</span>
-            <span className="block font-serif text-lg italic">{alias}</span>
-            <a href="#comunidad" className="text-coffee underline-offset-4 hover:underline">{t.ui.mascotLink}</a>
-          </figcaption>
-        </figure>
       </div>
+      <div className="gm-hero-bottom mx-auto max-w-6xl px-5"><span>{es ? "APRENDER · INVESTIGAR · COMPARTIR" : "LEARN · RESEARCH · SHARE"}</span><a href="#sobre-mi">{es ? "Explorar portafolio" : "Explore portfolio"} ↓</a></div>
     </section>
   );
 }
@@ -319,7 +320,7 @@ function Investigacion() {
 function ProyectoCard({ p }: { p: Content["proyectos"][number] }) {
   const { t } = useT();
   return (
-    <li className="animate-rise flex flex-col rounded-lg border border-border bg-card p-6 shadow-xs transition-shadow hover:shadow-md">
+    <li className="gm-research-card animate-rise flex flex-col rounded-lg border border-border bg-card p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
         <span className="rounded-sm border border-coffee/40 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-coffee">
           {t.estados[p.estado]}
@@ -413,9 +414,9 @@ function Galeria() {
           {visible.map(item => {
             const url = galleryUrl(item.file);
             const title = item[lang];
-            return <figure key={item.file} className="overflow-hidden rounded-lg border border-border bg-card">
+            return <figure key={item.file} className="gm-gallery-card overflow-hidden rounded-lg border border-border bg-card">
               <div className="flex aspect-[4/3] items-center justify-center bg-muted">
-                {item.video ? <video src={url} controls playsInline preload="none" aria-label={title} className="h-full w-full bg-black object-contain" /> : <a href={url} target="_blank" rel="noopener noreferrer" className="block h-full w-full" aria-label={title}><img src={url} alt={title} loading="lazy" decoding="async" className="h-full w-full object-contain" /></a>}
+                {item.video ? <video src={url} controls playsInline preload="metadata" aria-label={title} className="h-full w-full bg-black object-contain" /> : <a href={url} target="_blank" rel="noopener noreferrer" className="block h-full w-full" aria-label={title}><img src={url} alt={title} loading="lazy" decoding="async" className="h-full w-full object-contain" /></a>}
               </div>
               <figcaption className="p-4"><span className="font-mono text-xs uppercase tracking-wider text-coffee">{item.video ? "Video" : es ? "Fotografía" : "Photograph"}</span><h3 className="mt-1 text-lg font-semibold">{title}</h3></figcaption>
             </figure>
@@ -424,6 +425,22 @@ function Galeria() {
       </div>
     </section>
   );
+}
+
+function Bitacora() {
+  const { lang } = useT();
+  const es = lang === "es";
+  const ideas = [
+    {n:"01", tag:es?"VIDA UNIVERSITARIA":"CAMPUS LIFE", title:es?"Un día estudiando Ingeniería Agroindustrial":"A day studying Agroindustrial Engineering", desc:es?"Clases, apuntes y aprendizajes detrás de una jornada universitaria.":"Classes, notes and lessons from a day at university.", time:"3–5 min", icon:"✳"},
+    {n:"02", tag:es?"CIENCIA COTIDIANA":"EVERYDAY SCIENCE", title:es?"La ciencia detrás de la fermentación":"The science behind fermentation", desc:es?"Microorganismos, alimentos y cómo transforman nuestra vida cotidiana.":"Microorganisms, food and how they transform everyday life.", time:"2–4 min", icon:"◎"},
+    {n:"03", tag:es?"MOVILIDAD ACADÉMICA":"ACADEMIC MOBILITY", title:es?"Preparando mi intercambio en Bolivia":"Preparing for my exchange in Bolivia", desc:es?"El camino hacia CRISCOS: preparativos, expectativas y metas de investigación.":"The road to CRISCOS: preparations, expectations and research goals.", time:"4–6 min", icon:"↗"}
+  ];
+  return <section id="bitacora" className="gm-journal"><div className="mx-auto max-w-6xl px-5 py-20">
+    <SectionHead num="03C" kicker={es?"GoldenMalt Journal":"GoldenMalt Journal"} title={es?"Bitácora de un investigador en formación":"Journal of a researcher in training"}/>
+    <div className="gm-journal-intro"><div><span className="gm-eyebrow">{es?"NUEVA SERIE · EN PREPARACIÓN":"NEW SERIES · IN PREPARATION"}</span><p>{es?"Un espacio para documentar mi vida universitaria, explorar la ciencia y compartir el proceso de aprender a investigar.":"A space to document university life, explore science and share the process of learning to research."}</p></div><a className="gm-button gm-button-secondary" href={availableGallery.length?"#galeria":"#trayectoria"}>{es?"Ver archivo de experiencias":"View experiences archive"} ↗</a></div>
+    <div className="gm-episode-grid">{ideas.map(idea=><article className="gm-episode" key={idea.n}><div className="gm-episode-art" aria-hidden="true"><span>{idea.n}</span><strong>{idea.icon}</strong></div><div className="gm-episode-copy"><p className="gm-mini-label">{idea.tag}</p><h3>{idea.title}</h3><p>{idea.desc}</p><div className="gm-episode-meta"><span>{es?"Idea de episodio":"Episode idea"}</span><span>{idea.time}</span></div></div></article>)}</div>
+    <p className="gm-journal-note">{es?"Episodios propuestos, todavía no publicados.":"Proposed episodes, not yet published."}</p>
+  </div></section>;
 }
 
 function Publicaciones() {
