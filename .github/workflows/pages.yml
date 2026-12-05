@@ -32,6 +32,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_mis_raices.zip 'raices-*.webp' -d src/media
           fi
+      - name: Extract SOLID photographs
+        run: |
+          if [ -f GoldenMalt_SOLID.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_SOLID.zip 'solid-*.webp' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -410,3 +410,27 @@
   .gm-roots-mosaic[data-count="8"] a:nth-child(8){grid-column:2 / 4;grid-row:4}
 }
 @media(prefers-reduced-motion:reduce){.gm-roots-mosaic img{transition:none;transform:none!important}}
+
+
+/* SOLID: personal leadership chronology */
+.gm-solid{padding:clamp(1.25rem,4vw,2.5rem);background:var(--card);border:1px solid var(--gm-line);border-radius:1.3rem;margin-bottom:2rem;scroll-margin-top:5rem;box-shadow:var(--gm-shadow)}
+.gm-solid-header{display:flex;align-items:center;gap:1.1rem}
+.gm-solid-header .gm-institution-logo{width:84px;height:84px}
+.gm-solid-header h3{font-size:clamp(1.8rem,4vw,2.65rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;margin:.35rem 0}
+.gm-solid-header p:last-child{color:var(--muted-foreground);font-size:.9rem}
+.gm-solid-facts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin:1.5rem 0;padding:1rem;border:1px solid var(--gm-line);border-radius:.85rem}
+.gm-solid-facts strong{display:block;margin-top:.3rem;font-size:.94rem}
+.gm-solid-history{font-size:.88rem;line-height:1.65;color:var(--muted-foreground)}
+.gm-solid-history a{color:var(--gm-green);text-decoration:underline}
+.gm-solid-heading{font-family:Georgia,serif;font-size:1.65rem;margin:2rem 0 1.2rem;font-weight:400}
+.gm-solid-timeline{display:grid;gap:1.75rem}
+.gm-solid-moment{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.9rem}
+.gm-solid-marker{display:grid;place-items:center;align-self:start;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--gm-soft);color:var(--gm-green);font-size:.77rem;font-weight:700}
+.gm-solid-narrative h5{font-size:1.2rem;font-weight:650;letter-spacing:-.025em;margin:.45rem 0}
+.gm-solid-narrative>p:not(.gm-mini-label){font-size:.95rem;line-height:1.7;color:var(--muted-foreground)}
+.gm-solid-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:1rem}
+.gm-solid-photos.single{grid-template-columns:minmax(0,1fr);max-width:36rem}
+.gm-solid-photos a{display:block;border-radius:.75rem;overflow:hidden;background:var(--muted)}
+.gm-solid-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gm-solid-photos.single img{aspect-ratio:16/10}
+@media(max-width:480px){.gm-solid-moment{grid-template-columns:1fr}.gm-solid-header .gm-institution-logo{width:64px;height:64px}}

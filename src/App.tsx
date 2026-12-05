@@ -657,12 +657,81 @@ function Hitos() {
 // Public assets only; PDFs and photos are bundled by Vite when present.
 const volunteerAssets = import.meta.glob("./voluntariado/*/*.{jpg,jpeg,png,webp,pdf}", { eager: true, query: "?url", import: "default" }) as Record<string,string>;
 
+const solidMoments = [
+  {
+    "files": [
+      "solid-primer-encuentro.webp"
+    ],
+    "es": {
+      "date": "Mayo de 2026",
+      "title": "El comienzo",
+      "story": "Mi historia en SOLID comenzó a partir de una conversación con mi docente de Herramientas para la Investigación. Tras compartir con ella mis dificultades para comunicarme y mi deseo de fortalecer mis habilidades blandas, me puso en contacto con Karen, quien me acercó a la organización juvenil. En mayo tuve mi primer encuentro con SOLID."
+    },
+    "en": {
+      "date": "May 2026",
+      "title": "The beginning",
+      "story": "My story with SOLID began with a conversation with my Research Tools lecturer. After I shared my difficulties with communication and my wish to develop my interpersonal skills, she put me in touch with Karen, who introduced me to the youth organization. In May, I attended my first SOLID meeting."
+    }
+  },
+  {
+    "files": [
+      "solid-picnic-01.webp",
+      "solid-picnic-02.webp"
+    ],
+    "es": {
+      "date": "Julio de 2026",
+      "title": "Construyendo un nuevo rumbo",
+      "story": "Entre papas sancochadas, queso, choclo, papitas Lay's, jugo y conversaciones, compartimos un picnic peruano en el que comenzamos a definir el rumbo de nuestra organización. Después de aproximadamente tres años de inactividad, teníamos la responsabilidad de construir una nueva etapa para SOLID, retomando el propósito de quienes nos precedieron."
+    },
+    "en": {
+      "date": "July 2026",
+      "title": "Charting a new course",
+      "story": "Over boiled potatoes, cheese, corn, Lay's chips, juice and conversation, we shared a Peruvian picnic where we began defining the direction of our organization. After roughly three years of inactivity, we had the responsibility of building a new chapter for SOLID, carrying forward the purpose of those who came before us."
+    }
+  },
+  {
+    "files": [
+      "solid-ceremonia-02.webp",
+      "solid-ceremonia-01.webp"
+    ],
+    "es": {
+      "date": "Ceremonia de bienvenida · 2026",
+      "title": "Una nueva responsabilidad",
+      "story": "Durante la ceremonia de bienvenida de SOLID, juramenté como Secretario General. Aquella celebración representó el inicio de una nueva responsabilidad dentro de la organización y una oportunidad para seguir desarrollando las capacidades que, meses atrás, me habían motivado a formar parte de ella."
+    },
+    "en": {
+      "date": "Welcome ceremony · 2026",
+      "title": "A new responsibility",
+      "story": "During SOLID's welcome ceremony, I was sworn in as Secretary General. That celebration marked the start of a new responsibility in the organization and an opportunity to continue developing the skills that had motivated me to join months earlier."
+    }
+  }
+];
+function SolidJourney() {
+  const {lang}=useT();
+  const es=lang==="es";
+  return <article id="solid" className="gm-solid">
+    <header className="gm-solid-header">
+      <InstitutionLogo file="solid-logo.webp" label="SOLID"/>
+      <div><p className="gm-mini-label">{es?"LIDERAZGO JUVENIL · MOQUEGUA":"YOUTH LEADERSHIP · MOQUEGUA"}</p><h3>SOLID</h3><p>Somos Oportunidad Libre Incentivando el Desarrollo</p></div>
+    </header>
+    <div className="gm-solid-facts"><div><p className="gm-mini-label">{es?"MI CARGO":"MY ROLE"}</p><strong>{es?"Secretario General":"Secretary General"}</strong></div><div><p className="gm-mini-label">{es?"FUNDACIÓN":"FOUNDED"}</p><strong>{es?"9 de septiembre de 2009":"September 9, 2009"}</strong></div><div><p className="gm-mini-label">{es?"NUEVA ETAPA":"NEW CHAPTER"}</p><strong>2026</strong></div></div>
+    <p className="gm-solid-history">{es?"Según su reseña histórica, SOLID nació en Moquegua en 2009, impulsada por estudiantes de Gestión Pública y Desarrollo Social de la UNAM. En julio de 2026 anunció su reactivación.":"According to its historical profile, SOLID was established in Moquegua in 2009 by UNAM Public Management and Social Development students. In July 2026 it announced its reactivation."} <a href="https://www.findglocal.com/PE/Moquegua/398204540259502/" target="_blank" rel="noopener noreferrer">{es?"Reseña y publicaciones":"Profile and posts"} ↗</a></p>
+    <h4 className="gm-solid-heading">{es?"Mi historia en SOLID":"My story with SOLID"}</h4>
+    <div className="gm-solid-timeline">{solidMoments.map((moment,i)=>{
+      const info=moment[lang];
+      const photos=moment.files.map(file=>({file,url:galleryUrl(file)})).filter(p=>p.url);
+      return <section className="gm-solid-moment" key={i}><div className="gm-solid-marker" aria-hidden="true">{String(i+1).padStart(2,"0")}</div><div className="gm-solid-narrative"><p className="gm-mini-label">{info.date}</p><h5>{info.title}</h5><p>{info.story}</p>{photos.length>0&&<div className={"gm-solid-photos"+(photos.length===1?" single":"")}>{photos.map((photo,j)=><a href={photo.url} key={photo.file} target="_blank" rel="noopener noreferrer"><img src={photo.url} alt={info.title+" · "+(j+1)} loading="lazy" decoding="async"/></a>)}</div>}</div></section>;
+    })}</div>
+  </article>;
+}
+
 function Voluntariado() {
   const {lang} = useT();
   const es = lang === "es";
   return <section id="voluntariado" tabIndex={-1} className="gm-volunteer"><div className="mx-auto max-w-6xl px-5 py-20">
     <SectionHead num="03D" kicker={es?"COMPROMISO SOCIAL":"SOCIAL ENGAGEMENT"} title={es?"Voluntariado y experiencias":"Volunteering and experiences"}/>
     <p className="gm-volunteer-intro">{es?"Un registro de mi participación en iniciativas comunitarias, educativas y de salud. Aquí reuniré mis experiencias, fotografías y documentos de cada actividad.":"A record of my involvement in community, educational and health initiatives. This is where I will collect my experiences, photographs and documents from each activity."}</p>
+    <SolidJourney />
     <div className="gm-volunteer-grid">
       {volunteerEvents.map(event => {
         const info=event[lang];
