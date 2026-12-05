@@ -333,14 +333,12 @@ const rootsStory = {
   "es": [
     "Vengo del Valle de Tambo, de una tierra donde los cerros guardan el silencio de los años y el viento lleva aquel inconfundible aroma a ajo y tierra mojada.",
     "Allí fui niño, entre acequias, campos verdes y tardes junto al mar. Sin saberlo, cada semilla y cada flor despertaban la curiosidad que hoy me conduce hacia la ciencia.",
-    "Crecer también significa partir. Y aunque el tiempo me lleve hacia otros horizontes, deseo que cuanto aprenda regrese algún día a la tierra que me vio crecer.",
-    "Porque antes de los laboratorios, los reconocimientos y los sueños científicos, fui un niño del Valle de Tambo. Y aunque mis pasos me lleven lejos, siempre habrá algo de mí que permanezca allí."
+    "Crecer también significa descubrir nuevos horizontes. Entre las jornadas de estudio y los regresos de cada fin de semana, el Valle de Tambo sigue siendo ese lugar donde el tiempo parece transcurrir más despacio y la vida recupera su calma."
   ],
   "en": [
     "I come from the Tambo Valley, a land where the hills hold the silence of passing years and the wind carries the unmistakable scent of garlic and wet earth.",
     "There I was a child, among irrigation canals, green fields and afternoons by the sea. Without knowing it, every seed and every flower awakened the curiosity that now leads me towards science.",
-    "Growing up also means leaving. And although time may take me towards other horizons, I hope that everything I learn will one day return to the land where I grew up.",
-    "Because before the laboratories, the recognition and the scientific dreams, I was a child of the Tambo Valley. And even if my steps take me far away, something of me will always remain there."
+    "Growing up also means discovering new horizons. Between days of study and returning home each weekend, the Tambo Valley remains the place where time seems to pass more slowly and life finds its calm again."
   ]
 };
 const rootsPhotos = [
