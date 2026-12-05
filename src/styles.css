@@ -337,3 +337,17 @@
 .gm-video-control{position:absolute;z-index:2;top:.85rem;right:.85rem;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.42);border-radius:50%;background:rgba(8,20,24,.72);backdrop-filter:blur(8px);color:white;cursor:pointer;transition:background .2s ease}
 .gm-video-control:hover{background:rgba(8,20,24,.96)}
 @media(prefers-reduced-motion:reduce){.gm-cover-video,.gm-video-control{transition:none}}
+
+
+/* Optional soundtrack — silent until visitor presses play */
+.gm-soundtrack{position:fixed;z-index:35;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 2rem);color:var(--foreground);font-size:.83rem}
+.gm-sound-bar,.gm-sound-panel{background:var(--card);border:1px solid var(--gm-line);box-shadow:var(--gm-shadow);border-radius:1rem}
+.gm-sound-bar{display:flex;align-items:center;gap:.3rem;padding:.35rem}
+.gm-sound-info{display:flex;align-items:center;gap:.5rem;padding:.5rem .55rem;color:var(--gm-green);font-weight:600;cursor:pointer;min-height:44px}
+.gm-sound-play{display:grid;place-items:center;width:44px;height:44px;border-radius:.75rem;background:#175b50;color:#fff;cursor:pointer;flex:none}
+.gm-sound-play:hover{background:#10473d}
+.gm-sound-panel{width:270px;max-width:calc(100vw - 2rem);padding:1rem;margin-bottom:.5rem}
+.gm-sound-panel strong{display:block;margin-top:.5rem;font-size:1rem}
+.gm-sound-panel>p:not(.gm-mini-label){color:var(--muted-foreground);margin-top:.25rem;font-size:.76rem}
+.gm-sound-volume{display:grid;gap:.5rem;margin-top:1rem;color:var(--muted-foreground)}
+.gm-sound-volume input{width:100%;accent-color:var(--gm-green)}
