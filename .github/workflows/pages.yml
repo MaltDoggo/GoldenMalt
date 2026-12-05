@@ -68,6 +68,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_Laboratorio.zip 'lab-*.webp' 'lab-*.mp4' -d src/media
           fi
+      - name: Extract Andean Golden Seeds assets
+        run: |
+          if [ -f GoldenMalt_Andean_Golden_Seeds.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_Andean_Golden_Seeds.zip 'ags-*.webp' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
