@@ -92,6 +92,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_CONEIA_Ayacucho.zip 'coneia-*.webp' 'coneia-*.mp4' -d src/media
           fi
+      - name: Extract updated CONEIA archive
+        run: |
+          if [ -f GoldenMalt_CONEIA_Ayacucho_actualizado.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_CONEIA_Ayacucho_actualizado.zip -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
