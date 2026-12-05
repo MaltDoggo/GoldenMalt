@@ -992,6 +992,32 @@ function FilmoqJourney() {
   </article>;
 }
 
+function JuegoJourney() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const photos=[
+    ["juego-grupal.webp","Juegos de integración","Group games"],
+    ["juego-twister.webp","Twister gigante","Giant Twister"],
+    ["juego-circuito.webp","Circuito recreativo","Recreational circuit"],
+    ["juego-dinamica.webp","Dinámicas de juego","Play activities"]
+  ].map(([file,sp,en])=>({file,url:galleryUrl(file),label:es?sp:en})).filter(p=>p.url);
+  return <article id="dia-del-juego" className="gm-solid gm-filmoq">
+    <header className="gm-solid-header">
+      <span className="gm-participation-icon"><SocialIcon name="users"/></span>
+      <div><p className="gm-mini-label">{es?"VOLUNTARIADO · INFANCIA · COMUNIDAD":"VOLUNTEERING · CHILDHOOD · COMMUNITY"}</p><h3>{es?"Día Mundial del Juego – Moquegua Joven":"International Day of Play – Moquegua Joven"}</h3><p>{es?"Junio de 2026 · Chen Chen, Moquegua":"June 2026 · Chen Chen, Moquegua"}</p></div>
+    </header>
+    <div className={"gm-filmoq-spread"+(photos.length?" has-collage":"")}>
+      <div className="gm-filmoq-story">
+        <h4>{es?"Entre juegos y sonrisas":"Among games and smiles"}</h4>
+        <p>{es?"En el marco de la celebración del Día Internacional del Juego, participé junto a Moquegua Joven en una jornada recreativa dirigida a los niños y niñas del centro poblado de Chen Chen.":"As part of the International Day of Play celebration, I joined Moquegua Joven in a recreational event for children in Chen Chen."}</p>
+        <p>{es?"Entre dinámicas grupales, juegos y actividades de integración, compartimos una jornada dedicada a promover el derecho al juego como parte fundamental del desarrollo infantil.":"Through group activities, games and opportunities to connect, we shared a day dedicated to promoting the right to play as a fundamental part of childhood development."}</p>
+        <p>{es?"Fue una experiencia que me permitió desenvolverme en nuevos espacios sociales, fortalecer mis habilidades comunicativas y descubrir otras formas de contribuir a mi comunidad desde el voluntariado juvenil.":"This experience allowed me to engage in new social settings, strengthen my communication skills and discover other ways to contribute to my community through youth volunteering."}</p>
+      </div>
+      {photos.length>0&&<figure className="gm-filmoq-collage"><div className="gm-filmoq-mosaic" data-count={photos.length}>{photos.map((p,i)=><a key={p.file} className="gm-filmoq-photo" style={photos.length===4&&i===0?{gridColumn:"1 / -1"}:photos.length===4&&i===3?{gridColumn:"1 / -1"}:undefined} href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.label}><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div><figcaption>{es?"Jornada de recreación y aprendizaje en Chen Chen · archivo fotográfico.":"A day of recreation and learning in Chen Chen · photographic record."}</figcaption></figure>}
+    </div>
+  </article>;
+}
+
 function Voluntariado() {
   const {lang} = useT();
   const es = lang === "es";
@@ -1001,6 +1027,7 @@ function Voluntariado() {
     <SolidJourney />
     <SinTabuesJourney />
     <FilmoqJourney />
+    <JuegoJourney />
     <div className="gm-volunteer-grid">
       {volunteerEvents.filter(event=>event.id!=="moquegua-sin-tabues").map(event => {
         const info=event[lang];
