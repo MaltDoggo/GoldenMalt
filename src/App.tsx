@@ -795,7 +795,7 @@ function FilmoqJourney() {
         <h4>{es?"Entre libros y reencuentros":"Among books and reunions"}</h4>
         <p>{es?"Mi participación en la cuarta Feria Internacional del Libro de Moquegua fue una oportunidad para acercarme a la literatura, la cultura y la identidad de nuestra región, descubriendo nuevas formas de aprendizaje más allá de las aulas universitarias.":"My participation in the fourth Moquegua International Book Fair was an opportunity to explore literature, culture and the identity of our region, discovering new ways of learning beyond the university classroom."}</p>
         <p>{es?"Entre libros, actividades culturales y conversaciones, tuve también la alegría de reencontrarme con Aracely, una de las amistades que me dejó mi participación en Moquegua Sin Tabúes.":"Among books, cultural activities and conversations, I also had the joy of meeting Aracely again, one of the friendships I made through Moquegua Sin Tabúes."}</p>
-        <p className="gm-filmoq-reflection">{es?"Hay experiencias que no solo nos dejan conocimientos y reconocimientos, sino también personas con quienes volvemos a coincidir en el camino. FILMOQ fue una de ellas.":"Some experiences leave us not only with knowledge and recognition, but also with people whose paths cross ours again. FILMOQ was one of those experiences."}</p>
+        
       </div>
       {featured.length>0 && <figure className="gm-filmoq-collage">
         <div className="gm-filmoq-mosaic" data-count={featured.length}>{featured.map(p=><a key={p.file} className={"gm-filmoq-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.label}><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div>
