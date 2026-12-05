@@ -348,6 +348,19 @@ function ProyectoCard({ p }: { p: Content["proyectos"][number] }) {
   );
 }
 
+function SocialIcon({name}:{name:"heart-hand"|"arrow"|"book"|"camera"|"certificate"|"users"|"health"|"education"}) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    {name==="heart-hand" && <><path d="M12 10.5 7.5 6a2.7 2.7 0 0 1 3.8-3.8l.7.7.7-.7A2.7 2.7 0 0 1 16.5 6L12 10.5Z"/><path d="M3 15h3l3-2.5h5a2 2 0 0 1 0 4h-3m5-1 3-2a2 2 0 0 1 2.2 3.3l-6.5 4H8L4 19H3z"/></>}
+    {name==="arrow" && <><path d="M5 12h14m-6-6 6 6-6 6"/></>}
+    {name==="book" && <><path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4Z"/><path d="M4 16h14M8 8h6m-6 4h4"/></>}
+    {name==="camera" && <><path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v10H2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></>}
+    {name==="certificate" && <><path d="M6 3h12v14H6zM9 6h6M9 9h6"/><circle cx="12" cy="14" r="2.2"/><path d="m10.5 16-1 5 2.5-1.5 2.5 1.5-1-5"/></>}
+    {name==="users" && <><circle cx="9" cy="7" r="3"/><path d="M2 20v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 4a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 4v3"/></>}
+    {name==="health" && <><path d="M20.5 4.5a5 5 0 0 0-7.1 0L12 6l-1.4-1.5a5 5 0 0 0-7.1 7.1L12 21l8.5-9.4a5 5 0 0 0 0-7.1Z"/><path d="M3 12h5l2-3 3 6 2-3h6"/></>}
+    {name==="education" && <><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c3 4 9 4 12 0v-6m4-2v7"/></>}
+  </svg>
+}
+
 function Trayectoria() {
   const { t, lang } = useT();
   const { trayectoria, participacion } = t;
@@ -373,11 +386,17 @@ function Trayectoria() {
           <div>
             <h3 className="mb-4 text-xl font-semibold">{t.ui.participationTitle}</h3>
             <ul className="space-y-4">
-              {participacion.map((p) => (
-                <li key={p.titulo} className="rounded-md border border-border bg-card">
-                  {p.titulo === "Voluntariado" || p.titulo === "Volunteering" ? <a href="#voluntariado" className="gm-volunteer-link block rounded-md p-5"><p className="font-semibold">{p.titulo} <span aria-hidden="true">↗</span></p><p className="mt-1 text-sm text-muted-foreground">{p.texto}</p><span className="gm-volunteer-cta">{lang==="es"?"Ver experiencias, fotografías y certificados":"View experiences, photos and certificates"} →</span></a> : <div className="p-5"><p className="font-semibold">{p.titulo}</p><p className="mt-1 text-sm text-muted-foreground">{p.texto}</p></div>}
+              {participacion.map((p) => {
+                const volunteer = p.titulo === "Voluntariado" || p.titulo === "Volunteering";
+                return <li key={p.titulo} className="gm-participation-card">
+                  {volunteer ? <a href="#voluntariado" className="gm-participation-action" onClick={() => { requestAnimationFrame(() => document.getElementById("voluntariado")?.focus({preventScroll:true})); }}>
+                    <div className="gm-participation-top"><span className="gm-participation-icon"><SocialIcon name="heart-hand"/></span><span className="gm-participation-arrow"><SocialIcon name="arrow"/></span></div>
+                    <h4>{p.titulo}</h4><p>{p.texto}</p>
+                    <div className="gm-participation-tags"><span><SocialIcon name="book"/>{lang==="es"?"Experiencias":"Experiences"}</span><span><SocialIcon name="camera"/>{lang==="es"?"Fotos":"Photos"}</span><span><SocialIcon name="certificate"/>{lang==="es"?"Certificados":"Certificates"}</span></div>
+                    <span className="gm-volunteer-cta">{lang==="es"?"Explorar voluntariados":"Explore volunteering"} <SocialIcon name="arrow"/></span>
+                  </a> : <div className="gm-participation-static"><span className="gm-participation-icon gm-leadership-icon"><SocialIcon name="users"/></span><h4>{p.titulo}</h4><p>{p.texto}</p></div>}
                 </li>
-              ))}
+              })}
             </ul>
           </div>
         </div>
@@ -487,7 +506,7 @@ const volunteerAssets = import.meta.glob("./voluntariado/*/*.{jpg,jpeg,png,webp,
 function Voluntariado() {
   const {lang} = useT();
   const es = lang === "es";
-  return <section id="voluntariado" className="gm-volunteer"><div className="mx-auto max-w-6xl px-5 py-20">
+  return <section id="voluntariado" tabIndex={-1} className="gm-volunteer"><div className="mx-auto max-w-6xl px-5 py-20">
     <SectionHead num="03D" kicker={es?"COMPROMISO SOCIAL":"SOCIAL ENGAGEMENT"} title={es?"Voluntariado y experiencias":"Volunteering and experiences"}/>
     <p className="gm-volunteer-intro">{es?"Un registro de mi participación en iniciativas comunitarias, educativas y de salud. Aquí reuniré mis experiencias, fotografías y documentos de cada actividad.":"A record of my involvement in community, educational and health initiatives. This is where I will collect my experiences, photographs and documents from each activity."}</p>
     <div className="gm-volunteer-grid">
@@ -499,18 +518,18 @@ function Voluntariado() {
         return <article className="gm-volunteer-card" key={event.id} id={"vol-"+event.id}>
           {photos[0] && <img className="gm-volunteer-cover" src={photos[0][1]} alt={info.title} loading="lazy" decoding="async"/>}
           <div className="gm-volunteer-content">
-            <p className="gm-mini-label">{info.category}</p>
+            <div className="gm-volunteer-category"><span className="gm-participation-icon"><SocialIcon name={event.id==="actor-social-minsa"?"health":event.id==="kuraq-nanayki"?"education":"users"}/></span><p className="gm-mini-label">{info.category}</p></div>
             <h3>{info.title}</h3><p className="gm-volunteer-org">{info.organization}</p>
             <p>{info.summary}</p>
-            <div className="gm-volunteer-meta"><span>{photos.length} {es?"fotos":"photos"}</span><span>{certificates.length} {es?"certificados":"certificates"}</span></div>
+            <div className="gm-volunteer-meta"><span><SocialIcon name="camera"/>{photos.length} {es?"fotos":"photos"}</span><span><SocialIcon name="certificate"/>{certificates.length} {es?"certificados":"certificates"}</span></div>
             <details className="gm-volunteer-details">
               <summary>{es?"Ver experiencia y evidencias":"View experience and records"} <span aria-hidden="true">＋</span></summary>
               <div className="gm-volunteer-detail-body">
-                <h4>{es?"Mi experiencia":"My experience"}</h4>
+                <h4><SocialIcon name="book"/>{es?"Mi experiencia":"My experience"}</h4>
                 {info.story ? <p className="gm-volunteer-story">{info.story}</p> : <p className="gm-volunteer-pending">{es?"Relato personal pendiente de incorporar.":"Personal account to be added."}</p>}
-                <h4>{es?"Galería fotográfica":"Photo gallery"}</h4>
+                <h4><SocialIcon name="camera"/>{es?"Galería fotográfica":"Photo gallery"}</h4>
                 {photos.length ? <div className="gm-volunteer-photos">{photos.map(([path,url],i)=><a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={info.title+" · "+(i+1)} loading="lazy" decoding="async"/></a>)}</div> : <p className="gm-volunteer-pending">{es?"Aún no hay fotografías publicadas.":"No photos published yet."}</p>}
-                <h4>{es?"Certificados y constancias":"Certificates and records"}</h4>
+                <h4><SocialIcon name="certificate"/>{es?"Certificados y constancias":"Certificates and records"}</h4>
                 {certificates.length ? <div className="gm-volunteer-certificates">{certificates.map(([path,url],i)=><a className="gm-button gm-button-secondary" key={path} href={url} download={path.split("/").pop()}>{es?"Descargar documento":"Download document"} {i+1} ↓</a>)}</div> : <p className="gm-volunteer-pending">{es?"No hay certificados publicados por el momento.":"No certificates published at this time."}</p>}
               </div>
             </details>
