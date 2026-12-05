@@ -62,6 +62,7 @@ function Page() {
         <Hitos />
         <Voluntariado />
         <Galeria />
+        <Coneia />
         <Bitacora />
         <Publicaciones />
         <Comunidad />
@@ -747,6 +748,41 @@ function Galeria() {
         </div>
         {videos.length>0&&<div className="gm-fep-videos"><p className="gm-mini-label">{es?"REGISTRO AUDIOVISUAL":"VIDEO RECORD"}</p><h4>{es?"Momentos del congreso":"Congress moments"}</h4><div className="gm-fep-video-grid">{videos.map(p=><figure key={p.file}><video src={galleryUrl(p.file)} controls playsInline preload="metadata" aria-label={p[lang]}/><figcaption>{p[lang]}</figcaption></figure>)}</div></div>}
         {extra.length>0&&<details className="gm-tabues-more"><summary>{es?"Más recuerdos de Trujillo y la UNT":"More memories of Trujillo and UNT"} <span aria-hidden="true">＋</span></summary><div className="gm-fep-extra">{extra.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.title} loading="lazy" decoding="async"/></a><figcaption>{p.title}</figcaption></figure>)}</div></details>}
+      </article>
+    </div>
+  </section>;
+}
+
+
+function Coneia() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const photos=[
+    ["apertura","Apertura del XXV CONEIA","Opening of the 25th CONEIA","congress"],
+    ["encuentro","Encuentros durante el congreso","Meetings during the congress","portrait"],
+    ["ponencia","Jornada de ponencias","Conference presentations","friends"],
+    ["mirador","Una mirada a Ayacucho","A view of Ayacucho","campus"],
+    ["unsch","Universidad Nacional de San Cristóbal de Huamanga","National University of San Cristóbal de Huamanga","extra"],
+    ["mascota","Mascota de Ingeniería Agroindustrial","Agroindustrial Engineering mascot","extra"],
+    ["delegaciones","Encuentro de delegaciones universitarias","Gathering of university delegations","extra"],
+    ["convivencia","Momentos compartidos","Moments together","extra"]
+  ].map(([file,sp,en,kind])=>({file,url:galleryUrl("coneia-"+file+".webp"),title:es?sp:en,kind})).filter(p=>p.url);
+  const main=photos.filter(p=>p.kind!=="extra"),extra=photos.filter(p=>p.kind==="extra");
+  const videos=[
+    ["coneia-video-01.mp4",es?"Vista panorámica de Ayacucho":"Panoramic view of Ayacucho"],
+    ["coneia-video-02.mp4",es?"Momentos de convivencia estudiantil":"Student social gathering"]
+  ].map(([file,title])=>({file,title,url:galleryUrl(file)})).filter(p=>p.url);
+  return <section id="coneia" className="border-b border-border bg-muted/50">
+    <div className="mx-auto max-w-6xl px-5 py-16">
+      <SectionHead num="03C" kicker={es?"FORMACIÓN ACADÉMICA":"ACADEMIC DEVELOPMENT"} title={es?"XXV CONEIA – Ayacucho 2026":"25th CONEIA – Ayacucho 2026"}/>
+      <article className="gm-solid gm-fep">
+        <header><p className="gm-mini-label">{es?"CONGRESO NACIONAL · 9–13 DE NOVIEMBRE DE 2026":"NATIONAL CONGRESS · NOVEMBER 9–13, 2026"}</p><h3>{es?"Entre ciencia y experiencias compartidas":"Science and shared experiences"}</h3><p className="gm-fep-subtitle">{es?"Congreso Nacional de Estudiantes de Ingeniería Agroindustrial · Ayacucho, Perú":"National Congress of Agroindustrial Engineering Students · Ayacucho, Peru"}</p></header>
+        <div className={"gm-fep-spread"+(main.length?" has-collage":"")}>
+          <div className="gm-fep-story"><p>{es?"En noviembre de 2026 viajé a Ayacucho para participar en el XXV Congreso Nacional de Estudiantes de Ingeniería Agroindustrial. Las jornadas de ponencias fueron una oportunidad para acercarme a nuevas perspectivas de mi carrera y conocer experiencias de investigación de otras universidades del país.":"In November 2026, I traveled to Ayacucho to attend the 25th National Congress of Agroindustrial Engineering Students. The conference presentations offered an opportunity to discover new perspectives in my field and learn about research experiences from other universities in Peru."}</p><p>{es?"Además de las actividades académicas, pude conocer la ciudad, recorrer sus espacios universitarios y compartir momentos con estudiantes de distintas regiones. Esta experiencia forma parte de mi camino de aprendizaje como futuro ingeniero agroindustrial.":"Beyond the academic activities, I explored the city and its university surroundings and shared moments with students from different regions. This experience is part of my learning journey as a future agroindustrial engineer."}</p></div>
+          {main.length>0&&<figure className="gm-lab-collage"><div className="gm-fep-mosaic" data-count={main.length}>{main.map(p=><a key={p.file} className={"gm-lab-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.title} loading="lazy" decoding="async"/><span>{p.title}</span></a>)}</div><figcaption>{es?"Registro personal del congreso y del viaje a Ayacucho.":"Personal record of the congress and trip to Ayacucho."}</figcaption></figure>}
+        </div>
+        {videos.length>0&&<div className="gm-fep-videos"><p className="gm-mini-label">{es?"REGISTRO AUDIOVISUAL":"VIDEO RECORD"}</p><div className="gm-fep-video-grid">{videos.map(p=><figure key={p.file}><video src={p.url} controls playsInline preload="metadata" aria-label={p.title}/><figcaption>{p.title}</figcaption></figure>)}</div></div>}
+        {extra.length>0&&<details className="gm-tabues-more"><summary>{es?"Más recuerdos del CONEIA":"More CONEIA memories"} <span aria-hidden="true">＋</span></summary><div className="gm-fep-extra">{extra.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.title} loading="lazy" decoding="async"/></a><figcaption>{p.title}</figcaption></figure>)}</div></details>}
       </article>
     </div>
   </section>;
