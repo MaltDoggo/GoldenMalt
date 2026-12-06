@@ -709,3 +709,25 @@
 .gm-malt-card:hover{transform:none}
 .gm-malt-card .gm-malt-avatar img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
 .gm-malt-card .gm-mini-label{display:block;margin-bottom:.35rem}
+
+/* SOLID: socio-environmental meeting */
+.gm-rja{margin-top:2rem;padding-top:1.7rem;border-top:1px solid var(--gm-line);scroll-margin-top:5rem}
+.gm-rja-header{display:flex;gap:1rem;align-items:center;margin-bottom:1.25rem}
+.gm-rja-header .gm-institution-logo{flex:none;width:62px;height:62px}
+.gm-rja-header h4{font-size:clamp(1.2rem,3vw,1.65rem);font-weight:650;line-height:1.25;margin-top:.4rem}
+.gm-rja-spread{display:grid;gap:1.25rem;align-items:center}
+.gm-rja-story{display:grid;gap:.85rem;min-width:0;line-height:1.75;font-size:.94rem}
+.gm-rja-context,.gm-rja-collage figcaption,.gm-rja-videos figcaption{font-size:.78rem;color:var(--muted-foreground);line-height:1.5}
+.gm-rja-evidence{font-weight:650;font-size:.85rem;color:var(--gm-green);text-decoration:underline}
+.gm-rja-collage{margin:0;min-width:0}
+.gm-rja-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.gm-rja-photo{display:block;min-width:0;overflow:hidden;border-radius:.65rem;background:var(--muted)}
+.gm-rja-photo.group{grid-column:1/-1}
+.gm-rja-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.gm-rja-photo.group img{aspect-ratio:1536/709;object-fit:contain}
+.gm-rja-photo span{display:block;padding:.35rem .45rem;font-size:.65rem;line-height:1.4;color:var(--muted-foreground)}
+.gm-rja-collage figcaption{margin-top:.5rem}
+.gm-rja-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.gm-rja-videos figure{margin:0;min-width:0}
+.gm-rja-videos video{width:100%;max-height:360px;object-fit:contain;background:#111;border-radius:.7rem}
+@media(min-width:850px){.gm-rja-spread.has-collage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}

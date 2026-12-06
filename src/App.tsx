@@ -915,7 +915,32 @@ function SolidJourney() {
       const photos=moment.files.map(file=>({file,url:galleryUrl(file)})).filter(p=>p.url);
       return <section className="gm-solid-moment" key={i}><div className="gm-solid-marker" aria-hidden="true">{String(i+1).padStart(2,"0")}</div><div className="gm-solid-narrative"><p className="gm-mini-label">{info.date}</p><h5>{info.title}</h5><p>{info.story}</p>{photos.length>0&&<div className={"gm-solid-photos"+(photos.length===1?" single":"")}>{photos.map((photo,j)=><a href={photo.url} key={photo.file} target="_blank" rel="noopener noreferrer"><img src={photo.url} alt={info.title+" · "+(j+1)} loading="lazy" decoding="async"/></a>)}</div>}</div></section>;
     })}</div>
+    <SocioambientalJourney />
   </article>;
+}
+
+function SocioambientalJourney() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const photos=[
+    ["rja-grupo.webp","Encuentro en Ilo · fotografía grupal","Meeting in Ilo · group photograph","group"],
+    ["rja-dinamica.webp","Dinámica de integración","Group activity","activity"],
+    ["rja-acreditacion.webp","Acreditación como participante","Participant badge","badge"],
+    ["rja-materiales.webp","Materiales de la jornada","Meeting materials","materials"]
+  ].map(([file,sp,en,kind])=>({file,url:galleryUrl(file),label:es?sp:en,kind})).filter(p=>p.url);
+  const selection=galleryUrl("rja-seleccion.webp");
+  const videos=[
+    ["rja-video-grupo.mp4","Recuerdo grupal","Group memory"],
+    ["rja-video-agenda.mp4","Agenda Macrosur 2027","Macrosur 2027 agenda"]
+  ].map(([file,sp,en])=>({file,url:galleryUrl(file),label:es?sp:en})).filter(p=>p.url);
+  return <section id="encuentro-socioambiental" className="gm-rja">
+    <header className="gm-rja-header"><InstitutionLogo file="rja-logo.webp" label="Red Juvenil Agua"/><div><p className="gm-mini-label">{es?"28 DE NOVIEMBRE DE 2026 · ILO, MOQUEGUA":"NOVEMBER 28, 2026 · ILO, MOQUEGUA"}</p><h4>{es?"Encuentro de Organizaciones Socioambientales":"Meeting of Socio-environmental Organizations"}</h4></div></header>
+    <div className={"gm-rja-spread"+(photos.length?" has-collage":"")}>
+      <div className="gm-rja-story"><p>{es?"El 28 de noviembre de 2026 participé en el Encuentro de Organizaciones Socioambientales en Ilo, como integrante de SOLID. La lista de ingresantes registró mi participación con la afiliación UNAM–SOLID.":"On November 28, 2026, I took part in the Meeting of Socio-environmental Organizations in Ilo as a SOLID member. The selection list recorded my participation under UNAM–SOLID."}</p><p>{es?"La jornada reunió a integrantes de organizaciones juveniles de distintas regiones y contó con espacios de integración y trabajo colectivo. Entre los momentos registrados se encuentra una actividad vinculada a la Agenda Macrosur 2027.":"The meeting brought together members of youth organizations from different regions, with activities for networking and collective work. Recorded moments include an activity related to the Macrosur 2027 agenda."}</p><p className="gm-rja-context">{es?"Red Juvenil Agua · CEOP Ilo · Con el apoyo de Entreculturas y la Diputación de Zaragoza, según los materiales del encuentro.":"Red Juvenil Agua · CEOP Ilo · With support from Entreculturas and the Provincial Council of Zaragoza, as stated in the event materials."}</p>{selection&&<a className="gm-rja-evidence" href={selection} target="_blank" rel="noopener noreferrer">{es?"Ver lista de ingresantes":"View selection list"} ↗</a>}</div>
+      {photos.length>0&&<figure className="gm-rja-collage"><div className="gm-rja-mosaic">{photos.map(p=><a className={"gm-rja-photo "+p.kind} href={p.url} key={p.file} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div><figcaption>{es?"Registro fotográfico del encuentro.":"Photographic record of the meeting."}</figcaption></figure>}
+    </div>
+    {videos.length>0&&<details className="gm-tabues-more"><summary>{es?"Ver videos del encuentro":"Watch meeting videos"} ({videos.length}) <span aria-hidden="true">＋</span></summary><div className="gm-rja-videos">{videos.map(v=><figure key={v.file}><video src={v.url} controls playsInline preload="none" aria-label={v.label}/><figcaption>{v.label}</figcaption></figure>)}</div></details>}
+  </section>;
 }
 
 function SinTabuesJourney() {
