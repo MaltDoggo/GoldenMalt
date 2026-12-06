@@ -260,7 +260,7 @@ function SectionHead({ num, kicker, title }: { num: string; kicker: string; titl
 function Hero() {
   const { t, lang } = useT();
   const es = lang === "es";
-  const maltIcon = galleryUrl("malt-icon.webp");
+  const maltIcon = galleryUrl("sahuel-icon.webp") ?? galleryUrl("malt-icon.webp");
   const profile = galleryUrl("perfil.jpg");
   const cover = profile ?? galleryUrl("fep-grupo.jpg");
   return (
@@ -283,7 +283,7 @@ function Hero() {
           <HeroCover profile={profile} cover={cover} />
           <div className="gm-bento-bottom">
             <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><div className="gm-inline-institution"><strong>UNAM</strong><InstitutionLogo file="unam-logo.webp" label="UNAM" /></div><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
-            <div className="gm-mini-card gm-malt-card"><div><span className="gm-mini-label">{es ? "IDENTIDAD" : "IDENTITY"}</span><strong>GoldenMalt</strong></div><div className="gm-malt-avatar">{maltIcon ? <img src={maltIcon} alt="Malt" className="block aspect-square w-full object-cover" decoding="async"/> : <Malt className="h-auto w-full" title={t.ui.mascotAlt}/>}</div></div>
+            <div className="gm-mini-card gm-malt-card"><div><span className="gm-mini-label">{es ? "IDENTIDAD" : "IDENTITY"}</span><strong>SahuelDoggo</strong></div><div className="gm-malt-avatar">{maltIcon ? <img src={maltIcon} alt="SahuelDoggo" className="block aspect-square w-full object-cover" decoding="async"/> : <Malt className="h-auto w-full" title={t.ui.mascotAlt}/>}</div></div>
           </div>
         </div>
       </div>
