@@ -129,10 +129,7 @@ const es = {
     ],
   },
   comunidad: {
-    parrafos: [
-      "Malt —GoldenMalt— es mi personaje: un golden retriever con bata de laboratorio y cuaderno. Forma parte de mi participación en la comunidad furry, un espacio creativo donde el arte, la identidad y la colaboración conviven.",
-      "Para mí, Malt representa tres cosas que también guían mi trabajo científico: creatividad para imaginar soluciones, curiosidad para hacer preguntas y autenticidad para presentarme tal como soy.",
-    ],
+    parrafos: [] as string[],
     valores: ["Creatividad", "Curiosidad", "Autenticidad"],
   },
   contacto: {
@@ -259,10 +256,7 @@ const en: Content = {
     ],
   },
   comunidad: {
-    parrafos: [
-      "Malt —GoldenMalt— is my character: a golden retriever in a lab coat with a notebook. He is part of how I take part in the furry community, a creative space where art, identity and collaboration come together.",
-      "To me, Malt stands for three things that also guide my scientific work: creativity to imagine solutions, curiosity to ask questions and authenticity to present myself as I am.",
-    ],
+    parrafos: [] as string[],
     valores: ["Creativity", "Curiosity", "Authenticity"],
   },
   contacto: {
