@@ -731,3 +731,14 @@
 .gm-volunteer-upcoming .gm-status-dot{margin-top:.35rem;flex:none}
 .gm-volunteer-upcoming strong{font-size:.85rem;color:var(--gm-green)}
 .gm-volunteer-upcoming p{font-size:.78rem;line-height:1.5;color:var(--muted-foreground);margin:.25rem 0 0}
+
+/* Mental health festival: responsive original-photo collage */
+.gm-prevencion .gm-solid-header>div{min-width:0}
+.gm-prevencion .gm-solid-header .gm-institution-logo{flex-shrink:0}
+.gm-prevencion-recognition{display:grid;gap:.5rem;padding:1rem;border:1px solid var(--gm-line);border-left:3px solid var(--gm-green);border-radius:.65rem}
+.gm-prevencion-recognition strong{font-size:.95rem;line-height:1.45}
+.gm-prevencion-recognition>p:not(.gm-mini-label){font-size:.78rem;color:var(--muted-foreground)}
+.gm-prevencion-mosaic,.gm-prevencion-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.gm-prevencion-mosaic .gm-rja-photo img,.gm-prevencion-extras img{aspect-ratio:4/5;object-fit:contain}
+.gm-prevencion-extras{margin:1rem 0;max-width:36rem}
+@media(max-width:520px){.gm-prevencion .gm-rja-videos{grid-template-columns:minmax(0,1fr)}}

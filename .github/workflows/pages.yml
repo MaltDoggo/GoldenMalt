@@ -104,6 +104,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_Encuentro_Socioambiental.zip 'rja-*.webp' 'rja-*.mp4' -d src/media
           fi
+      - name: Extract suicide prevention festival records
+        run: |
+          if [ -f GoldenMalt_Prevencion_Suicidio.zip ]; then
+            mkdir -p src/media
+            unzip -o -j GoldenMalt_Prevencion_Suicidio.zip 'prevencion-*.webp' 'prevencion-*.mp4' 'prevencion-resolucion.pdf' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

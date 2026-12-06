@@ -1026,6 +1026,37 @@ function JuegoJourney() {
   </article>;
 }
 
+function PrevencionJourney() {
+  const {lang}=useT();
+  const es=lang==="es";
+  const photos=[
+    ["prevencion-grupo.webp","Recuerdo con compañeros","With fellow students","portrait"],
+    ["prevencion-feria.webp","Stands y participación universitaria","Stands and university participation","fair"],
+    ["prevencion-mensajes.webp","Materiales de sensibilización: Tu vida importa","Awareness materials: Your life matters","messages"],
+    ["prevencion-actividades.webp","Actividades y mensajes de apoyo","Activities and messages of support","activities"],
+    ["prevencion-globos.webp","Decoración de la jornada","Event decorations","extra"],
+    ["prevencion-preparacion.webp","Preparación del espacio","Venue preparation","extra"]
+  ].map(([file,sp,en,kind])=>({file,url:galleryUrl(file),label:es?sp:en,kind})).filter(p=>p.url);
+  const featured=photos.filter(p=>p.kind!=="extra");
+  const extras=photos.filter(p=>p.kind==="extra");
+  const videos=[1,2,3].map(i=>({i,url:galleryUrl("prevencion-video-"+i+".mp4")})).filter(v=>v.url);
+  const documents=import.meta.glob("./media/prevencion-resolucion.pdf",{eager:true,query:"?url",import:"default"}) as Record<string,string>;
+  const resolution=documents["./media/prevencion-resolucion.pdf"];
+  return <article id="prevencion-suicidio" className="gm-solid gm-prevencion">
+    <header className="gm-solid-header"><InstitutionLogo file="unam-logo.webp" label="UNAM"/><div><p className="gm-mini-label">{es?"SALUD MENTAL · COMPROMISO UNIVERSITARIO":"MENTAL HEALTH · UNIVERSITY ENGAGEMENT"}</p><h3>{es?"Festival de Prevención del Suicidio":"Suicide Prevention Festival"}</h3><p>{es?"10 de septiembre de 2026 · Campus universitario UNAM":"September 10, 2026 · UNAM campus"}</p></div></header>
+    <div className="gm-solid-facts"><div><p className="gm-mini-label">{es?"MI PARTICIPACIÓN":"MY ROLE"}</p><strong>{es?"Colaborador · Apoyo logístico":"Collaborator · Logistical support"}</strong></div><div><p className="gm-mini-label">{es?"RECONOCIMIENTO":"RECOGNITION"}</p><strong>{es?"Reconocimiento y felicitación institucional":"Institutional recognition and commendation"}</strong></div></div>
+    <div className={"gm-rja-spread"+(featured.length?" has-collage":"")}>
+      <div className="gm-rja-story">
+        <p>{es?"El 10 de septiembre de 2026 participé como colaborador de apoyo logístico en el Festival de Prevención del Suicidio, organizado por la Facultad de Ciencias de la Salud de la Universidad Nacional de Moquegua, en coordinación con la DIRESA Moquegua.":"On September 10, 2026, I contributed logistical support to the Suicide Prevention Festival, organized by the Faculty of Health Sciences of Universidad Nacional de Moquegua in coordination with DIRESA Moquegua."}</p>
+        <p>{es?"La jornada, desarrollada en el hangar del campus universitario, promovió el cuidado de la salud mental, el fortalecimiento de las redes de apoyo y la búsqueda oportuna de ayuda. Reunió a estudiantes, autoridades y profesionales de psicología en actividades lúdicas, artísticas y espacios de reflexión.":"Held in the university campus hangar, the event promoted mental health care, stronger support networks and timely help-seeking. It brought together students, university authorities and psychology professionals for recreational, artistic and reflective activities."}</p>
+        <div className="gm-prevencion-recognition"><p className="gm-mini-label">{es?"RECONOCIMIENTO INSTITUCIONAL":"INSTITUTIONAL RECOGNITION"}</p><strong>{es?"Resolución de Vicerrectorado Académico N.º 151-2026-R-VRA":"Academic Vice-Rectorate Resolution No. 151-2026-R-VRA"}</strong><p>{es?"7 de octubre de 2026 · Artículo 1, sección Colaboradores, página 2: estudiantes de apoyo logístico.":"October 7, 2026 · Article 1, Collaborators section, page 2: student logistical support."}</p>{resolution&&<a className="gm-rja-evidence" href={resolution} target="_blank" rel="noopener noreferrer">{es?"Consultar resolución completa (PDF)":"View full resolution (PDF)"} ↗</a>}</div>
+      </div>
+      {featured.length>0&&<figure className="gm-rja-collage"><div className="gm-prevencion-mosaic">{featured.map(p=><a key={p.file} className={"gm-rja-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div><figcaption>{es?"Registro fotográfico de la jornada · 10 de septiembre de 2026.":"Photographic record · September 10, 2026."}</figcaption></figure>}
+    </div>
+    {(extras.length>0||videos.length>0)&&<details className="gm-tabues-more"><summary>{es?"Más fotografías y videos":"More photos and videos"} <span aria-hidden="true">＋</span></summary>{extras.length>0&&<div className="gm-prevencion-extras">{extras.map(p=><a key={p.file} className="gm-rja-photo" href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy"/><span>{p.label}</span></a>)}</div>}{videos.length>0&&<div className="gm-rja-videos">{videos.map(v=><figure key={v.i}><video src={v.url} controls playsInline preload="none" aria-label={(es?"Registro audiovisual ":"Video record ")+v.i}/><figcaption>{es?"Registro audiovisual":"Video record"} {v.i}</figcaption></figure>)}</div>}</details>}
+  </article>;
+}
+
 function Voluntariado() {
   const {lang} = useT();
   const es = lang === "es";
@@ -1036,6 +1067,7 @@ function Voluntariado() {
     <SinTabuesJourney />
     <FilmoqJourney />
     <JuegoJourney />
+    <PrevencionJourney />
     <div className="gm-volunteer-grid">
       {volunteerEvents.filter(event=>event.id!=="moquegua-sin-tabues").map(event => {
         const info=event[lang];
