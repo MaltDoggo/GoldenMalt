@@ -34,9 +34,6 @@ const es = {
     tagline: "Ciencia y bioprocesos",
     ctaResearch: "Ver investigación",
     ctaAbout: "Conocer más",
-    mascotCaption: "Malt, mi personaje",
-    mascotLink: "Comunidad furry →",
-    mascotAlt: "Ilustración de Malt, golden retriever con bata de laboratorio y cuaderno",
     interestsTitle: "Intereses de investigación",
     researchNote: "Experiencias de formación científica y proyectos propios en etapa de propuesta o desarrollo.",
     filterLabel: "Filtrar proyectos por estado",
@@ -45,7 +42,6 @@ const es = {
     participationTitle: "Participación",
     contactIntro: "Enlaces profesionales y académicos.",
     newTab: "(se abre en una pestaña nueva)",
-    footerArt: "Malt es un personaje original ilustrado; no es una fotografía.",
     signature: "Firma personal",
   },
   persona: {
@@ -67,7 +63,6 @@ const es = {
     investigacion: { kicker: "Líneas y propuestas", title: "Investigación" },
     trayectoria: { kicker: "Formación", title: "Trayectoria" },
     publicaciones: { kicker: "Producción científica", title: "Publicaciones" },
-    comunidad: { kicker: "Creatividad", title: "Comunidad furry" },
     contacto: { kicker: "Enlaces", title: "Contacto" },
   },
   estados: { propuesta: "Propuesta", desarrollo: "En desarrollo", interes: "Interés de investigación" } as Record<EstadoId, string>,
@@ -127,10 +122,6 @@ const es = {
       "Cada entrada incluirá su referencia completa y DOI verificable.",
     ],
   },
-  comunidad: {
-    parrafos: [] as string[],
-    valores: ["Creatividad", "Curiosidad", "Autenticidad"],
-  },
   contacto: {
     email: "Correo electrónico",
     linkedin: "LinkedIn",
@@ -160,9 +151,6 @@ const en: Content = {
     tagline: "Science and bioprocesses",
     ctaResearch: "View research",
     ctaAbout: "Learn more",
-    mascotCaption: "Malt, my character",
-    mascotLink: "Furry community →",
-    mascotAlt: "Illustration of Malt, a golden retriever wearing a lab coat and holding a notebook",
     interestsTitle: "Research interests",
     researchNote: "Scientific training experiences and personal projects at the proposal or development stage.",
     filterLabel: "Filter projects by status",
@@ -171,7 +159,6 @@ const en: Content = {
     participationTitle: "Involvement",
     contactIntro: "Professional and academic links.",
     newTab: "(opens in a new tab)",
-    footerArt: "Malt is an original illustrated character, not a photograph.",
     signature: "Personal signature",
   },
   persona: {
@@ -193,7 +180,6 @@ const en: Content = {
     investigacion: { kicker: "Lines and proposals", title: "Research" },
     trayectoria: { kicker: "Training", title: "Academic path" },
     publicaciones: { kicker: "Scientific output", title: "Publications" },
-    comunidad: { kicker: "Creativity", title: "Furry community" },
     contacto: { kicker: "Links", title: "Contact" },
   },
   estados: { propuesta: "Proposal", desarrollo: "In development", interes: "Research interest" },
@@ -252,10 +238,6 @@ const en: Content = {
       "Ongoing proposals may lead to conference abstracts or articles in the future.",
       "Each entry will include its full reference and a verifiable DOI.",
     ],
-  },
-  comunidad: {
-    parrafos: [] as string[],
-    valores: ["Creativity", "Curiosity", "Authenticity"],
   },
   contacto: {
     email: "Email",

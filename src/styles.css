@@ -191,14 +191,11 @@
 .gm-cover-copy>span:first-child{font-size:.67rem;font-weight:700;letter-spacing:.16em;color:#d3e8de}
 .gm-cover-copy strong{font-size:clamp(1.4rem,2.5vw,1.9rem);line-height:1.1;letter-spacing:-.035em;font-weight:600;max-width:20ch}
 .gm-cover-link{font-size:.82rem;color:#e5eee8}
-.gm-bento-bottom{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.gm-bento-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem}
 .gm-mini-card{min-width:0;background:var(--card);padding:1rem;border:1px solid var(--gm-line);border-radius:1rem;box-shadow:var(--gm-shadow);display:flex;flex-direction:column;gap:.35rem;justify-content:center;transition:transform .2s}
 .gm-mini-card:hover{transform:translateY(-3px)}
 .gm-mini-card strong{font-size:1.2rem;font-weight:700;letter-spacing:-.04em;display:block;overflow-wrap:anywhere}
 .gm-mini-card span:last-child{font-size:.77rem;color:var(--muted-foreground);display:block}
-.gm-malt-card{flex-direction:row;align-items:center;justify-content:space-between;gap:.3rem;background:var(--gm-soft)}
-.gm-malt-card>div:first-child{min-width:0}
-.gm-malt-avatar{width:3.5rem;flex:none;align-self:center;overflow:hidden;border-radius:50%;background:#f5e9c9}
 .gm-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;padding-bottom:1rem;border-top:1px solid var(--gm-line);font-size:.7rem;letter-spacing:.075em;color:var(--muted-foreground)}
 .gm-hero-bottom a{font-weight:600;text-align:right;letter-spacing:0;color:var(--gm-green)}
 .gm-section-head{border-top:1px solid var(--gm-line);padding-top:1.2rem;position:relative}
@@ -226,7 +223,7 @@
 :focus-visible{outline:2px solid var(--gm-green);outline-offset:4px}
 @media(min-width:640px){.gm-episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:850px){.gm-hero-inner{grid-template-columns:1.1fr 1fr;gap:3rem}.gm-episode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:420px){.gm-malt-avatar{width:2.5rem}.gm-mini-card{padding:.8rem}.gm-mini-card strong{font-size:1.05rem}.gm-hero-bottom{font-size:.62rem}.gm-cover{min-height:230px}}
+@media(max-width:420px){.gm-mini-card{padding:.8rem}.gm-mini-card strong{font-size:1.05rem}.gm-hero-bottom{font-size:.62rem}.gm-cover{min-height:230px}}
 @media(prefers-reduced-motion:reduce){.gm-button,.gm-cover img,.gm-mini-card,.gm-research-card,.gm-gallery-card{transition:none;transform:none!important}}
 
 
@@ -705,10 +702,7 @@
 .gm-lab-workflow img{width:100%;height:auto;display:block;object-fit:contain}
 .gm-lab-workflow figcaption{font-size:.78rem;line-height:1.65;color:var(--muted-foreground);margin-top:.75rem}
 
-/* Static identity card with original portrait */
-.gm-malt-card:hover{transform:none}
-.gm-malt-card .gm-malt-avatar img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
-.gm-malt-card .gm-mini-label{display:block;margin-bottom:.35rem}
+
 
 /* SOLID: socio-environmental meeting */
 .gm-rja{margin-top:2rem;padding-top:1.7rem;border-top:1px solid var(--gm-line);scroll-margin-top:5rem}
