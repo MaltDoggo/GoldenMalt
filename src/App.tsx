@@ -96,13 +96,29 @@ function Soundtrack() {
     if(!el || !src)return;
     let active=true;
     el.volume=0.3;
-    if(sessionStorage.getItem("gm-sound-paused")==="yes")return;
-    void el.play().then(()=>{if(active){setBlocked(false);setError(false);}}).catch((err:unknown)=>{
-      if(!active)return;
-      if(err instanceof DOMException && err.name==="NotAllowedError")setBlocked(true);
-      else if(!(err instanceof DOMException && err.name==="AbortError"))setError(true);
-    });
-    return ()=>{active=false;};
+    const attempt=()=>{
+      if(!active || !el.paused || sessionStorage.getItem("gm-sound-paused")==="yes")return;
+      void el.play().then(()=>{if(active){setBlocked(false);setError(false);}}).catch((err:unknown)=>{
+        if(!active)return;
+        if(err instanceof DOMException && err.name==="NotAllowedError")setBlocked(true);
+        else if(!(err instanceof DOMException && err.name==="AbortError"))setError(true);
+      });
+    };
+    const onInteraction=(event:Event)=>{
+      if(!event.isTrusted)return;
+      if(event.target instanceof Element && event.target.closest(".gm-soundtrack"))return;
+      if(event instanceof KeyboardEvent && (event.repeat || !["Enter"," "].includes(event.key)))return;
+      attempt();
+    };
+    const detach=()=>{
+      document.removeEventListener("click",onInteraction,true);
+      document.removeEventListener("keydown",onInteraction,true);
+    };
+    el.addEventListener("play",detach,{once:true});
+    document.addEventListener("click",onInteraction,true);
+    document.addEventListener("keydown",onInteraction,true);
+    attempt();
+    return ()=>{active=false;detach();el.removeEventListener("play",detach);};
   },[src]);
   if(!src)return null;
   const toggle=()=>{
