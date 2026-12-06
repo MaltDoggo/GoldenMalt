@@ -731,3 +731,9 @@
 .gm-rja-videos figure{margin:0;min-width:0}
 .gm-rja-videos video{width:100%;max-height:360px;object-fit:contain;background:#111;border-radius:.7rem}
 @media(min-width:850px){.gm-rja-spread.has-collage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+
+/* Planned volunteer activities */
+.gm-volunteer-upcoming{display:flex;align-items:flex-start;gap:.65rem;padding:.85rem 1rem;margin-top:1rem;border:1px dashed var(--gm-line);border-radius:.7rem;background:var(--gm-soft)}
+.gm-volunteer-upcoming .gm-status-dot{margin-top:.35rem;flex:none}
+.gm-volunteer-upcoming strong{font-size:.85rem;color:var(--gm-green)}
+.gm-volunteer-upcoming p{font-size:.78rem;line-height:1.5;color:var(--muted-foreground);margin:.25rem 0 0}

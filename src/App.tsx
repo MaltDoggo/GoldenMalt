@@ -1034,6 +1034,7 @@ function Voluntariado() {
             <div className="gm-volunteer-category"><span className="gm-participation-icon"><SocialIcon name={event.id==="actor-social-minsa"?"health":event.id==="kuraq-nanayki"?"education":"users"}/></span><p className="gm-mini-label">{info.category}</p></div>
             <h3>{info.title}</h3><p className="gm-volunteer-org">{info.organization}</p>
             <p>{info.summary}</p>
+            {event.upcoming ? <div className="gm-volunteer-upcoming"><span className="gm-status-dot" aria-hidden="true"/><div><strong>{es?"Próximamente":"Coming soon"}</strong><p>{es?"Actividad prevista · fecha y detalles por confirmar.":"Planned activity · date and details to be confirmed."}</p></div></div> : <>
             <div className="gm-volunteer-meta"><span><SocialIcon name="camera"/>{photos.length} {es?"fotos":"photos"}</span><span><SocialIcon name="certificate"/>{certificates.length} {es?"certificados":"certificates"}</span></div>
             <details className="gm-volunteer-details">
               <summary>{es?"Ver experiencia y evidencias":"View experience and records"} <span aria-hidden="true">＋</span></summary>
@@ -1046,6 +1047,7 @@ function Voluntariado() {
                 {certificates.length ? <div className="gm-volunteer-certificates">{certificates.map(([path,url],i)=><a className="gm-button gm-button-secondary" key={path} href={url} download={path.split("/").pop()}>{es?"Descargar documento":"Download document"} {i+1} ↓</a>)}</div> : <p className="gm-volunteer-pending">{es?"No hay certificados publicados por el momento.":"No certificates published at this time."}</p>}
               </div>
             </details>
+            </>}
           </div>
         </article>;
       })}
