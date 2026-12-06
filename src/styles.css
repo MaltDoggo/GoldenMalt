@@ -704,3 +704,8 @@
 .gm-lab-workflow a{display:block;overflow:hidden;border-radius:.65rem;background:#fff}
 .gm-lab-workflow img{width:100%;height:auto;display:block;object-fit:contain}
 .gm-lab-workflow figcaption{font-size:.78rem;line-height:1.65;color:var(--muted-foreground);margin-top:.75rem}
+
+/* Static identity card with original portrait */
+.gm-malt-card:hover{transform:none}
+.gm-malt-card .gm-malt-avatar img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.gm-malt-card .gm-mini-label{display:block;margin-bottom:.35rem}

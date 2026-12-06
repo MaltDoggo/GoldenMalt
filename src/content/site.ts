@@ -60,7 +60,6 @@ const es = {
     { id: "investigacion", label: "Investigación" },
     { id: "trayectoria", label: "Trayectoria" },
     { id: "publicaciones", label: "Publicaciones" },
-    { id: "comunidad", label: "Comunidad furry" },
     { id: "contacto", label: "Contacto" },
   ],
   secciones: {
@@ -187,7 +186,6 @@ const en: Content = {
     { id: "investigacion", label: "Research" },
     { id: "trayectoria", label: "Path" },
     { id: "publicaciones", label: "Publications" },
-    { id: "comunidad", label: "Furry community" },
     { id: "contacto", label: "Contact" },
   ],
   secciones: {

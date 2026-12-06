@@ -66,7 +66,6 @@ function Page() {
         <Bitacora />
         <Publicaciones />
         <Literatura />
-        <Comunidad />
         <Contacto />
       </main>
       <footer className="border-t border-border py-8">
@@ -74,7 +73,6 @@ function Page() {
           <p>
             © {nombre} · <span className="font-serif italic">{alias}</span>
           </p>
-          <p>{t.ui.footerArt}</p>
         </div>
       </footer>
       <Soundtrack />
@@ -262,6 +260,7 @@ function SectionHead({ num, kicker, title }: { num: string; kicker: string; titl
 function Hero() {
   const { t, lang } = useT();
   const es = lang === "es";
+  const maltIcon = galleryUrl("malt-icon.webp");
   const profile = galleryUrl("perfil.jpg");
   const cover = profile ?? galleryUrl("fep-grupo.jpg");
   return (
@@ -284,7 +283,7 @@ function Hero() {
           <HeroCover profile={profile} cover={cover} />
           <div className="gm-bento-bottom">
             <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><div className="gm-inline-institution"><strong>UNAM</strong><InstitutionLogo file="unam-logo.webp" label="UNAM" /></div><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
-            <a className="gm-mini-card gm-malt-card" href="#comunidad"><div><span className="gm-mini-label">{es ? "IDENTIDAD" : "IDENTITY"}</span><strong>GoldenMalt</strong><span>{es ? "Conoce a Malt" : "Meet Malt"} ↗</span></div><div className="gm-malt-avatar"><Malt className="h-auto w-full" title={t.ui.mascotAlt}/></div></a>
+            <div className="gm-mini-card gm-malt-card"><div><span className="gm-mini-label">{es ? "IDENTIDAD" : "IDENTITY"}</span><strong>GoldenMalt</strong></div><div className="gm-malt-avatar">{maltIcon ? <img src={maltIcon} alt="Malt" className="block aspect-square w-full object-cover" decoding="async"/> : <Malt className="h-auto w-full" title={t.ui.mascotAlt}/>}</div></div>
           </div>
         </div>
       </div>
@@ -1122,39 +1121,6 @@ function Literatura() {
       </div>
     </article>
   </div></section>;
-}
-
-function Comunidad() {
-  const { t } = useT();
-  const comunidad = t.comunidad;
-  const maltIcon = galleryUrl("malt-icon.webp");
-  return (
-    <section id="comunidad" className="mx-auto max-w-6xl px-5 py-20">
-      <SectionHead num="05" {...t.secciones.comunidad} />
-      <div className="grid items-center gap-12 md:grid-cols-[10rem_1fr]">
-        <div />
-        <div className="grid items-center gap-10 sm:grid-cols-[14rem_1fr]">
-          <div className={"mx-auto w-48 rounded-full border border-border bg-paper sm:w-full"+(maltIcon?" overflow-hidden":" p-4")}>
-            {maltIcon ? <img src={maltIcon} alt={t.ui.mascotAlt} className="block aspect-square w-full rounded-full object-cover" loading="lazy" decoding="async" /> : <Malt className="h-auto w-full" title={t.ui.mascotAlt} />}
-          </div>
-          <div>
-            <div className="space-y-4 text-lg leading-relaxed">
-              {comunidad.parrafos.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-3">
-              {comunidad.valores.map((v) => (
-                <li key={v} className="rounded-full border border-accent px-4 py-1.5 font-serif italic">
-                  {v}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 function Contacto() {
