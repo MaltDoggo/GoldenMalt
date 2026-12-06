@@ -68,7 +68,7 @@ const es = {
   estados: { propuesta: "Propuesta", desarrollo: "En desarrollo", interes: "Interés de investigación" } as Record<EstadoId, string>,
   sobreMi: {
     parrafos: [
-      "Soy estudiante de Ingeniería Agroindustrial en la Universidad Nacional de Moquegua y curso el cuarto semestre (2026-II). Me estoy formando como investigador con una pregunta de fondo: cómo transformar materias primas y residuos en productos de valor mediante procesos biológicos.",
+      "Nací el 12 de marzo de 2008 en Mollendo, Arequipa, Perú. Soy estudiante de Ingeniería Agroindustrial en la Universidad Nacional de Moquegua y curso el cuarto semestre (2026-II). Me estoy formando como investigador con una pregunta de fondo: cómo transformar materias primas y residuos en productos de valor mediante procesos biológicos.",
       "Integro el semillero de investigación Andean Golden Seeds, en la línea de ciencia sensorial y del consumidor para el desarrollo de nuevos alimentos, donde aprendo a plantear problemas, revisar literatura y diseñar propuestas con rigor.",
     ],
     intereses: [
@@ -185,7 +185,7 @@ const en: Content = {
   estados: { propuesta: "Proposal", desarrollo: "In development", interes: "Research interest" },
   sobreMi: {
     parrafos: [
-      "I am an Agroindustrial Engineering student at Universidad Nacional de Moquegua, currently in my fourth semester (2026-II). I am training as a researcher around one core question: how to turn raw materials and waste into valuable products through biological processes.",
+      "I was born on March 12, 2008, in Mollendo, Arequipa, Peru. I am an Agroindustrial Engineering student at Universidad Nacional de Moquegua, currently in my fourth semester (2026-II). I am training as a researcher around one core question: how to turn raw materials and waste into valuable products through biological processes.",
       "I am a member of the Andean Golden Seeds research group, in its sensory and consumer science research line for the development of new foods, where I am learning to frame problems, review the literature and design rigorous proposals.",
     ],
     intereses: [
