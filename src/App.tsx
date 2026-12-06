@@ -133,7 +133,7 @@ function Soundtrack() {
   return <aside className="gm-soundtrack" aria-label={es?"Música ambiental opcional":"Optional background music"}>
     <audio ref={audio} src={src} loop preload="auto" onPlay={()=>{setPlaying(true);setBlocked(false);}} onPause={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}/>
     {expanded && <div className="gm-sound-panel" id="gm-sound-panel">
-      <p className="gm-mini-label">GOLDENMALT SOUNDTRACK</p>
+      <p className="gm-mini-label">{es?"MÚSICA DE LA BITÁCORA":"JOURNAL SOUNDTRACK"}</p>
       <strong>Our Love Was Beautiful</strong>
       <p>Straight White Teeth · {es?"Versión instrumental":"Instrumental version"}</p>
       <label className="gm-sound-volume"><span>{es?"Volumen":"Volume"} · {volume}%</span><input type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label>
@@ -204,7 +204,7 @@ function Header() {
     <header className="gm-header sticky top-0 z-40">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
         <a href="#inicio" className="gm-brand min-w-0" onClick={() => setOpen(false)}>
-          <span className="gm-brand-mark" aria-hidden="true">G<span>.</span></span><span className="min-w-0"><span className="block truncate font-semibold text-base">GoldenMalt</span>
+          <span className="gm-brand-mark" aria-hidden="true">J<span>.</span></span><span className="min-w-0"><span className="block truncate font-semibold text-base">La bitácora de Juan</span>
           <span className="hidden text-xs text-muted-foreground sm:block">{t.ui.tagline}</span></span>
         </a>
         <nav aria-label={t.ui.navMain} className="hidden 2xl:block">
@@ -783,7 +783,7 @@ function Bitacora() {
     {n:"03", tag:es?"MOVILIDAD ACADÉMICA":"ACADEMIC MOBILITY", title:es?"Preparando mi intercambio en Bolivia":"Preparing for my exchange in Bolivia", desc:es?"El camino hacia CRISCOS: preparativos, expectativas y metas de investigación.":"The road to CRISCOS: preparations, expectations and research goals.", time:"4–6 min", icon:"↗"}
   ];
   return <section id="bitacora" className="gm-journal"><div className="mx-auto max-w-6xl px-5 py-20">
-    <SectionHead num="03C" kicker={es?"GoldenMalt Journal":"GoldenMalt Journal"} title={es?"Bitácora de un investigador en formación":"Journal of a researcher in training"}/>
+    <SectionHead num="03C" kicker={es?"La bitácora de Juan":"Juan’s Journal"} title={es?"Bitácora de un investigador en formación":"Journal of a researcher in training"}/>
     <div className="gm-journal-intro"><div><span className="gm-eyebrow">{es?"NUEVA SERIE · EN PREPARACIÓN":"NEW SERIES · IN PREPARATION"}</span><p>{es?"Un espacio para documentar mi vida universitaria, explorar la ciencia y compartir el proceso de aprender a investigar.":"A space to document university life, explore science and share the process of learning to research."}</p></div><a className="gm-button gm-button-secondary" href={availableGallery.length?"#galeria":"#trayectoria"}>{es?"Ver archivo de experiencias":"View experiences archive"} ↗</a></div>
     <div className="gm-episode-grid">{ideas.map(idea=><article className="gm-episode" key={idea.n}><div className="gm-episode-art" aria-hidden="true"><span>{idea.n}</span><strong>{idea.icon}</strong></div><div className="gm-episode-copy"><p className="gm-mini-label">{idea.tag}</p><h3>{idea.title}</h3><p>{idea.desc}</p><div className="gm-episode-meta"><span>{es?"Idea de episodio":"Episode idea"}</span><span>{idea.time}</span></div></div></article>)}</div>
     <p className="gm-journal-note">{es?"Episodios propuestos, todavía no publicados.":"Proposed episodes, not yet published."}</p>

@@ -14,11 +14,11 @@ export const enlaces = {
 };
 
 export const nombre = "Juan de Dios Ticona Coaguila";
-export const alias = "GoldenMalt";
+export const alias = "La bitácora de Juan";
 
 const es = {
   meta: {
-    title: "Juan de Dios Ticona Coaguila | Ciencia y bioprocesos",
+    title: "La bitácora de Juan | Juan de Dios Ticona Coaguila",
     description:
       "Juan de Dios Ticona Coaguila: estudiante de Ingeniería Agroindustrial (Universidad Nacional de Moquegua) e investigador en formación en biotecnología y bioprocesos.",
   },
@@ -31,7 +31,7 @@ const es = {
     toDark: "Activar modo oscuro",
     toLight: "Activar modo claro",
     langLabel: "Idioma",
-    tagline: "Ciencia y bioprocesos",
+    tagline: "Ciencia, investigación y trayectoria",
     ctaResearch: "Ver investigación",
     ctaAbout: "Conocer más",
     interestsTitle: "Intereses de investigación",
@@ -135,7 +135,7 @@ export type Content = typeof es;
 
 const en: Content = {
   meta: {
-    title: "Juan de Dios Ticona Coaguila | Science and bioprocesses",
+    title: "La bitácora de Juan | Juan de Dios Ticona Coaguila",
     description:
       "Juan de Dios Ticona Coaguila: Agroindustrial Engineering student (Universidad Nacional de Moquegua) and researcher in training in biotechnology and bioprocesses.",
   },
@@ -148,7 +148,7 @@ const en: Content = {
     toDark: "Switch to dark mode",
     toLight: "Switch to light mode",
     langLabel: "Language",
-    tagline: "Science and bioprocesses",
+    tagline: "Science, research and academic journey",
     ctaResearch: "View research",
     ctaAbout: "Learn more",
     interestsTitle: "Research interests",
