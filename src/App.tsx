@@ -280,7 +280,7 @@ function Hero() {
         <div className="gm-hero-bento animate-rise">
           <HeroCover profile={profile} cover={cover} />
           <div className="gm-bento-bottom">
-            <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><div className="gm-inline-institution"><strong>UNAM</strong><InstitutionLogo file="unam-logo.webp" label="UNAM" /></div><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
+            <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><div className="gm-inline-institution"><strong>UNAM (Universidad Nacional de Moquegua)</strong><InstitutionLogo file="unam-logo.webp" label="Universidad Nacional de Moquegua (UNAM)" /></div><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
           </div>
         </div>
       </div>
