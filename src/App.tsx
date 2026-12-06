@@ -1127,14 +1127,15 @@ function Literatura() {
 function Comunidad() {
   const { t } = useT();
   const comunidad = t.comunidad;
+  const maltIcon = galleryUrl("malt-icon.webp");
   return (
     <section id="comunidad" className="mx-auto max-w-6xl px-5 py-20">
       <SectionHead num="05" {...t.secciones.comunidad} />
       <div className="grid items-center gap-12 md:grid-cols-[10rem_1fr]">
         <div />
         <div className="grid items-center gap-10 sm:grid-cols-[14rem_1fr]">
-          <div className="mx-auto w-48 rounded-full border border-border bg-paper p-4 sm:w-full">
-            <Malt className="h-auto w-full" title={t.ui.mascotAlt} />
+          <div className={"mx-auto w-48 rounded-full border border-border bg-paper sm:w-full"+(maltIcon?" overflow-hidden":" p-4")}>
+            {maltIcon ? <img src={maltIcon} alt={t.ui.mascotAlt} className="block aspect-square w-full rounded-full object-cover" loading="lazy" decoding="async" /> : <Malt className="h-auto w-full" title={t.ui.mascotAlt} />}
           </div>
           <div>
             <div className="space-y-4 text-lg leading-relaxed">
