@@ -74,12 +74,6 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_Andean_Golden_Seeds.zip 'ags-*.webp' -d src/media
           fi
-      - name: Extract Andean Golden Seeds assets
-        run: |
-          if [ -f GoldenMalt_Andean_Golden_Seeds.zip ]; then
-            mkdir -p src/media
-            unzip -o -j GoldenMalt_Andean_Golden_Seeds.zip 'ags-*.webp' -d src/media
-          fi
       - name: Extract FEP Trujillo memories
         run: |
           if [ -f GoldenMalt_FEP_Trujillo.zip ]; then

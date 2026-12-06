@@ -507,6 +507,8 @@ function AndeanSeedsJourney() {
   const logo=galleryUrl("ags-logo.webp");
   const images=[
     ["ags-actividad.webp","Actividad de divulgación y degustación","Outreach and tasting activity","primary"],
+    ["ags-feria.webp","Presencia del semillero en la feria","Research group at the fair","fair"],
+    ["ags-divulgacion.webp","Divulgación y actividades con visitantes","Outreach and visitor activities","outreach"],
     ["ags-stand.webp","Stand de Andean Golden Seeds · Samegua","Andean Golden Seeds stand · Samegua","stand"],
     ["ags-productos.webp","Productos presentados en la feria","Products presented at the fair","products"],
     ["ags-muestras.webp","Muestras para degustación","Tasting samples","samples"],
@@ -541,51 +543,12 @@ function AndeanSeedsJourney() {
         <figure className="gm-ags-dough-figure"><div className="gm-ags-dough-mosaic">{doughPhotos.filter(p=>p.kind!=="extra").map(p=><a key={p.kind} className={"gm-ags-dough-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer" aria-label={p.label}><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div><figcaption>{es?"Registro fotográfico de las masas; las imágenes no representan mediciones de textura o volumen.":"Photographic record of the dough samples; images do not represent texture or volume measurements."}</figcaption></figure>
         {doughPhotos.some(p=>p.kind==="extra")&&<details className="gm-tabues-more"><summary>{es?"Ver fotografía adicional":"View additional photograph"} <span aria-hidden="true">＋</span></summary><div className="gm-lab-extras">{doughPhotos.filter(p=>p.kind==="extra").map(p=><figure key={p.kind}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/></a><figcaption>{p.label}</figcaption></figure>)}</div></details>}
       </section>}
+        <figure className="gm-ags-chart"><h5>{es?"Frecuencia de citación de sequedad":"Dryness citation frequency"}</h5>{[["T0",54],["T2",8]].map(([label,value])=><div className="gm-ags-bar" key={label}><span>{label}</span><div><i style={{width:String(value)+"%"}}/></div><strong>{value}%</strong></div>)}<figcaption>{es?"CATA · p = 0,032. Comparación descriptiva T0 y T2.":"CATA · p = 0.032. Descriptive comparison of T0 and T2."}</figcaption></figure>
       <div className="gm-ags-stats"><div><strong>{es?"6,85–7,54":"6.85–7.54"}</strong><span>{es?"Aceptación media · p = 0,319":"Mean acceptance · p = 0.319"}</span></div><div><strong>54 % → 8 %</strong><span>{es?"Citación de sequedad: T0 frente a T2 · p = 0,032 entre formulaciones":"Dryness citation: T0 vs T2 · p = 0.032 across formulations"}</span></div><div><strong>{es?"+1,05":"+1.05"}</strong><span>{es?"Puntos de aceptación asociados a suavidad · p = 0,029":"Acceptance points associated with softness · p = 0.029"}</span></div></div>
-      <p>{es?"No se detectaron diferencias significativas en aceptación entre formulaciones. La sequedad fue el único atributo que difirió significativamente. El control y el pan con chía se describieron con mayor frecuencia como secos y astringentes; los panes con cañihua se percibieron como más suaves y fáciles de masticar. La sustitución de hasta 10 % no mostró una reducción significativa de la aceptación; la cañihua germinada se perfila como un ingrediente prometedor para panificación.":"No significant differences in acceptance were detected between formulations. Dryness was the only attribute that differed significantly. The control and chia bread were more often described as dry and astringent; breads containing cañihua were perceived as softer and easier to chew. Substitution of up to 10% did not show a significant decrease in acceptance; germinated cañihua is a promising ingredient for breadmaking."}</p>
+      <p>{es?"No se detectaron diferencias significativas en aceptación entre formulaciones; esto no demuestra equivalencia estadística. La sequedad fue el único atributo que difirió significativamente. El control y el pan con chía se describieron con mayor frecuencia como secos y astringentes; los panes con cañihua se percibieron como más suaves y fáciles de masticar. La sustitución de hasta 10 % no mostró una reducción significativa de la aceptación; la cañihua germinada se perfila como un ingrediente prometedor para panificación.":"No significant differences in acceptance were detected between formulations; this does not establish statistical equivalence. Dryness was the only attribute that differed significantly. The control and chia bread were more often described as dry and astringent; breads containing cañihua were perceived as softer and easier to chew. Substitution of up to 10% did not show a significant decrease in acceptance; germinated cañihua is a promising ingredient for breadmaking."}</p>
       <p className="gm-ags-meta">{es?"Resultados del resumen de investigación facilitado para este portafolio. No se presenta como artículo publicado ni se atribuye autoría individual. Las fotografías documentan actividades del semillero, no los resultados estadísticos.":"Results from the research summary supplied for this portfolio. No published article or individual authorship is claimed. Photographs document group activities, not statistical results."}</p>
     </section>
     {extra.length>0&&<details className="gm-tabues-more"><summary>{es?"Más recuerdos del semillero":"More group memories"} <span aria-hidden="true">＋</span></summary><div className="gm-lab-extras">{extra.map(p=><figure key={p.kind}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy"/></a><figcaption>{p.label}</figcaption></figure>)}</div></details>}
-  </article>;
-}
-
-function AndeanJourney() {
-  const {lang}=useT();
-  const es=lang==="es";
-  const photos=[
-    ["ags-feria.webp","Presencia del semillero en la feria","Research group at the fair","main"],
-    ["ags-divulgacion.webp","Divulgación y actividades con visitantes","Outreach and visitor activities","outreach"],
-    ["ags-stand.webp","Stand y productos alimentarios","Stand and food products","stand"],
-    ["ags-muestras.webp","Muestras y materiales de la jornada","Samples and materials","samples"]
-  ].map(([file,spanish,english,kind])=>({file,url:galleryUrl(file),label:es?spanish:english,kind})).filter(p=>p.url);
-  const extra=galleryUrl("ags-parrilla.webp");
-  const formulations=[["T0",es?"100 % trigo":"100% wheat"],["T1",es?"90 % trigo + 10 % chía":"90% wheat + 10% chia"],["T2",es?"90 % trigo + 10 % cañihua germinada":"90% wheat + 10% germinated cañihua"],["T3",es?"90 % trigo + 5 % chía + 5 % cañihua germinada":"90% wheat + 5% chia + 5% germinated cañihua"]];
-  return <article id="andean-golden-seeds" className="gm-solid gm-ags">
-    <header className="gm-solid-header">
-      <InstitutionLogo file="ags-logo.webp" label="Andean Golden Seeds"/>
-      <div><p className="gm-mini-label">{es?"SEMILLERO DE INVESTIGACIÓN · UNAM":"UNDERGRADUATE RESEARCH GROUP · UNAM"}</p><h3>Andean Golden Seeds</h3><p>{es?"Ciencia de los granos andinos para alimentos más saludables":"Andean grain science for healthier foods"}</p></div>
-    </header>
-    <div className={"gm-ags-spread"+(photos.length?" has-collage":"")}>
-      <div className="gm-ags-story">
-        <p>{es?"Formo parte de Andean Golden Seeds, semillero de investigación de la Universidad Nacional de Moquegua vinculado al grupo SACS (Sensory Analysis and Consumer Study Group). Su trabajo aborda la ciencia sensorial y del consumidor para el desarrollo de nuevos alimentos, con especial interés en los granos andinos.":"I am a member of Andean Golden Seeds, an undergraduate research group at Universidad Nacional de Moquegua associated with SACS (Sensory Analysis and Consumer Study Group). Its work addresses sensory and consumer science for new food development, with a particular interest in Andean grains."}</p>
-        <p>{es?"El 17 de octubre de 2026 compartimos una jornada de divulgación en Samegua, acercando el trabajo del semillero y sus propuestas alimentarias a la comunidad. Esta experiencia forma parte de mi aprendizaje en investigación y comunicación científica.":"On October 17, 2026, we shared an outreach event in Samegua, bringing the group's work and food initiatives closer to the community. This experience is part of my training in research and science communication."}</p>
-        <p className="gm-ags-affiliation">{es?"Integrante del semillero · Docente sembrador: Dr. Erick Manuel Saldaña Villa.":"Research group member · Faculty mentor: Dr. Erick Manuel Saldaña Villa."}</p>
-      </div>
-      {photos.length>0&&<figure className="gm-ags-collage"><div className="gm-ags-mosaic" data-count={photos.length}>{photos.map(p=><a key={p.file} className={"gm-ags-photo "+p.kind} href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.label} loading="lazy" decoding="async"/><span>{p.label}</span></a>)}</div><figcaption>{es?"Registro de la jornada de divulgación · 17 de octubre de 2026.":"Outreach event photographs · October 17, 2026."}</figcaption></figure>}
-    </div>
-    <section className="gm-ags-study">
-      <p className="gm-mini-label">{es?"CIENCIA SENSORIAL · PANIFICACIÓN":"SENSORY SCIENCE · BREADMAKING"}</p>
-      <h4>{es?"Perfil sensorial y hedónico de panes con chía y cañihua germinada":"Sensory and hedonic profile of breads with chia and germinated cañihua"}</h4>
-      <p>{es?"El estudio evaluó cuatro formulaciones de pan con sustitución parcial de harina de trigo. Los consumidores evaluaron la aceptación mediante una escala hedónica de nueve puntos y describieron las muestras con una pregunta CATA (marcar todos los atributos aplicables).":"The study evaluated four bread formulations with partial replacement of wheat flour. Consumers rated acceptance on a nine-point hedonic scale and described samples using a CATA (check-all-that-apply) question."}</p>
-      <div className="gm-ags-formulations">{formulations.map(([id,label])=><div key={id}><strong>{id}</strong><span>{label}</span></div>)}</div>
-      <div className="gm-ags-results">
-        <figure className="gm-ags-chart"><h5>{es?"Frecuencia de citación de sequedad":"Dryness citation frequency"}</h5>{[["T0",54],["T2",8]].map(([label,value])=><div className="gm-ags-bar" key={label}><span>{label}</span><div><i style={{width:String(value)+"%"}}/></div><strong>{value}%</strong></div>)}<figcaption>{es?"CATA · p = 0,032. Comparación descriptiva T0 y T2.":"CATA · p = 0.032. Descriptive comparison of T0 and T2."}</figcaption></figure>
-        <div className="gm-ags-metrics"><div><strong>{es?"6,85–7,54":"6.85–7.54"}</strong><p>{es?"Aceptación media (T0–T1) · sin diferencias significativas entre las cuatro formulaciones (p = 0,319).":"Mean acceptance (T0–T1) · no significant differences among the four formulations (p = 0.319)."}</p></div><div><strong>{es?"+1,05":"+1.05"}</strong><p>{es?"Puntos asociados a la citación de suavidad (p = 0,029).":"Points associated with citing softness (p = 0.029)."}</p></div></div>
-      </div>
-      <p>{es?"La sequedad fue el único atributo con diferencias significativas entre muestras. Las formulaciones con cañihua se percibieron como más suaves y fáciles de masticar. No se detectó una reducción significativa de la aceptación con las sustituciones evaluadas; ello no demuestra equivalencia estadística.":"Dryness was the only attribute with significant differences among samples. Cañihua formulations were perceived as softer and easier to chew. No significant decrease in acceptance was detected with the tested substitutions; this does not establish statistical equivalence."}</p>
-      <p className="gm-ags-note">{es?"Información basada en el resumen del estudio facilitado para este portafolio. No se acredita autoría, publicación científica ni revisión por pares.":"Information based on the study abstract supplied for this portfolio. Authorship, scientific publication and peer review are not established here."}</p>
-    </section>
-    {extra&&<details className="gm-tabues-more"><summary>{es?"Más recuerdos":"More memories"} <span aria-hidden="true">＋</span></summary><figure className="gm-ags-extra"><a href={extra} target="_blank" rel="noopener noreferrer"><img src={extra} alt={es?"Registro de una comida a la parrilla":"Photograph of grilled food"} loading="lazy"/></a><figcaption>{es?"Recuerdo fotográfico adicional.":"Additional photographic memory."}</figcaption></figure></details>}
   </article>;
 }
 
@@ -602,7 +565,6 @@ function Investigacion() {
           {t.ui.researchNote}
         </p>
         <AndeanSeedsJourney />
-        <AndeanJourney />
         <LaboratoryJourney />
         <div role="group" aria-label={t.ui.filterLabel} className="mb-8 flex flex-wrap gap-2">
           {filtros.map((f) => (
