@@ -52,6 +52,8 @@ function Page() {
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         {t.ui.skip}
       </a>
+      <PawTrail />
+      <JournalOpening />
       <Header />
       <main id="contenido">
         <Hero />
@@ -65,6 +67,7 @@ function Page() {
         <Bitacora />
         <Publicaciones />
         <Literatura />
+        <Guestbook />
         <Contacto />
       </main>
       <footer className="border-t border-border py-8">
@@ -77,6 +80,74 @@ function Page() {
       <Soundtrack />
     </div>
   );
+}
+
+
+/* Decorative cursor trail: bounded DOM, no interception of pointer events. */
+function PawTrail(){
+  const layer=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const el=layer.current;
+    if(!el)return;
+    const allowed=window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let x=-100,y=-100,last=0,step=0;
+    const move=(e:PointerEvent)=>{
+      if(!allowed.matches||e.pointerType!=="mouse")return;
+      const now=performance.now();
+      if(now-last<75||Math.hypot(e.clientX-x,e.clientY-y)<29)return;
+      const angle=Math.atan2(e.clientY-y,e.clientX-x)*180/Math.PI+90;
+      x=e.clientX;y=e.clientY;last=now;
+      const paw=document.createElement("i");
+      paw.style.left=(x+(step%2?7:-7))+"px";
+      paw.style.top=(y+9)+"px";
+      paw.style.setProperty("--paw-angle",angle+"deg");
+      paw.style.setProperty("--paw-color",["var(--cake-doodle-rose)","var(--cake-doodle-lilac)","var(--cake-doodle-mint)","var(--cake-doodle-blue)"][step++%4]);
+      el.appendChild(paw);
+      while(el.childElementCount>14)el.firstElementChild?.remove();
+      paw.addEventListener("animationend",()=>paw.remove(),{once:true});
+    };
+    const clear=()=>el.replaceChildren();
+    window.addEventListener("pointermove",move,{passive:true});
+    window.addEventListener("blur",clear);
+    allowed.addEventListener("change",clear);
+    return()=>{window.removeEventListener("pointermove",move);window.removeEventListener("blur",clear);allowed.removeEventListener("change",clear);clear();};
+  },[]);
+  return <div ref={layer} className="gm-pointer-paws" aria-hidden="true"/>;
+}
+
+function JournalOpening(){
+  const {lang}=useT();
+  const es=lang==="es";
+  const [show,setShow]=useState(()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(()=>{
+    if(!show)return;
+    try{if(sessionStorage.getItem("gm-journal-opened")==="yes"){setShow(false);return;}sessionStorage.setItem("gm-journal-opened","yes");}catch{}
+    const timer=window.setTimeout(()=>setShow(false),720);
+    return()=>window.clearTimeout(timer);
+  },[show]);
+  if(!show)return null;
+  return <div className="gm-opening" aria-hidden="true"><div className="gm-opening-card"><img src={import.meta.env.BASE_URL+"favicon.svg?v=2"} alt="" width={70} height={70}/><div className="gm-opening-paws"><i/><i/><i/></div><strong>{es?"Abriendo la bitácora…":"Opening the journal…"}</strong></div></div>;
+}
+
+function Guestbook(){
+  const {lang}=useT();
+  const es=lang==="es";
+  const [visitor,setVisitor]=useState("");
+  const [message,setMessage]=useState("");
+  const [opened,setOpened]=useState(false);
+  const mailHref="mailto:"+enlaces.email+"?subject="+encodeURIComponent(es?"Un saludo desde tu bitácora":"A greeting from your journal")+"&body="+encodeURIComponent((es?"Hola, Juan!":"Hi, Juan!")+"\n\n"+message.trim()+"\n\n"+(visitor.trim()||(es?"Un visitante":"A visitor")));
+  return <section id="visitas" className="gm-guestbook"><div className="mx-auto max-w-6xl px-5 py-16">
+    <SectionHead num="05B" kicker={es?"PEQUEÑOS ENCUENTROS":"LITTLE ENCOUNTERS"} title={es?"Librito de visitas":"Guestbook"}/>
+    <div className="gm-guest-spread">
+      <div className="gm-guest-intro"><span className="gm-guest-heart" aria-hidden="true">♡</span><h3>{es?"Deja una huellita por aquí":"Leave a little paw print here"}</h3><p>{es?"Si llegaste hasta aquí, gracias por recorrer mi bitácora. Puedes escribirme un saludo, una idea o unas palabras sobre lo que encontraste.":"If you made it this far, thank you for exploring my journal. You can send me a greeting, an idea or a few words about what you found."}</p><p className="gm-guest-note">{es?"Tu mensaje se enviará por correo, no aparecerá públicamente en esta página.":"Your message goes by email and will not appear publicly on this page."}</p></div>
+      <form className="gm-guest-form" onSubmit={e=>{e.preventDefault();if(!message.trim())return;window.location.href=mailHref;setOpened(true);}}>
+        <label>{es?"Tu nombre o apodo (opcional)":"Your name or nickname (optional)"}<input value={visitor} onChange={e=>{setVisitor(e.target.value);setOpened(false);}} maxLength={60} placeholder={es?"Un visitante":"A visitor"} autoComplete="nickname"/></label>
+        <label>{es?"Tu mensaje":"Your message"}<textarea value={message} onChange={e=>{setMessage(e.target.value);setOpened(false);}} maxLength={600} rows={5} required placeholder={es?"Escribe algo bonito…":"Write something nice…"}/></label>
+        <div className="gm-guest-actions"><span>{message.length}/600</span><button type="submit" className="gm-button gm-button-primary" disabled={!message.trim()}>{es?"Abrir correo y enviar":"Open email to send"} <span aria-hidden="true">♡</span></button></div>
+        {opened&&<p role="status" className="gm-guest-note">{es?"Completa el envío en tu aplicación de correo. El mensaje aún no se ha enviado desde esta página.":"Finish sending in your email app. This page has not sent the message."}</p>}
+      </form>
+    </div>
+  </div></section>;
 }
 
 const soundFiles = import.meta.glob(["./media/*.mp3", "../*.mp3"], { eager:true, query:"?url", import:"default" }) as Record<string,string>;
@@ -130,7 +201,7 @@ function Soundtrack() {
       void el.play().catch((err:unknown)=>{setPlaying(false);if(err instanceof DOMException && err.name==="NotAllowedError")setBlocked(true);else setError(true);});
     } else {sessionStorage.setItem("gm-sound-paused","yes");el.pause();}
   };
-  return <aside className="gm-soundtrack" aria-label={es?"Música ambiental opcional":"Optional background music"}>
+  return <aside className={"gm-soundtrack"+(playing?" is-playing":"")} aria-label={es?"Música ambiental opcional":"Optional background music"}>
     <audio ref={audio} src={src} loop preload="auto" onPlay={()=>{setPlaying(true);setBlocked(false);}} onPause={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}/>
     {expanded && <div className="gm-sound-panel" id="gm-sound-panel">
       <p className="gm-mini-label">{es?"MÚSICA DE LA BITÁCORA":"JOURNAL SOUNDTRACK"}</p>
@@ -140,6 +211,7 @@ function Soundtrack() {
       {error && <p role="status">{es?"No se pudo reproducir el audio. Inténtalo de nuevo.":"Audio could not be played. Please try again."}</p>}
     </div>}
     <div className="gm-sound-bar">
+      <span className="gm-sound-paws" aria-hidden="true"><i/><i/><i/></span>
       <button type="button" className="gm-sound-info" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} aria-controls={expanded?"gm-sound-panel":undefined}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 19.7 2 18s1.6-3 3.5-3S9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 17.7 14 16s1.6-3 3.5-3S21 14.3 21 16Z"/></svg><span>{blocked?(es?"Activar música":"Enable music"):(es?"Música ambiental":"Ambient music")}</span><span aria-hidden="true">{expanded?"⌄":"⌃"}</span></button>
       <button type="button" className="gm-sound-play" onClick={toggle} aria-label={playing?(es?"Pausar música":"Pause music"):(es?"Reproducir música":"Play music")}><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">{playing?<><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></>:<path d="M8 5v14l12-7z"/>}</svg></button>
     </div>
@@ -191,7 +263,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { dark, toggle } = useTheme();
   const { t, lang } = useT();
-  const nav = [...t.nav.slice(0,-1), ...(availableGallery.length ? [{id:"galeria",label:lang==="es"?"Galería":"Gallery"}] : []), {id:"hitos",label:lang==="es"?"Hitos":"Milestones"}, {id:"voluntariado",label:lang==="es"?"Voluntariado":"Volunteering"}, {id:"bitacora",label:lang==="es"?"Bitácora":"Journal"}, {id:"literatura",label:lang==="es"?"Literatura":"Literature"}, ...t.nav.slice(-1)];
+  const nav = [...t.nav.slice(0,-1), ...(availableGallery.length ? [{id:"galeria",label:lang==="es"?"Galería":"Gallery"}] : []), {id:"hitos",label:lang==="es"?"Hitos":"Milestones"}, {id:"voluntariado",label:lang==="es"?"Voluntariado":"Volunteering"}, {id:"bitacora",label:lang==="es"?"Bitácora":"Journal"}, {id:"literatura",label:lang==="es"?"Literatura":"Literature"}, {id:"visitas",label:lang==="es"?"Visitas":"Guestbook"}, ...t.nav.slice(-1)];
 
   useEffect(() => {
     if (!open) return;
