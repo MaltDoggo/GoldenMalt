@@ -878,3 +878,47 @@ footer>div{padding-right:4rem}
 .gm-personal-card h4{font-size:1.05rem;font-weight:650;line-height:1.35;margin-bottom:.35rem}
 .gm-personal-card p{font-size:.9rem;line-height:1.6;color:var(--muted-foreground)}
 @media(max-width:480px){.gm-personal-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Interactive biography — a little journal within the journal */
+.gm-bio-book{min-width:0;padding:clamp(1rem,3vw,1.7rem);border:1px solid var(--gm-line);border-radius:1.65rem;background:var(--card);box-shadow:var(--gm-shadow)}
+.gm-bio-top{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:1.2rem}
+.gm-bio-top h3{font-size:clamp(1.35rem,3vw,1.85rem);font-weight:650;margin-top:.3rem;line-height:1.3}
+.gm-bio-paw{display:block;flex:none;width:45px;height:45px;background:var(--gm-green);mask:var(--cake-paw) center/contain no-repeat;-webkit-mask:var(--cake-paw) center/contain no-repeat;opacity:.27;transform:rotate(16deg)}
+.gm-bio-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.gm-bio-chapter{display:flex;flex-direction:column;gap:.2rem;min-width:0;text-align:left;padding:.65rem .55rem;border:1px solid var(--gm-line);border-radius:.85rem;background:var(--background);cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+.gm-bio-chapter span{font-size:.67rem;font-weight:700;color:var(--gm-green)}
+.gm-bio-chapter strong{font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}
+.gm-bio-chapter.is-current{background:var(--cake-pink);border-color:var(--gm-green)}
+.gm-bio-chapter:nth-child(2).is-current{background:var(--cake-mint)}
+.gm-bio-chapter:nth-child(3).is-current{background:var(--cake-lilac)}
+.gm-bio-chapter:nth-child(4).is-current{background:var(--cake-blue)}
+.gm-bio-page{margin-top:.9rem;border-radius:1.15rem;padding:clamp(1rem,3vw,1.6rem);background:var(--cake-pink);min-height:210px;overflow-wrap:anywhere}
+.gm-bio-page[data-chapter="1"]{background:var(--cake-mint)}
+.gm-bio-page[data-chapter="2"]{background:var(--cake-lilac)}
+.gm-bio-page[data-chapter="3"]{background:var(--cake-blue)}
+.gm-bio-page-content{animation:gm-bio-in .3s ease-out}
+.gm-bio-page-content h4{font-family:var(--font-serif);font-size:1.45rem;font-weight:650;margin:.35rem 0 .8rem}
+.gm-bio-page-content>p:not(.gm-mini-label){font-size:1rem;line-height:1.78;margin:.7rem 0}
+@keyframes gm-bio-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.gm-bio-navigation{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.7rem}
+.gm-bio-navigation button{min-height:44px;padding:.35rem .6rem;color:var(--gm-green);font-size:.82rem;font-weight:650;cursor:pointer;border-radius:.65rem}
+.gm-bio-navigation button:disabled{opacity:.38;cursor:default}
+.gm-bio-navigation button:not(:disabled):hover{background:var(--gm-soft)}
+.gm-bio-progress{display:flex;align-items:center;gap:5px}
+.gm-bio-progress span{width:7px;height:7px;border-radius:9px;background:var(--gm-line);transition:width .2s}
+.gm-bio-progress span.is-current{width:21px;background:var(--gm-green)}
+.gm-personal-hint{font-size:.87rem;color:var(--muted-foreground);margin:-.4rem 0 1rem}
+.gm-personal-grid{align-items:start}
+.gm-personal-card{padding:0;transition:transform .2s,box-shadow .2s}
+.gm-personal-card summary{position:relative;display:block;list-style:none;padding:1.2rem 2.25rem 1.2rem 1.2rem;cursor:pointer;border-radius:inherit}
+.gm-personal-card summary::-webkit-details-marker{display:none}
+.gm-personal-card-title{display:block;font-size:1.05rem;font-weight:650;line-height:1.35;margin-bottom:.35rem}
+.gm-personal-card-description{display:block;font-size:.9rem;line-height:1.6;color:var(--muted-foreground)}
+.gm-personal-expand{position:absolute;right:.85rem;top:1.25rem;font-size:1.4rem;line-height:1;color:var(--gm-green);transition:transform .2s}
+.gm-personal-card[open] .gm-personal-expand{transform:rotate(45deg)}
+.gm-personal-card .gm-personal-detail{margin:0 1.2rem 1.2rem;padding-top:.85rem;border-top:1px solid var(--gm-line);animation:gm-bio-in .25s ease-out;color:var(--foreground)}
+@media(hover:hover){.gm-bio-chapter:hover,.gm-personal-card:hover{transform:translateY(-3px)}}
+@media(max-width:560px){.gm-bio-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-bio-paw{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.gm-bio-page-content,.gm-personal-card .gm-personal-detail{animation:none}.gm-bio-chapter,.gm-personal-card,.gm-personal-expand,.gm-bio-progress span{transition:none;transform:none}}
+@media(forced-colors:active){.gm-bio-paw{display:none}}

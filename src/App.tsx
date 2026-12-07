@@ -417,20 +417,52 @@ function SobreMi() {
   const es = lang === "es";
   const sobreMi = t.sobreMi;
   const icons = [MicrobeIcon, FlaskIcon, ReactorIcon, LeafIcon];
+  const [chapter,setChapter]=useState(0);
+  const chapters=es?["Mis orígenes","Mi vocación","Fuera de las aulas","Mi bitácora"]:["My roots","My vocation","Outside the classroom","My journal"];
+  const chapterParagraphs=[sobreMi.parrafos.slice(0,1),sobreMi.parrafos.slice(1,4),sobreMi.parrafos.slice(4,6),sobreMi.parrafos.slice(6)];
+  const chapterIcons=["01","02","03","04"];
+  const cardDetails=es?[
+    "Prefiero comprender los principios detrás de las cosas antes que memorizar respuestas. Me interesa conectar conocimientos de distintas disciplinas y llevarlos a la práctica.",
+    "Me atraen especialmente la microbiología, los bioprocesos, las plantas y el trabajo experimental en el laboratorio.",
+    "La escritura y el dibujo son otras formas de explorar ideas. La literatura me permite expresar aquello que no siempre encuentro en el lenguaje científico.",
+    "Quiero seguir formándome como investigador, aprender a comunicar la ciencia y, con el tiempo, dedicarme también a la enseñanza."
+  ]:[
+    "I prefer understanding the principles behind things to memorizing answers. I enjoy connecting knowledge across disciplines and putting it into practice.",
+    "I am especially drawn to microbiology, bioprocesses, plants and experimental laboratory work.",
+    "Writing and drawing are other ways for me to explore ideas. Literature lets me express things I do not always find in scientific language.",
+    "I want to continue training as a researcher, learn to communicate science and eventually dedicate myself to teaching as well."
+  ];
   return (
     <section id="sobre-mi" className="mx-auto max-w-6xl px-5 py-20">
       <SectionHead num="01" {...t.secciones.sobreMi} />
       <div className="grid gap-12 md:grid-cols-[10rem_1fr]">
         <div />
         <div className="space-y-10">
-          <div className="max-w-2xl space-y-4 text-lg leading-relaxed">
-            {sobreMi.parrafos.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+          <div className="gm-bio-book">
+            <div className="gm-bio-top">
+              <div><p className="gm-mini-label">{es?"CUATRO CAPÍTULOS · UNA HISTORIA":"FOUR CHAPTERS · ONE STORY"}</p><h3>{es?"Conóceme a tu ritmo":"Get to know me at your own pace"}</h3></div>
+              <span className="gm-bio-paw" aria-hidden="true"/>
+            </div>
+            <div className="gm-bio-chapters" role="group" aria-label={es?"Capítulos de mi biografía":"Biography chapters"}>
+              {chapters.map((label,i)=><button type="button" key={i} aria-pressed={chapter===i} aria-controls="gm-bio-page" className={"gm-bio-chapter"+(chapter===i?" is-current":"")} onClick={()=>setChapter(i)}><span>{chapterIcons[i]}</span><strong>{label}</strong></button>)}
+            </div>
+            <div id="gm-bio-page" className="gm-bio-page" data-chapter={chapter} aria-live="polite">
+              <div key={chapter+"-"+lang} className="gm-bio-page-content">
+                <p className="gm-mini-label">{es?"CAPÍTULO":"CHAPTER"} {chapterIcons[chapter]}</p>
+                <h4>{chapters[chapter]}</h4>
+                {chapterParagraphs[chapter].map(p=><p key={p}>{p}</p>)}
+              </div>
+            </div>
+            <div className="gm-bio-navigation">
+              <button type="button" disabled={chapter===0} onClick={()=>setChapter(i=>Math.max(0,i-1))} aria-label={es?"Capítulo anterior":"Previous chapter"}>← <span>{es?"Anterior":"Previous"}</span></button>
+              <div className="gm-bio-progress" aria-hidden="true">{chapters.map((_,i)=><span key={i} className={i===chapter?"is-current":""}/>)}</div>
+              <button type="button" disabled={chapter===chapters.length-1} onClick={()=>setChapter(i=>Math.min(chapters.length-1,i+1))} aria-label={es?"Capítulo siguiente":"Next chapter"}><span>{es?"Siguiente":"Next"}</span> →</button>
+            </div>
           </div>
           <div className="gm-personal-profile">
             <p className="gm-mini-label">{es?"MÁS ALLÁ DE LO ACADÉMICO":"BEYOND ACADEMICS"}</p>
             <h3>{es?"Un poco más de mí":"A little more about me"}</h3>
+            <p className="gm-personal-hint">{es?"Toca las tarjetas para descubrir un poco más.":"Tap the cards to discover a little more."}</p>
             <div className="gm-personal-grid">
               {(es?[
                 ["Mi forma de pensar","Curiosidad, pensamiento crítico y aprendizaje constante."],
@@ -442,11 +474,12 @@ function SobreMi() {
                 ["What I am passionate about","Nature, science and microscopic life."],
                 ["My creative side","Literature, poetry, drawing and artistic expression."],
                 ["My aspirations","Research, teaching and creating knowledge."]
-              ]).map(([title,description],i)=><article className="gm-personal-card" key={i}>
+              ]).map(([title,description],i)=><details className="gm-personal-card" key={i}><summary>
                 <span className="gm-personal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                   {i===0?<><path d="M9 4a3 3 0 0 0-4 3 4 4 0 0 0-1 7 3 3 0 0 0 5 4 3 3 0 0 0 3-3V6a3 3 0 0 0-3-2Z"/><path d="M15 4a3 3 0 0 1 4 3 4 4 0 0 1 1 7 3 3 0 0 1-5 4 3 3 0 0 1-3-3M5 9c2 0 3 1 3 3m11-3c-2 0-3 1-3 3"/></>:i===1?<><path d="M12 21V11M12 15C4 15 3 9 3 5c6 0 9 3 9 10ZM12 11c0-6 3-8 9-8 0 6-3 9-9 8Z"/></>:i===2?<><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-5-4-8-9-8Z"/><circle cx="7" cy="11" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="6.5" r="1"/></>:<><path d="m4 12 14-8 3 5-14 8ZM11 15v3m0-3-5 6m5-6 5 6M3 13l2 4"/></>}
-                </svg></span><h4>{title}</h4><p>{description}</p>
-              </article>)}
+                </svg></span><span className="gm-personal-card-title">{title}</span><span className="gm-personal-card-description">{description}</span><span className="gm-personal-expand" aria-hidden="true">+</span></summary>
+                <p className="gm-personal-detail">{cardDetails[i]}</p>
+              </details>)}
             </div>
           </div>
           <MisRaices />
