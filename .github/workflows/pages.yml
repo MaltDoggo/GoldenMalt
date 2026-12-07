@@ -124,10 +124,11 @@ jobs:
           fi
       - name: Extract everyday-life biography photographs
         run: |
-          if [ -f Bitacora_Juan_Fuera_de_Aulas.zip ]; then
+          for archive in Bitacora_Juan_Fuera_de_Aulas*.zip; do
+            [ -f "$archive" ] || continue
             mkdir -p src/media
-            unzip -o -j Bitacora_Juan_Fuera_de_Aulas.zip 'bio-fuera-*.webp' -d src/media
-          fi
+            unzip -o -j "$archive" 'bio-fuera-*.webp' -d src/media
+          done
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
