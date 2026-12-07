@@ -110,6 +110,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j GoldenMalt_Prevencion_Suicidio.zip 'prevencion-*.webp' 'prevencion-*.mp4' 'prevencion-resolucion.pdf' -d src/media
           fi
+      - name: Extract public FEP and UNI records
+        run: |
+          if [ -f Bitacora_Juan_FEP_UNI.zip ]; then
+            mkdir -p src/media
+            unzip -o -j Bitacora_Juan_FEP_UNI.zip fep-oficio-copia.webp uni-logo.webp uni-oficio-copia-publica.pdf -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
