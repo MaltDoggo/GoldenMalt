@@ -1288,14 +1288,14 @@ function Literatura() {
     <p className="gm-lit-intro">{es?"Además de la ciencia, encuentro en la escritura otra manera de observar el mundo y conservar aquello que el tiempo transforma.":"Beyond science, I find in writing another way to observe the world and preserve what time transforms."}</p>
     <article className="gm-lit-card">
       <div className="gm-lit-cover-wrap">
-        <div className="gm-lit-cover" aria-label={es?"Composición tipográfica provisional de Herbario de raíces ajenas":"Provisional typographic composition for Herbario de raíces ajenas"}>
+        {galleryUrl("herbario-portada.webp")?<><img className="gm-lit-real-cover" src={galleryUrl("herbario-portada.webp")} alt="Herbario de raíces ajenas — Juan de Dios Ticona Coaguila" loading="lazy" decoding="async"/><p className="gm-lit-caption">{es?"Portada del manuscrito":"Manuscript cover"}</p></>:<><div className="gm-lit-cover" aria-label={es?"Composición tipográfica provisional de Herbario de raíces ajenas":"Provisional typographic composition for Herbario de raíces ajenas"}>
           <p className="gm-lit-cover-kicker">{es?"UNA NOVELA EN CONSTRUCCIÓN":"A NOVEL IN PROGRESS"}</p>
           <svg className="gm-lit-botanical" viewBox="0 0 220 210" fill="none" stroke="currentColor" strokeWidth="1.05" strokeLinecap="round" aria-hidden="true"><path d="M110 175C106 148 119 112 109 83S94 40 110 13M109 88C80 75 59 52 57 30c30 6 53 23 52 58ZM111 112c23-31 48-43 76-40-9 27-32 43-76 40ZM109 146c-28-29-54-36-77-31 11 22 40 34 77 31ZM110 53c18-12 28-29 25-45-20 9-27 25-25 45ZM110 175c-10 11-22 20-41 27m41-27c5 13 13 23 25 30m-25-30c-2 13-3 23 1 32m-6-22-9 9m20-5 19 4M58 30l51 58m78-16-76 40M32 115l77 31"/></svg>
           <h3>Herbario de<br/>raíces ajenas</h3>
           <span className="gm-lit-cover-rule"/>
           <p>{nombre}</p>
         </div>
-        <p className="gm-lit-caption">{es?"Composición provisional · no es la portada definitiva":"Provisional composition · not the final cover"}</p>
+        <p className="gm-lit-caption">{es?"Composición provisional · no es la portada definitiva":"Provisional composition · not the final cover"}</p></>}
       </div>
       <div className="gm-lit-content">
         <span className="gm-lit-status"><span aria-hidden="true"/> {es?"Manuscrito en desarrollo":"Manuscript in progress"}</span>
