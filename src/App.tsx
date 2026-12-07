@@ -204,7 +204,7 @@ function Header() {
     <header className="gm-header sticky top-0 z-40">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
         <a href="#inicio" className="gm-brand min-w-0" onClick={() => setOpen(false)}>
-          <span className="gm-brand-mark" aria-hidden="true">J<span>.</span></span><span className="min-w-0"><span className="block truncate font-semibold text-base">La bitácora de Juan</span>
+          <img className="gm-brand-mark gm-brand-paw" src={import.meta.env.BASE_URL+"favicon.svg?v=2"} width={41} height={41} alt="" aria-hidden="true"/><span className="min-w-0"><span className="block truncate font-semibold text-base">La bitácora de Juan</span>
           <span className="hidden text-xs text-muted-foreground sm:block">{t.ui.tagline}</span></span>
         </a>
         <nav aria-label={t.ui.navMain} className="hidden 2xl:block">

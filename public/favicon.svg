@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#14243a"/><path d="M26 12h12m-10 0v16L15 49q-2 5 4 5h26q6 0 4-5L36 28V12M22 39h20" fill="none" stroke="#d6a34d" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="46" r="3" fill="#d6a34d"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>La bitácora de Juan — huella J</title>
+  <rect width="64" height="64" rx="17" fill="#f4dfea"/>
+  <g fill="#805478">
+    <ellipse cx="13" cy="22" rx="5.3" ry="7.2" transform="rotate(-28 13 22)"/>
+    <ellipse cx="25" cy="13" rx="5.7" ry="7.5" transform="rotate(-10 25 13)"/>
+    <ellipse cx="39" cy="13" rx="5.7" ry="7.5" transform="rotate(10 39 13)"/>
+    <ellipse cx="51" cy="22" rx="5.3" ry="7.2" transform="rotate(28 51 22)"/>
+    <path d="M28 25H43Q48 25 48 30V41C48 51 42 57 31 57C22 57 15 53 12 45Q10 40 15 38Q20 36 22 41C24 45 27 47 31 47C36 47 38 45 38 40V35H28Q23 35 23 30Q23 25 28 25Z"/>
+  </g>
+</svg>
