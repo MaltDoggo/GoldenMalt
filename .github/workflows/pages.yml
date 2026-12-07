@@ -136,6 +136,13 @@ jobs:
             mkdir -p src/media
             unzip -o -j "$archive" herbario-portada.webp -d src/media
           done
+      - name: Extract Herbario reading sample
+        run: |
+          for archive in Bitacora_Juan_Muestra_Lectura*.zip; do
+            [ -f "$archive" ] || continue
+            mkdir -p src/media
+            unzip -o -j "$archive" herbario-muestra.pdf -d src/media
+          done
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
