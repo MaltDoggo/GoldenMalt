@@ -488,8 +488,8 @@ function SobreMi() {
   const sobreMi = t.sobreMi;
   const icons = [MicrobeIcon, FlaskIcon, ReactorIcon, LeafIcon];
   const [chapter,setChapter]=useState(0);
-  const chapters=es?["Mis orígenes","Mi vocación","Fuera de las aulas","Mi bitácora"]:["My roots","My vocation","Outside the classroom","My journal"];
-  const chapterParagraphs=[sobreMi.parrafos.slice(0,1),sobreMi.parrafos.slice(1,4),sobreMi.parrafos.slice(4,6),sobreMi.parrafos.slice(6)];
+  const chapters=es?["Mi vocación","Fuera de las aulas","Mi bitácora","Mis orígenes"]:["My vocation","Outside the classroom","My journal","My roots"];
+  const chapterParagraphs=[sobreMi.parrafos.slice(1,4),sobreMi.parrafos.slice(4,6),sobreMi.parrafos.slice(6),sobreMi.parrafos.slice(0,1)];
   const chapterIcons=["01","02","03","04"];
   const cardDetails=es?[
     "Prefiero comprender los principios detrás de las cosas antes que memorizar respuestas. Me interesa conectar conocimientos de distintas disciplinas y llevarlos a la práctica.",
@@ -521,12 +521,12 @@ function SobreMi() {
                 <p className="gm-mini-label">{es?"CAPÍTULO":"CHAPTER"} {chapterIcons[chapter]}</p>
                 <h4>{chapters[chapter]}</h4>
                 {chapterParagraphs[chapter].map(p=><p key={p}>{p}</p>)}
-                {chapter<3&&<div className="gm-bio-memories">
-                  {(chapter===0?[
-                    ["bio-infancia.webp",es?"Mi infancia":"My childhood"],
-                    ["bio-12-1.webp",es?"A los 12 años":"At age 12"],
-                    ["bio-12-2.webp",es?"A los 12 años":"At age 12"]
-                  ]:chapter===1?[
+                {chapter!==2&&<div className="gm-bio-memories">
+                  {(chapter===3?[
+                    ["bio-infancia.webp",""],
+                    ["bio-12-1.webp",""],
+                    ["bio-12-2.webp",""]
+                  ]:chapter===0?[
                     ["bio-moquegua-1.webp",es?"Mi llegada a Moquegua":"My arrival in Moquegua"],
                     ["bio-moquegua-2.webp",es?"Mis primeros recuerdos universitarios":"My early university memories"]
                   ]:[
@@ -534,7 +534,7 @@ function SobreMi() {
                     ["bio-fuera-viaje.webp",es?"Pequeños recuerdos de viaje":"Little travel memories"],
                     ["bio-fuera-cocina.webp",es?"Un pequeño ritual":"A little ritual"],
                     ["bio-fuera-pesca.webp",es?"Tardes de pesca":"Afternoons fishing"]
-                  ]).map(([file,label])=>({file,label,url:galleryUrl(file)})).filter(p=>p.url).map(p=><figure key={p.file} className="gm-bio-memory"><img src={p.url} alt={p.label} loading="lazy" decoding="async" draggable={false} onContextMenu={e=>e.preventDefault()}/><figcaption>{p.label}</figcaption></figure>)}
+                  ]).map(([file,label])=>({file,label,url:galleryUrl(file)})).filter(p=>p.url).map(p=><figure key={p.file} className="gm-bio-memory"><img src={p.url} alt={p.label||(es?"Recuerdo personal":"Personal memory")} loading="lazy" decoding="async" draggable={false} onContextMenu={e=>e.preventDefault()}/>{p.label&&<figcaption>{p.label}</figcaption>}</figure>)}
                 </div>}
               </div>
             </div>
