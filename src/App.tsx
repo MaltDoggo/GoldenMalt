@@ -268,6 +268,7 @@ function SectionHead({ num, kicker, title }: { num: string; kicker: string; titl
         {num} · {kicker}
       </p>
       <h2 className="gm-section-title text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
+      <span className="gm-cake-doodles" aria-hidden="true"><i/><i/><i/></span>
     </div>
   );
 }
@@ -279,7 +280,7 @@ function Hero() {
   const cover = profile ?? galleryUrl("fep-grupo.jpg");
   return (
     <section id="inicio" className="gm-hero relative overflow-hidden">
-      <div className="gm-hero-grid" aria-hidden="true" />
+      <div className="gm-hero-grid" aria-hidden="true"><span className="gm-cake-trail"><i/><i/><i/><i/><i/><i/></span></div>
       <div className="gm-hero-inner relative mx-auto max-w-6xl px-5 py-12 md:py-20">
         <div className="gm-hero-copy animate-rise">
           <p className="gm-eyebrow"><span className="gm-status-dot" /> {es ? "PORTAFOLIO ACADÉMICO · PERÚ" : "ACADEMIC PORTFOLIO · PERU"}</p>

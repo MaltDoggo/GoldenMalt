@@ -935,3 +935,55 @@ footer>div{padding-right:4rem}
 .gm-bio-memory img{display:block;width:100%;height:145px;object-fit:contain;background:var(--muted);border-radius:.4rem;cursor:default;user-select:none;-webkit-user-drag:none}
 .gm-bio-memory figcaption{font-size:.72rem;line-height:1.4;color:var(--muted-foreground);text-align:center;margin-top:.4rem}
 @media(max-width:450px){.gm-bio-memories{gap:.65rem}.gm-bio-memory{width:calc(50% - .4rem)}.gm-bio-memory img{height:115px}}
+
+
+/* Extra Pastel Cake doodles — paws and bones, decorative only. */
+:root {
+  --cake-bone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='black' d='M13 19a9 9 0 0 1 15 6h8a9 9 0 1 1 14 7 9 9 0 1 1-14 7h-8a9 9 0 1 1-14-7 9 9 0 0 1-1-13Z'/%3E%3C/svg%3E");
+  --cake-doodle-rose: oklch(.65 .12 345);
+  --cake-doodle-lilac: oklch(.61 .10 305);
+  --cake-doodle-mint: oklch(.58 .09 165);
+  --cake-doodle-blue: oklch(.60 .10 245);
+}
+.dark {
+  --cake-doodle-rose: oklch(.77 .11 345);
+  --cake-doodle-lilac: oklch(.76 .10 305);
+  --cake-doodle-mint: oklch(.78 .09 165);
+  --cake-doodle-blue: oklch(.77 .09 245);
+}
+.gm-section-head::after{display:none!important}
+.gm-section-head{padding-right:6.15rem}
+.gm-cake-doodles{position:absolute;right:0;top:.82rem;display:flex;align-items:center;gap:.2rem;width:5.55rem;height:2.65rem;pointer-events:none}
+.gm-cake-doodles i,.gm-cake-trail i,footer::before{
+  display:block;background:var(--cake-doodle-rose);mask:var(--cake-paw) center/contain no-repeat;-webkit-mask:var(--cake-paw) center/contain no-repeat;pointer-events:none
+}
+.gm-cake-doodles i:nth-child(1){width:25px;height:25px;opacity:.48;transform:translateY(7px) rotate(-25deg)}
+.gm-cake-doodles i:nth-child(2){width:32px;height:32px;background:var(--cake-doodle-lilac);mask:var(--cake-bone) center/contain no-repeat;-webkit-mask:var(--cake-bone) center/contain no-repeat;opacity:.5;transform:translateY(-5px) rotate(30deg)}
+.gm-cake-doodles i:nth-child(3){width:19px;height:19px;background:var(--cake-doodle-mint);opacity:.5;transform:translateY(8px) rotate(21deg)}
+#investigacion .gm-cake-doodles,#hitos .gm-cake-doodles,#publicaciones .gm-cake-doodles{transform:scaleX(-1)}
+#contacto .gm-cake-doodles i{background:currentColor;opacity:.33}
+.gm-cake-trail{position:absolute;inset:0;pointer-events:none}
+.gm-cake-trail i{position:absolute;width:48px;height:48px;opacity:.22}
+.gm-cake-trail i:nth-child(1){top:6%;left:5%;transform:rotate(-25deg);background:var(--cake-doodle-lilac)}
+.gm-cake-trail i:nth-child(2){top:19%;left:1%;width:31px;height:31px;transform:rotate(15deg);background:var(--cake-doodle-mint)}
+.gm-cake-trail i:nth-child(3){bottom:6%;right:3%;width:50px;height:50px;transform:rotate(28deg);background:var(--cake-doodle-rose)}
+.gm-cake-trail i:nth-child(4){top:1%;right:24%;width:40px;height:40px;transform:rotate(-20deg);background:var(--cake-doodle-blue);mask:var(--cake-bone) center/contain no-repeat;-webkit-mask:var(--cake-bone) center/contain no-repeat}
+.gm-cake-trail i:nth-child(5){bottom:1%;left:20%;width:35px;height:35px;transform:rotate(25deg);background:var(--cake-doodle-lilac);mask:var(--cake-bone) center/contain no-repeat;-webkit-mask:var(--cake-bone) center/contain no-repeat}
+.gm-cake-trail i:nth-child(6){bottom:2%;right:25%;width:27px;height:27px;transform:rotate(-15deg);background:var(--cake-doodle-mint)}
+.gm-hero-grid::before,.gm-hero-grid::after{opacity:.19}
+.gm-bio-paw{opacity:.48;background:var(--cake-doodle-rose)}
+.gm-bio-progress span:not(.is-current){width:12px;height:12px;border-radius:0;mask:var(--cake-paw) center/contain no-repeat;-webkit-mask:var(--cake-paw) center/contain no-repeat;background:var(--cake-doodle-lilac);opacity:.6}
+footer::before{content:"";position:absolute;right:calc(8% + 42px);top:.85rem;width:34px;height:34px;mask:var(--cake-bone) center/contain no-repeat;-webkit-mask:var(--cake-bone) center/contain no-repeat;transform:rotate(25deg);opacity:.48}
+footer::after{background:var(--cake-doodle-lilac);opacity:.45}
+footer>div{padding-right:max(7rem,16%)}
+@media(max-width:600px){
+  .gm-section-head{padding-right:4.1rem}
+  .gm-cake-doodles{width:3.8rem;gap:0;height:2rem;top:.7rem}
+  .gm-cake-doodles i:nth-child(1){width:18px;height:18px}
+  .gm-cake-doodles i:nth-child(2){width:24px;height:24px}
+  .gm-cake-doodles i:nth-child(3){width:15px;height:15px}
+  .gm-cake-trail i:nth-child(1),.gm-cake-trail i:nth-child(2),.gm-cake-trail i:nth-child(4){display:none}
+  .gm-cake-trail i:nth-child(3),.gm-cake-trail i:nth-child(5),.gm-cake-trail i:nth-child(6){opacity:.16;width:28px;height:28px}
+  footer>div{padding-right:7rem}
+}
+@media(forced-colors:active){.gm-cake-doodles,.gm-cake-trail,footer::before{display:none}.gm-bio-progress span:not(.is-current){mask:none;-webkit-mask:none;border:1px solid currentColor;border-radius:50%}}
