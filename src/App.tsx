@@ -451,14 +451,19 @@ function SobreMi() {
                 <p className="gm-mini-label">{es?"CAPÍTULO":"CHAPTER"} {chapterIcons[chapter]}</p>
                 <h4>{chapters[chapter]}</h4>
                 {chapterParagraphs[chapter].map(p=><p key={p}>{p}</p>)}
-                {chapter<2&&<div className="gm-bio-memories">
+                {chapter<3&&<div className="gm-bio-memories">
                   {(chapter===0?[
                     ["bio-infancia.webp",es?"Mi infancia":"My childhood"],
                     ["bio-12-1.webp",es?"A los 12 años":"At age 12"],
                     ["bio-12-2.webp",es?"A los 12 años":"At age 12"]
-                  ]:[
+                  ]:chapter===1?[
                     ["bio-moquegua-1.webp",es?"Mi llegada a Moquegua":"My arrival in Moquegua"],
                     ["bio-moquegua-2.webp",es?"Mis primeros recuerdos universitarios":"My early university memories"]
+                  ]:[
+                    ["bio-fuera-estudio.webp",es?"Una noche de estudio":"A night of studying"],
+                    ["bio-fuera-viaje.webp",es?"Pequeños recuerdos de viaje":"Little travel memories"],
+                    ["bio-fuera-cocina.webp",es?"Experimentos en casa":"Experiments at home"],
+                    ["bio-fuera-pesca.webp",es?"Tardes de pesca":"Afternoons fishing"]
                   ]).map(([file,label])=>({file,label,url:galleryUrl(file)})).filter(p=>p.url).map(p=><figure key={p.file} className="gm-bio-memory"><img src={p.url} alt={p.label} loading="lazy" decoding="async" draggable={false} onContextMenu={e=>e.preventDefault()}/><figcaption>{p.label}</figcaption></figure>)}
                 </div>}
               </div>
