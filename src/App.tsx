@@ -462,7 +462,7 @@ function SobreMi() {
                   ]:[
                     ["bio-fuera-estudio.webp",es?"Una noche de estudio":"A night of studying"],
                     ["bio-fuera-viaje.webp",es?"Pequeños recuerdos de viaje":"Little travel memories"],
-                    ["bio-fuera-cocina.webp",es?"Experimentos en casa":"Experiments at home"],
+                    ["bio-fuera-cocina.webp",es?"Un pequeño ritual":"A little ritual"],
                     ["bio-fuera-pesca.webp",es?"Tardes de pesca":"Afternoons fishing"]
                   ]).map(([file,label])=>({file,label,url:galleryUrl(file)})).filter(p=>p.url).map(p=><figure key={p.file} className="gm-bio-memory"><img src={p.url} alt={p.label} loading="lazy" decoding="async" draggable={false} onContextMenu={e=>e.preventDefault()}/><figcaption>{p.label}</figcaption></figure>)}
                 </div>}
