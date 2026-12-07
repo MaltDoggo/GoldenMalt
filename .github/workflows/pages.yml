@@ -116,6 +116,12 @@ jobs:
             mkdir -p src/media
             unzip -o -j Bitacora_Juan_FEP_UNI.zip fep-oficio-copia.webp uni-logo.webp uni-oficio-copia-publica.pdf -d src/media
           fi
+      - name: Extract personal biography album
+        run: |
+          if [ -f Bitacora_Juan_Recuerdos.zip ]; then
+            mkdir -p src/media
+            unzip -o -j Bitacora_Juan_Recuerdos.zip 'bio-*.webp' -d src/media
+          fi
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
