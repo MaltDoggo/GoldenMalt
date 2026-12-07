@@ -428,6 +428,27 @@ function SobreMi() {
               <p key={p}>{p}</p>
             ))}
           </div>
+          <div className="gm-personal-profile">
+            <p className="gm-mini-label">{es?"MÁS ALLÁ DE LO ACADÉMICO":"BEYOND ACADEMICS"}</p>
+            <h3>{es?"Un poco más de mí":"A little more about me"}</h3>
+            <div className="gm-personal-grid">
+              {(es?[
+                ["Mi forma de pensar","Curiosidad, pensamiento crítico y aprendizaje constante."],
+                ["Lo que me apasiona","La naturaleza, la ciencia y la vida microscópica."],
+                ["Mi lado creativo","Literatura, poesía, dibujo y expresión artística."],
+                ["Mis aspiraciones","Investigar, enseñar y generar conocimiento."]
+              ]:[
+                ["How I think","Curiosity, critical thinking and lifelong learning."],
+                ["What I am passionate about","Nature, science and microscopic life."],
+                ["My creative side","Literature, poetry, drawing and artistic expression."],
+                ["My aspirations","Research, teaching and creating knowledge."]
+              ]).map(([title,description],i)=><article className="gm-personal-card" key={i}>
+                <span className="gm-personal-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  {i===0?<><path d="M9 4a3 3 0 0 0-4 3 4 4 0 0 0-1 7 3 3 0 0 0 5 4 3 3 0 0 0 3-3V6a3 3 0 0 0-3-2Z"/><path d="M15 4a3 3 0 0 1 4 3 4 4 0 0 1 1 7 3 3 0 0 1-5 4 3 3 0 0 1-3-3M5 9c2 0 3 1 3 3m11-3c-2 0-3 1-3 3"/></>:i===1?<><path d="M12 21V11M12 15C4 15 3 9 3 5c6 0 9 3 9 10ZM12 11c0-6 3-8 9-8 0 6-3 9-9 8Z"/></>:i===2?<><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h2a3 3 0 0 0 3-3c0-5-4-8-9-8Z"/><circle cx="7" cy="11" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="6.5" r="1"/></>:<><path d="m4 12 14-8 3 5-14 8ZM11 15v3m0-3-5 6m5-6 5 6M3 13l2 4"/></>}
+                </svg></span><h4>{title}</h4><p>{description}</p>
+              </article>)}
+            </div>
+          </div>
           <MisRaices />
           <div className="gm-affiliation-grid"><div className="gm-affiliation"><InstitutionLogo file="unam-logo.webp" label="Universidad Nacional de Moquegua"/><div><p className="gm-mini-label">{es?"UNIVERSIDAD DE ORIGEN":"HOME UNIVERSITY"}</p><strong>Universidad Nacional de Moquegua</strong><p>{es?"Perú · Estudiante":"Peru · Student"}</p></div></div><div className="gm-affiliation"><InstitutionLogo file="epia-logo.webp" label="EPIA – UNAM"/><div><p className="gm-mini-label">{es?"FORMACIÓN PROFESIONAL":"DEGREE PROGRAM"}</p><strong>{es?"Ingeniería Agroindustrial":"Agroindustrial Engineering"}</strong><p>EPIA · UNAM</p></div></div></div>
           <div>

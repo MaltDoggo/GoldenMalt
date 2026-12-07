@@ -68,8 +68,13 @@ const es = {
   estados: { propuesta: "Propuesta", desarrollo: "En desarrollo", interes: "Interés de investigación" } as Record<EstadoId, string>,
   sobreMi: {
     parrafos: [
-      "Nací el 12 de marzo de 2008 en Mollendo, Arequipa, Perú. Soy estudiante de Ingeniería Agroindustrial en la Universidad Nacional de Moquegua y curso el cuarto semestre (2026-II). Me estoy formando como investigador con una pregunta de fondo: cómo transformar materias primas y residuos en productos de valor mediante procesos biológicos.",
+      "Mi nombre es Juan de Dios Ticona Coaguila. Nací el 12 de marzo de 2008 en Mollendo, Arequipa, y crecí en el Valle de Tambo, un lugar que forma parte de mi identidad y de mi manera de observar el mundo.",
+      "Actualmente estudio Ingeniería Agroindustrial en la Universidad Nacional de Moquegua. Me considero una persona curiosa, con un profundo interés por comprender el porqué de las cosas. Más que memorizar conocimientos, disfruto cuestionarlos, relacionarlos y descubrir sus posibles aplicaciones.",
+      "Tengo una especial fascinación por los microorganismos, la naturaleza, los procesos biológicos y la experimentación científica. Aspiro a convertirme en docente investigador y contribuir al desarrollo de la ciencia desde la ingeniería.",
       "Integro el semillero de investigación Andean Golden Seeds, en la línea de ciencia sensorial y del consumidor para el desarrollo de nuevos alimentos, donde aprendo a plantear problemas, revisar literatura y diseñar propuestas con rigor.",
+      "Sin embargo, mi vida no gira exclusivamente alrededor de la universidad. También disfruto de la literatura, la escritura, el dibujo, las plantas y aquellos pequeños momentos de tranquilidad que encuentro en la naturaleza.",
+      "Me gusta explorar nuevas ideas, conocer otros lugares y participar en iniciativas que me permitan crecer tanto profesional como personalmente.",
+      "Esta bitácora nace del deseo de conservar un registro de mi existencia: de aquello que aprendo, de los lugares que descubro, de mis errores, de mis logros y de la persona en la que poco a poco me estoy convirtiendo.",
     ],
     intereses: [
       { titulo: "Biotecnología microbiana", texto: "Microorganismos como herramientas para producir, conservar y transformar." },
@@ -185,8 +190,13 @@ const en: Content = {
   estados: { propuesta: "Proposal", desarrollo: "In development", interes: "Research interest" },
   sobreMi: {
     parrafos: [
-      "I was born on March 12, 2008, in Mollendo, Arequipa, Peru. I am an Agroindustrial Engineering student at Universidad Nacional de Moquegua, currently in my fourth semester (2026-II). I am training as a researcher around one core question: how to turn raw materials and waste into valuable products through biological processes.",
+      "My name is Juan de Dios Ticona Coaguila. I was born on March 12, 2008, in Mollendo, Arequipa, and grew up in the Tambo Valley, a place that shapes my identity and the way I see the world.",
+      "I currently study Agroindustrial Engineering at Universidad Nacional de Moquegua. I consider myself a curious person, deeply interested in understanding why things happen. Rather than simply memorizing knowledge, I enjoy questioning it, making connections and exploring its possible applications.",
+      "I am particularly fascinated by microorganisms, nature, biological processes and scientific experimentation. I aspire to become a research professor and contribute to the advancement of science through engineering.",
       "I am a member of the Andean Golden Seeds research group, in its sensory and consumer science research line for the development of new foods, where I am learning to frame problems, review the literature and design rigorous proposals.",
+      "However, my life is not exclusively about university. I also enjoy literature, writing, drawing, plants and the quiet moments I find in nature.",
+      "I enjoy exploring new ideas, discovering new places and taking part in initiatives that help me grow both professionally and personally.",
+      "This journal grew out of a desire to keep a record of my existence: what I learn, the places I discover, my mistakes, my achievements and the person I am gradually becoming.",
     ],
     intereses: [
       { titulo: "Microbial biotechnology", texto: "Microorganisms as tools to produce, preserve and transform." },
