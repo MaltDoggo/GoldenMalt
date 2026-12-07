@@ -742,3 +742,124 @@
 .gm-prevencion-mosaic .gm-rja-photo img,.gm-prevencion-extras img{aspect-ratio:4/5;object-fit:contain}
 .gm-prevencion-extras{margin:1rem 0;max-width:36rem}
 @media(max-width:520px){.gm-prevencion .gm-rja-videos{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Pastel Cake — journal theme. Decorative elements never cover documents or photographs. */
+:root {
+  --radius: 1.2rem;
+  --background: oklch(0.982 0.016 78);
+  --foreground: oklch(0.29 0.035 322);
+  --card: oklch(0.995 0.006 72);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.43 0.075 320);
+  --primary-foreground: oklch(0.99 0.008 78);
+  --secondary: oklch(0.935 0.031 320);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.948 0.023 300);
+  --muted-foreground: oklch(0.45 0.035 315);
+  --accent: oklch(0.88 0.055 345);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.88 0.032 330);
+  --input: var(--border);
+  --ring: oklch(0.52 0.095 320);
+  --honey: oklch(0.46 0.075 345);
+  --coffee: oklch(0.43 0.055 318);
+  --paper: oklch(0.965 0.026 80);
+  --cake-vanilla: oklch(0.982 0.016 78);
+  --cake-pink: oklch(0.91 0.045 345);
+  --cake-lilac: oklch(0.92 0.038 305);
+  --cake-blue: oklch(0.935 0.027 240);
+  --cake-mint: oklch(0.94 0.03 155);
+  --gm-ink: var(--foreground);
+  --gm-soft: var(--cake-lilac);
+  --gm-green: oklch(0.43 0.085 320);
+  --gm-gold: oklch(0.78 0.08 345);
+  --gm-hero: oklch(0.977 0.019 345);
+  --gm-line: oklch(0.72 0.055 325 / .29);
+  --gm-shadow: 0 12px 35px oklch(0.50 0.08 320 / .085), 0 2px 7px oklch(0.50 0.06 320 / .035);
+  --cake-paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='black'%3E%3Cellipse cx='12' cy='26' rx='7' ry='10' transform='rotate(-27 12 26)'/%3E%3Cellipse cx='25' cy='14' rx='7' ry='11' transform='rotate(-10 25 14)'/%3E%3Cellipse cx='42' cy='15' rx='7' ry='11' transform='rotate(13 42 15)'/%3E%3Cellipse cx='54' cy='29' rx='6.5' ry='10' transform='rotate(27 54 29)'/%3E%3Cpath d='M32 31c-8 0-11 6-17 12-9 10-2 19 8 16 4-1 6-4 10-4s7 3 12 4c9 2 15-7 6-16-6-6-11-12-19-12Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.dark {
+  --radius: 1.2rem;
+  --background: oklch(0.225 0.032 304);
+  --foreground: oklch(0.95 0.015 320);
+  --card: oklch(0.275 0.035 304);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.84 0.075 320);
+  --primary-foreground: oklch(0.23 0.035 304);
+  --secondary: oklch(0.33 0.045 310);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.31 0.03 300);
+  --muted-foreground: oklch(0.79 0.025 315);
+  --accent: oklch(0.80 0.065 345);
+  --accent-foreground: var(--primary-foreground);
+  --border: oklch(0.43 0.035 310);
+  --input: var(--border);
+  --ring: var(--primary);
+  --honey: oklch(0.86 0.07 345);
+  --coffee: oklch(0.81 0.055 310);
+  --paper: var(--card);
+  --cake-vanilla: oklch(0.27 0.025 75);
+  --cake-pink: oklch(0.31 0.05 345);
+  --cake-lilac: oklch(0.32 0.05 305);
+  --cake-blue: oklch(0.30 0.04 245);
+  --cake-mint: oklch(0.30 0.035 155);
+  --gm-ink: var(--foreground);
+  --gm-soft: var(--cake-lilac);
+  --gm-green: oklch(0.84 0.075 320);
+  --gm-gold: oklch(0.83 0.065 345);
+  --gm-hero: oklch(0.245 0.038 315);
+  --gm-line: oklch(0.77 0.04 320 / .19);
+  --gm-shadow: 0 12px 35px oklch(0.12 0.03 300 / .28);
+}
+/* Soft alternating backgrounds, with real content retained. */
+.gm-hero{background:linear-gradient(125deg,var(--cake-vanilla),var(--cake-pink) 55%,var(--cake-lilac))}
+.gm-hero-grid{opacity:.8;background:radial-gradient(ellipse at 82% 16%,var(--cake-blue),transparent 50%),radial-gradient(ellipse at 4% 100%,var(--cake-mint),transparent 52%);mask-image:none}
+.gm-hero-grid::before,.gm-hero-grid::after,.gm-section-head::after,footer::after {
+  content:"";position:absolute;display:block;pointer-events:none;
+  mask:var(--cake-paw) center/contain no-repeat;
+  -webkit-mask:var(--cake-paw) center/contain no-repeat;
+  background:var(--gm-green);
+}
+.gm-hero-grid::before{width:100px;height:100px;right:3%;top:5%;transform:rotate(23deg);opacity:.11}
+.gm-hero-grid::after{width:76px;height:76px;left:4%;bottom:4%;transform:rotate(-24deg);opacity:.10}
+.gm-milestones{background:linear-gradient(150deg,var(--cake-blue),var(--background) 75%)}
+.gm-volunteer{background:linear-gradient(150deg,var(--cake-mint),var(--background) 55%,var(--cake-pink))}
+.gm-journal{background:linear-gradient(150deg,var(--cake-lilac),var(--background))}
+.gm-literature{background:linear-gradient(140deg,var(--cake-vanilla),var(--cake-pink))}
+#galeria,#coneia{background:linear-gradient(160deg,var(--cake-pink),var(--background))}
+#publicaciones{background:linear-gradient(160deg,var(--cake-blue),var(--background))}
+.gm-header{background:color-mix(in srgb,var(--background) 92%,transparent)}
+.gm-brand-mark{background:var(--cake-lilac);color:var(--gm-green);border:1px solid var(--gm-line);border-radius:.95rem}
+.gm-brand-mark span{color:var(--gm-green)}
+.gm-button,.gm-sound-play{border-radius:1rem}
+.gm-button-primary,.gm-sound-play{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.gm-button-primary:hover,.gm-sound-play:hover{background:color-mix(in srgb,var(--primary) 88%,var(--background))}
+.gm-button-secondary{background:var(--cake-vanilla);border-color:var(--gm-line)}
+.gm-cover{border-radius:1.65rem;box-shadow:var(--gm-shadow)}
+.gm-mini-card,.gm-solid,.gm-research-card,.gm-participation-card,.gm-milestone,.gm-volunteer-card,.gm-episode,.gm-roots,.gm-lit-card{border-radius:1.5rem;box-shadow:var(--gm-shadow)}
+.gm-mini-card:first-child{background:color-mix(in srgb,var(--cake-mint) 48%,var(--card))}
+.gm-mini-card:nth-child(2){background:color-mix(in srgb,var(--cake-blue) 55%,var(--card))}
+.gm-section-head{padding-right:3rem}
+.gm-section-head:before{width:3.5rem;height:4px;background:linear-gradient(90deg,var(--gm-gold),var(--gm-green));opacity:.8}
+.gm-section-head::after{width:29px;height:29px;top:1.1rem;right:0;opacity:.22;transform:rotate(19deg)}
+#investigacion .gm-section-head::after,#hitos .gm-section-head::after,#publicaciones .gm-section-head::after{transform:rotate(-25deg);width:24px;height:24px;opacity:.19}
+#sobre-mi .gm-section-head::after,#coneia .gm-section-head::after{display:none}
+.gm-participation-icon,.gm-solid-marker{background:var(--cake-lilac);color:var(--gm-green)}
+.gm-participation-card:nth-child(2) .gm-participation-icon{background:var(--cake-mint)}
+.gm-episode-art,.gm-episode:nth-child(2) .gm-episode-art,.gm-episode:nth-child(3) .gm-episode-art{color:var(--foreground)}
+.gm-episode-art{background:linear-gradient(120deg,var(--cake-pink),var(--cake-lilac))}
+.gm-episode:nth-child(2) .gm-episode-art{background:linear-gradient(120deg,var(--cake-vanilla),var(--cake-mint))}
+.gm-episode:nth-child(3) .gm-episode-art{background:linear-gradient(120deg,var(--cake-blue),var(--cake-lilac))}
+.gm-sound-bar,.gm-sound-panel{border-radius:1.3rem;background:var(--card)}
+.gm-ags-bar i{background:var(--gm-green)}
+.gm-ags-bar:nth-of-type(2) i{background:var(--gm-gold)}
+footer{position:relative;background:var(--cake-lilac);padding-bottom:5.5rem}
+footer::after{width:34px;height:34px;right:8%;top:.8rem;opacity:.18;transform:rotate(-21deg)}
+footer>div{padding-right:4rem}
+@media(max-width:600px){.gm-hero-grid::before{width:54px;height:54px;right:4%;top:1%}.gm-hero-grid::after{width:44px;height:44px;bottom:2%}.gm-section-head{padding-right:2.4rem}.gm-section-head::after{width:23px;height:23px}.gm-solid,.gm-mini-card,.gm-lit-card{border-radius:1.15rem}}
+@media(forced-colors:active){.gm-hero-grid,.gm-section-head::after,footer::after{display:none}}
