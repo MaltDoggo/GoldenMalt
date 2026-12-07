@@ -348,8 +348,6 @@ function SectionHead({ num, kicker, title }: { num: string; kicker: string; titl
 function Hero() {
   const { t, lang } = useT();
   const es = lang === "es";
-  const profile = galleryUrl("perfil.jpg");
-  const cover = profile ?? galleryUrl("fep-grupo.jpg");
   return (
     <section id="inicio" className="gm-hero relative overflow-hidden">
       <div className="gm-hero-grid" aria-hidden="true"><span className="gm-cake-trail"><i/><i/><i/><i/><i/><i/></span></div>
@@ -367,7 +365,7 @@ function Hero() {
           <blockquote className="gm-motto">«{t.persona.lema}»</blockquote>
         </div>
         <div className="gm-hero-bento animate-rise">
-          <HeroCover profile={profile} cover={cover} />
+          <HeroCover />
           <div className="gm-bento-bottom">
             <a className="gm-mini-card" href="#sobre-mi"><span className="gm-mini-label">{es ? "FORMACIÓN" : "EDUCATION"}</span><div className="gm-inline-institution"><strong>UNAM (Universidad Nacional de Moquegua)</strong><InstitutionLogo file="unam-logo.webp" label="Universidad Nacional de Moquegua (UNAM)" /></div><span>{es ? "Ingeniería Agroindustrial" : "Agroindustrial Engineering"}</span></a>
             <a className="gm-mini-card" href="#hitos"><span className="gm-mini-label">{es ? "PRÓXIMA MOVILIDAD ACADÉMICA · CRISCOS" : "UPCOMING ACADEMIC EXCHANGE · CRISCOS"}</span><div className="gm-inline-institution"><strong>UTO (Universidad Técnica de Oruro)</strong><InstitutionLogo file="uto-logo-dorado.webp" label="Universidad Técnica de Oruro (UTO)" /></div><span>{es ? "Ingeniería en Alimentos · Bolivia" : "Food Engineering · Bolivia"}</span></a>
@@ -379,7 +377,7 @@ function Hero() {
   );
 }
 
-function HeroCover({ profile, cover }: { profile?: string; cover?: string }) {
+function HeroCover() {
   const { lang } = useT();
   const es = lang === "es";
   const src = galleryUrl("portada-goldenmalt.mp4") ?? galleryUrl("204255.mp4");
@@ -407,8 +405,7 @@ function HeroCover({ profile, cover }: { profile?: string; cover?: string }) {
   };
   const hasVideo = Boolean(src && !failed);
   return <div className="gm-hero-media">
-    <a href="#trayectoria" className={hasVideo ? "gm-cover gm-video-cover" : profile ? "gm-cover gm-profile-cover" : "gm-cover"}>
-      {cover && <img src={cover} alt={profile ? (es ? "Retrato personal" : "Personal portrait") : (es ? "Fotografía grupal del Congreso Nacional de la FEP" : "Group photograph at the FEP National Congress")} fetchPriority="high" />}
+    <a href="#trayectoria" className={hasVideo ? "gm-cover gm-video-cover" : "gm-cover"}>
       {hasVideo && <video ref={ref} src={src} autoPlay={!reduced} muted loop playsInline preload={reduced ? "none" : "metadata"} className={"gm-cover-video" + (ready ? " is-ready" : "")} aria-hidden="true" tabIndex={-1} onPlaying={() => { setReady(true); setPlaying(true); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }} />}
       <div className="gm-cover-gradient" />
       <div className="gm-cover-copy"><span>{es ? "EN EL CAMINO" : "ON THE JOURNEY"}</span><strong>{es ? "Ciencia, comunidad y experiencias." : "Science, community and experiences."}</strong><span className="gm-cover-link">{es ? "Explorar trayectoria" : "Explore my journey"} ↗</span></div>
